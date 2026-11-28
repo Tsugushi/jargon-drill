@@ -5,7 +5,9 @@
 
 | ファイル | 内容 | 状態 |
 | --- | --- | --- |
-| `screens.md` | 画面設計（画面一覧・遷移・各画面の要素） | Phase 2 で作成 |
-| `data-model.md` | 用語データのスキーマ、localStorage の保存形式 | Phase 2 で作成 |
-| `content-guidelines.md` | 用語コンテンツ規約（意味・例文・和訳の書き方） | Phase 2 で作成 |
-| `adr/` | アーキテクチャ決定記録（ADR） | 随時 |
+| [basic-design.md](basic-design.md) | 基本設計書（構成・ルーティング・主要ロジック・非機能・テスト方針・設計上の決定） | v0.1 |
+| [screens.md](screens.md) | 画面設計（画面一覧・遷移・各画面の要素・キーボード操作） | v0.1 |
+| [data-model.md](data-model.md) | 用語データのスキーマ、Notion用語DB、localStorage の保存形式 | v0.1 |
+| [content-guidelines.md](content-guidelines.md) | 用語コンテンツ規約（意味・例文・和訳の書き方） | v0.1 |
+| [setup.md](setup.md) | 環境セットアップ手順（AIレビュー・ブランチ保護・Vercel） | Phase 0 |
+| [adr/](adr/) | アーキテクチャ決定記録（ADR） | 0001〜0004 |
