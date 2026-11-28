@@ -27,6 +27,7 @@ Settings → Rules → Rulesets → New ruleset → **New branch ruleset**
 | Block force pushes | ON |
 | Require a pull request before merging | ON → Required approvals: **1** / Dismiss stale approvals when new commits are pushed: ON / Require conversation resolution: ON |
 | Require status checks to pass | ON → Require branches to be up to date: ON → Add checks: **`lint` `typecheck` `test` `build`**（一度CIが走った後に候補として出てくる） |
+| Allowed merge methods | Merge / Squash / Rebase すべて許可（デフォルト。運用上は Squash を推奨） |
 | Bypass list | **Repository admin** を追加し、モードを **For pull requests only** にする（理由は下記） |
 
 **承認1件と個人開発の注意点**：GitHubでは自分が作ったPRを自分で承認できない。
