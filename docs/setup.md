@@ -16,6 +16,8 @@
 
 Settings → Rules → Rulesets → New ruleset → **New branch ruleset**
 
+> 手入力の代わりに、New ruleset → **Import a ruleset** で [`.github/rulesets/protect-main.json`](../.github/rulesets/protect-main.json) を読み込めば下表と同じ設定になる（現在の設定の記録も兼ねる）。
+
 | 項目 | 設定 |
 | --- | --- |
 | Ruleset name | `protect-main` |
@@ -44,6 +46,7 @@ AIレビュー（`ai-review`）は必須チェックに**入れない**（方針
 4. Environment Variables: Phase 0 では不要 → **Deploy**
 5. デプロイ後、Settings で確認
    - Settings → Build and Deployment → **Node.js Version: 24.x**
-   - Settings → Git → **Production Branch: `main`**（mainマージで本番、PRごとにプレビューURLが自動でPRにコメントされる）
+   - Settings → Environments → Production → **Branch Tracking: `main`**（mainマージで本番、PRごとにプレビューURLが自動でPRにコメントされる）
+   - 注意: プレビューは連携**後**のpushから作られる。連携前に作ったPRは、ブランチに1回pushし直すとプレビューが付く
    - Settings → Deployment Protection：プレビューはデフォルトの Vercel Authentication のままでよい（本番は公開）
 6. （任意）Vercel のデプロイ成功をブランチ保護の必須チェックに加える場合は、B の status checks に `Vercel` を追加
