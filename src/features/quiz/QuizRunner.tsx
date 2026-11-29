@@ -364,7 +364,7 @@ function ResultView({
         </button>
       </div>
 
-      <section aria-label="振り返り" className="space-y-2 rounded-2xl border-2 border-line bg-surface px-4 pt-3 pb-1">
+      <section aria-label="振り返り" className="space-y-1 rounded-2xl border-2 border-line bg-surface px-4 pt-3">
         <h2 className="text-[13px] font-bold text-muted">振り返り</h2>
         <ul>
           {quiz.questions.map((q, i) => (

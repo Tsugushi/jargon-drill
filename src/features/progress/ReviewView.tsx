@@ -31,7 +31,7 @@ export function ReviewView() {
   const terms = ids.map(getTerm).filter((t) => t !== undefined);
 
   const tabClass = (active: boolean) =>
-    `min-h-11 flex-1 rounded-lg px-3 text-sm font-semibold ${active ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-muted"}`;
+    `min-h-11 flex-1 rounded-xl px-3 text-sm font-bold ${active ? "bg-primary text-on-primary" : "text-muted hover:text-ink"}`;
 
   return (
     <div className="space-y-5">
@@ -39,7 +39,7 @@ export function ReviewView() {
         <h1 className="text-2xl font-bold">見直し</h1>
         <RateToggle />
       </div>
-      <div role="tablist" aria-label="見直しの種類" className="flex gap-1 rounded-xl border border-zinc-300 p-1 dark:border-zinc-700">
+      <div role="tablist" aria-label="見直しの種類" className="flex gap-1 rounded-2xl border-2 border-line bg-surface p-1">
         <button role="tab" type="button" aria-selected={tab === "review"} onClick={() => select("review")} className={tabClass(tab === "review")}>
           復習リスト（{hydrated ? reviewIds.length : "–"}）
         </button>
@@ -66,11 +66,11 @@ export function ReviewView() {
             ) : null}
             <Link
               href={`/quiz?src=${tab === "review" ? "review" : "bookmarks"}&n=20`}
-              className="flex h-12 items-center justify-center rounded-xl bg-zinc-900 font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900"
+              className="press flex min-h-13 items-center justify-center rounded-2xl bg-accent font-bold text-on-accent shadow-[0_4px_0_var(--accent-strong)]"
             >
               {tab === "review" ? "復習を始める" : "ブックマークから出題"}（{Math.min(terms.length, 20)}問）
             </Link>
-            <ul>
+            <ul className="rounded-2xl border-2 border-line bg-surface px-4">
               {terms.map((t) => {
                 const streak = progress.review[t.id]?.streak ?? 0;
                 return (
@@ -79,9 +79,9 @@ export function ReviewView() {
                     term={t}
                     suffix={
                       tab === "review" ? (
-                        <span className="shrink-0 text-sm tracking-widest text-emerald-600" aria-label={`連続正解 ${streak}/${REQUIRED_STREAK}`}>
+                        <span className="shrink-0 text-sm tracking-widest text-primary" aria-label={`連続正解 ${streak}/${REQUIRED_STREAK}`}>
                           {"●".repeat(streak)}
-                          <span className="text-zinc-300 dark:text-zinc-600">{"○".repeat(REQUIRED_STREAK - streak)}</span>
+                          <span className="text-line">{"○".repeat(REQUIRED_STREAK - streak)}</span>
                         </span>
                       ) : null
                     }
@@ -110,7 +110,7 @@ export function StorageNotice() {
   const { hydrated, storageStatus } = useProgress();
   if (!hydrated || storageStatus === "ok") return null;
   return (
-    <p role="status" className="bg-amber-100 px-4 py-2 text-center text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
+    <p role="status" className="bg-accent-soft px-4 py-2 text-center text-sm text-on-accent-soft">
       この端末では学習履歴を保存できません（このページを閉じると履歴は消えます）
     </p>
   );
