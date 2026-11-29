@@ -51,3 +51,27 @@ AIレビュー（`ai-review`）は必須チェックに**入れない**（方針
    - 注意: プレビューは連携**後**のpushから作られる。連携前に作ったPRは、ブランチに1回pushし直すとプレビューが付く
    - Settings → Deployment Protection：プレビューはデフォルトの Vercel Authentication のままでよい（本番は公開）
 6. （任意）Vercel のデプロイ成功をブランチ保護の必須チェックに加える場合は、B の status checks に `Vercel` を追加
+
+## D. 用語データの同期（Notion → `src/data/terms.json`）
+
+用語の追加・修正は Notion の [Jargon用語DB](https://app.notion.com/p/427f1395f43181f0bb65e46df49a8666) で行い、ステータスを **確認済み** にしてから同期する（ADR 0003）。
+
+### 初回だけ：Notion インテグレーションの準備（オーナーが行う）
+
+1. https://www.notion.so/profile/integrations → **New integration**（種類：Internal、権限：Read content のみ）→ 作成後に表示される **Internal Integration Secret** をコピー
+2. Notion で「Business Jargon English」ページを開き、右上 **…** → **Connections** → 作成したインテグレーションを追加（配下の用語DBも読めるようになる）
+3. リポジトリ直下で `.env.example` を `.env.local` にコピーし、`NOTION_TOKEN=` にシークレットを貼り付ける（`.env.local` はコミットされない。チャットや PR には貼らない）
+
+### 同期の手順
+
+```bash
+git switch main && git pull
+git switch -c content/<変更内容>
+npm run sync:terms        # 確認済みの用語だけを書き出す。検証エラーがあれば書き出さずに終了
+git diff src/data/terms.json
+npm run check
+git commit -am "content: <変更内容>" && git push -u origin HEAD   # → PR
+```
+
+- 誤答除外の相手が確認済みでない場合は、警告を出してその除外を外して書き出す（data-model.md V-4）
+- `terms.json` は手で編集しない
