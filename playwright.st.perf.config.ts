@@ -7,5 +7,7 @@ export default defineConfig({
   grep: /@perf/,
   grepInvert: undefined,
   workers: 1,
+  // プロジェクト単位の grep（iPhone SE の @core など）を外し、@perf だけを実行する
+  projects: base.projects?.map((p) => ({ ...p, grep: undefined })),
   reporter: [["list"], ["json", { outputFile: "st-results/perf.json" }]],
 });
