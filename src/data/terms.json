@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T01:02:20.676Z",
+  "generatedAt": "2026-11-29T09:01:27.167Z",
   "terms": [
     {
       "id": "action-item",
@@ -1180,122 +1180,122 @@
       "id": "action",
       "term": "action",
       "meaningJa": "依頼や課題に対応して処理する",
-      "generalMeaningJa": "行動（名詞）",
       "nuanceJa": "名詞の action を動詞として使う業界用語。I'll action that. のように使う。",
       "exampleEn": "I'll action your comments and send a revised draft today.",
       "exampleJa": "いただいたコメントに対応して、今日修正版を送ります。",
       "category": "business-usage",
-      "important": false
+      "important": false,
+      "generalMeaningJa": "行動（名詞）"
     },
     {
       "id": "appetite",
       "term": "appetite",
       "meaningJa": "取り組みやリスクを受け入れる意欲",
-      "generalMeaningJa": "食欲",
       "nuanceJa": "新しい施策や投資を受け入れる意思があるかを測るときに使う（appetite for risk）。",
       "exampleEn": "Is there any appetite for a bigger AI investment this year?",
       "exampleJa": "今年、より大きなAI投資をする意欲はありますか。",
       "category": "business-usage",
-      "important": true
+      "important": true,
+      "generalMeaningJa": "食欲"
     },
     {
       "id": "ask",
       "term": "ask",
       "meaningJa": "相手への依頼事項",
-      "generalMeaningJa": "尋ねる（動詞）",
       "nuanceJa": "名詞として使う。What's the ask? は「結局何をしてほしいのか」を確認する定番表現。",
       "exampleEn": "Before the call, let's be clear on our ask for the sponsor.",
       "exampleJa": "電話の前に、スポンサーへの依頼事項をはっきりさせておきましょう。",
       "category": "business-usage",
-      "important": false
+      "important": false,
+      "generalMeaningJa": "尋ねる（動詞）"
     },
     {
       "id": "cadence",
       "term": "cadence",
       "meaningJa": "会議や報告を行う一定の頻度",
-      "generalMeaningJa": "抑揚・リズム",
       "nuanceJa": "定例の頻度や周期を指す。weekly cadence のように使う。",
       "exampleEn": "Let's move the status meeting to a biweekly cadence.",
       "exampleJa": "進捗会議は、隔週の頻度に変えましょう。",
       "category": "business-usage",
-      "important": false
+      "important": false,
+      "generalMeaningJa": "抑揚・リズム"
     },
     {
       "id": "cascade",
       "term": "cascade",
       "meaningJa": "情報や目標を組織の上から下へ順に伝える",
-      "generalMeaningJa": "小さな滝",
       "nuanceJa": "経営方針などを、階層ごとに展開するときに使う。",
       "exampleEn": "Please cascade the new priorities to your teams by Friday.",
       "exampleJa": "金曜までに、新しい優先事項を各チームに展開してください。",
       "category": "business-usage",
-      "important": false
+      "important": false,
+      "generalMeaningJa": "小さな滝"
     },
     {
       "id": "color",
       "term": "color",
       "meaningJa": "補足の背景情報や具体的な説明",
-      "generalMeaningJa": "色",
       "nuanceJa": "Can you add some color? は「もう少し詳しい背景を教えて」という意味。",
       "exampleEn": "Can you add some color on why the forecast changed?",
       "exampleJa": "予測が変わった理由について、もう少し背景を教えてもらえますか。",
       "category": "business-usage",
-      "important": false
+      "important": false,
+      "generalMeaningJa": "色"
     },
     {
       "id": "drive",
       "term": "drive",
       "meaningJa": "主導して推し進める",
-      "generalMeaningJa": "運転する",
       "nuanceJa": "取り組みを自ら引っ張る主体性を表す。drive results や drive the agenda などの形で使う。",
       "exampleEn": "She will drive the cloud migration across all regions.",
       "exampleJa": "彼女が、全地域のクラウド移行を主導します。",
       "category": "business-usage",
-      "important": true
+      "important": true,
+      "generalMeaningJa": "運転する"
     },
     {
       "id": "land",
       "term": "land",
       "meaningJa": "意図どおりに相手に伝わる",
-      "generalMeaningJa": "着陸する",
       "nuanceJa": "説明や提案が相手に響いたかを確かめるときに使う（Did the message land?）。案件を獲得する（land a deal）の意味もある。",
       "exampleEn": "I'm not sure the main message landed with the executives.",
       "exampleJa": "主要なメッセージが経営陣にきちんと伝わったか、自信がありません。",
       "category": "business-usage",
-      "important": true
+      "important": true,
+      "generalMeaningJa": "着陸する"
     },
     {
       "id": "leverage",
       "term": "leverage",
       "meaningJa": "既存の資源を活用する",
-      "generalMeaningJa": "てこの作用",
       "nuanceJa": "手持ちの資産や知見を生かすことを指す。use より大げさに聞こえるので、使いすぎに注意。",
       "exampleEn": "We can leverage the existing data platform for this use case.",
       "exampleJa": "この用途には、既存のデータ基盤を活用できます。",
       "category": "business-usage",
-      "important": true
+      "important": true,
+      "generalMeaningJa": "てこの作用"
     },
     {
       "id": "own",
       "term": "own",
       "meaningJa": "責任者として最後まで受け持つ",
-      "generalMeaningJa": "所有する",
       "nuanceJa": "タスクや成果に自分が責任を持つことを表す。Who owns this? は担当者を聞く定番の言い方。",
       "exampleEn": "Who owns the data quality issues in the finance system?",
       "exampleJa": "財務システムのデータ品質の問題は、誰が責任を持っていますか。",
       "category": "business-usage",
-      "important": true
+      "important": true,
+      "generalMeaningJa": "所有する"
     },
     {
       "id": "ping",
       "term": "ping",
       "meaningJa": "短いメッセージで気軽に連絡する",
-      "generalMeaningJa": "（通信の）応答確認の信号",
       "nuanceJa": "チャットやメールで軽く声をかけるときに使う。",
       "exampleEn": "I'll ping the vendor and ask for a quick update.",
       "exampleJa": "ベンダーに軽く連絡して、最新状況を聞いてみます。",
       "category": "business-usage",
       "important": false,
+      "generalMeaningJa": "（通信の）応答確認の信号",
       "distractorExclusions": [
         "touch-base"
       ]
@@ -1304,34 +1304,34 @@
       "id": "socialize",
       "term": "socialize",
       "meaningJa": "正式決定の前に関係者へ案を共有して意見を集める",
-      "generalMeaningJa": "人付き合いをする",
       "nuanceJa": "根回しに近い。いきなり承認を求めず、事前に案をなじませるときに使う。",
       "exampleEn": "Let's socialize the proposal with the department heads before the board meeting.",
       "exampleJa": "取締役会の前に、部門長たちに提案を共有して意見をもらっておきましょう。",
       "category": "business-usage",
-      "important": true
+      "important": true,
+      "generalMeaningJa": "人付き合いをする"
     },
     {
       "id": "stretch",
       "term": "stretch",
       "meaningJa": "努力すれば届く高めの目標",
-      "generalMeaningJa": "伸ばす",
       "nuanceJa": "stretch goal や stretch target の形で使う。届かなくても挑戦する価値がある目標。",
       "exampleEn": "Reaching 95 percent accuracy is a stretch, but it's worth trying.",
       "exampleJa": "精度95%は高めの目標ですが、挑戦する価値はあります。",
       "category": "business-usage",
-      "important": false
+      "important": false,
+      "generalMeaningJa": "伸ばす"
     },
     {
       "id": "surface",
       "term": "surface",
       "meaningJa": "隠れていた問題や情報を表に出す",
-      "generalMeaningJa": "表面",
       "nuanceJa": "動詞として、課題やリスクを見える形にするときに使う。",
       "exampleEn": "The interviews surfaced several issues with the current process.",
       "exampleJa": "インタビューで、現行プロセスのいくつかの問題が明らかになりました。",
       "category": "business-usage",
       "important": false,
+      "generalMeaningJa": "表面",
       "distractorExclusions": [
         "flag"
       ]
@@ -1340,12 +1340,12 @@
       "id": "unpack",
       "term": "unpack",
       "meaningJa": "複雑な内容を分解して詳しく説明する",
-      "generalMeaningJa": "荷物をほどく",
       "nuanceJa": "一言で済ませた内容を、要素ごとに分けて検討するときに使う。",
       "exampleEn": "Let's unpack what the client meant by \"more agile.\"",
       "exampleJa": "クライアントが言う「もっと機敏に」の意味を、分解して考えましょう。",
       "category": "business-usage",
-      "important": false
+      "important": false,
+      "generalMeaningJa": "荷物をほどく"
     }
   ]
 }

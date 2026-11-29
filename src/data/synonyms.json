@@ -1,5 +1,751 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T00:00:00.000Z",
-  "groups": []
+  "generatedAt": "2026-11-29T09:01:27.167Z",
+  "groups": [
+    {
+      "id": "talk-later",
+      "themeJa": "あとで改めて話す",
+      "commonMeaningJa": "今は結論を出さず、別の機会に話し合う",
+      "category": "meeting",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "いったん保留にして、後でその話題に戻ってくる。先送りの婉曲表現にもなる。",
+          "termId": "circle-back"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "会議の場では続けず、関係者だけで別途話す。長引く議論を切り上げるときに使う。",
+          "termId": "take-it-offline"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "後日あらためて連絡したり確認したりする。話し合うことより「追って連絡する」行動に重点がある。",
+          "expression": "follow up",
+          "exampleEn": "I'll follow up with the vendor and share an update tomorrow.",
+          "exampleJa": "ベンダーに追って確認し、明日最新状況を共有します。"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "一度出た結論や議題を、時期を改めて見直す。資料やメールで使いやすい。",
+          "expression": "revisit",
+          "exampleEn": "We can revisit the budget once the pilot results are in.",
+          "exampleJa": "パイロットの結果が出たら、予算を改めて見直しましょう。"
+        }
+      ],
+      "tipJa": "会議中に一部の人だけの話を外へ出すなら take it offline。日を改めて話を戻すなら circle back。メールなど書き言葉では revisit が落ち着く。"
+    },
+    {
+      "id": "involve-people",
+      "themeJa": "関係者を巻き込む",
+      "commonMeaningJa": "話の輪に人を加え、情報が届くようにする",
+      "category": "meeting",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "関係者を新しく話の輪に加える。\"loop someone in\" の形で使う。",
+          "termId": "loop-in"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "その後も継続的に情報を共有し、話から外さないようにする。",
+          "expression": "keep in the loop",
+          "exampleEn": "Please keep me in the loop on any changes to the scope.",
+          "exampleJa": "スコープに変更があれば、私にも共有してください。"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "メールのCCに入れて、やり取りを見えるようにする。\"copy someone on an email\" の形。",
+          "expression": "copy",
+          "exampleEn": "I'll copy the project sponsor on the status email.",
+          "exampleJa": "状況報告のメールに、プロジェクトのスポンサーもCCで入れておきます。"
+        }
+      ],
+      "tipJa": "新しく人を議論に加えるなら loop in。その後も継続的に情報を届けるなら keep in the loop。"
+    },
+    {
+      "id": "check-in",
+      "themeJa": "軽く連絡して状況を確かめる",
+      "commonMeaningJa": "短いやり取りで、相手の状況を確認する",
+      "category": "meeting",
+      "members": [
+        {
+          "formality": "casual",
+          "usageJa": "チャットなどで短く連絡する。返事を急がない気軽な連絡に使う。",
+          "termId": "ping"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "簡単に連絡を取り合い、状況を確認する。電話や短い打ち合わせにも使う。",
+          "termId": "touch-base"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "進み具合や困りごとがないかを、こちらから確かめに行く。",
+          "expression": "check in",
+          "exampleEn": "I'll check in with the team on Friday to see how the testing is going.",
+          "exampleJa": "金曜にチームに声をかけて、テストの進み具合を確認します。"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "しばらく話していなかった相手と、近況や最新情報を共有する。",
+          "expression": "catch up",
+          "exampleEn": "Let's catch up after the holidays and go over the new priorities.",
+          "exampleJa": "休暇明けに近況を共有して、新しい優先事項を確認しましょう。"
+        }
+      ],
+      "tipJa": "チャットで一言なら ping、短い打ち合わせなら touch base。しばらくぶりに近況を聞くなら catch up。"
+    },
+    {
+      "id": "dig-deeper",
+      "themeJa": "詳しく掘り下げる",
+      "commonMeaningJa": "ある論点をさらに詳しく調べる",
+      "category": "meeting",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "特定のテーマに時間をかけて詳しく分析する。名詞（a deep dive）でもよく使う。",
+          "termId": "deep-dive"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "話に出た論点を、その場でさらに詳しく見る。クリックで中を開くイメージ。",
+          "termId": "double-click"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "全体の数字を、地域別・製品別のように細かい単位に分けて見ていく。",
+          "expression": "drill down",
+          "exampleEn": "Can we drill down into the regional numbers to see where sales dropped?",
+          "exampleJa": "売上がどこで落ちたのか、地域別の数字まで掘り下げられますか。"
+        }
+      ],
+      "tipJa": "時間をかけた分析なら deep dive。会話の中で「そこをもう少し」と言うなら double-click。数字を細かい単位に分けて見るなら drill down。"
+    },
+    {
+      "id": "get-aligned",
+      "themeJa": "認識をそろえる",
+      "commonMeaningJa": "関係者の理解や前提を一致させる",
+      "category": "meeting",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "方向性や考え方を関係者の間で一致させる。\"align on 〜\" の形でよく使う。",
+          "termId": "align"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "議論を始める前に、前提となる情報を全員でそろえる。会議の冒頭で使う。",
+          "termId": "level-set"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "全員が同じ認識を持っている「状態」を表す。\"Are we on the same page?\" と確認にも使う。",
+          "termId": "on-the-same-page"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "短く打ち合わせて、最新情報を共有し合う。打ち合わせという行動に重点がある。",
+          "termId": "sync-up"
+        }
+      ],
+      "tipJa": "議論の前に前提をそろえるなら level set。方向性まで合わせるなら align。そろっている状態を言うなら on the same page。"
+    },
+    {
+      "id": "main-point",
+      "themeJa": "いちばん伝えたいこと",
+      "commonMeaningJa": "資料や話から受け取ってほしい要点",
+      "category": "deliverables",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "資料で最も伝えたい主張。作り手の側から見た言い方。",
+          "termId": "key-message"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "事実やデータから導かれる示唆。「だから何が言えるのか」と問う形でも使う。",
+          "termId": "so-what"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "聞き手が要点として持ち帰るべき結論。受け手の側から見た言い方。",
+          "termId": "takeaway"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "結論の核心。細かい話を省いて「要するに」と言うときに使う。",
+          "expression": "bottom line",
+          "exampleEn": "The bottom line is that we can't launch without the security review.",
+          "exampleJa": "要するに、セキュリティレビューなしでは公開できないということです。"
+        }
+      ],
+      "tipJa": "資料で主張したいことなら key message。データから何が言えるかなら so what。聞き手が持ち帰る結論なら takeaway。"
+    },
+    {
+      "id": "first-draft",
+      "themeJa": "たたき台・骨組み",
+      "commonMeaningJa": "議論や作業を始めるための、完成前の案",
+      "category": "deliverables",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "議論のたたき台。批判や修正を受ける前提の案であることを強調する。",
+          "termId": "strawman"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "中身を入れる前の、スライドの見出しと流れだけの資料。資料づくりの最初の段階で使う。",
+          "termId": "ghost-deck"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "最初に作ってみた版。完成度が低いことを前置きするときに使う。",
+          "expression": "first cut",
+          "exampleEn": "Here's a first cut of the project plan, so feel free to tear it apart.",
+          "exampleJa": "プロジェクト計画の最初の版です。遠慮なく指摘してください。"
+        }
+      ],
+      "tipJa": "意見をもらう前提の案なら strawman。スライドの見出しだけを並べた骨組みなら ghost deck。"
+    },
+    {
+      "id": "supporting-material",
+      "themeJa": "補足資料",
+      "commonMeaningJa": "本編を補うために付ける資料",
+      "category": "deliverables",
+      "members": [
+        {
+          "formality": "formal",
+          "usageJa": "本文の後ろに付ける参考資料。報告書でもスライドでも使う。",
+          "termId": "appendix"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "本編では見せず、質問に備えて用意しておく予備のスライド。",
+          "termId": "backup-slides"
+        }
+      ],
+      "tipJa": "報告書の後ろに付けるなら appendix。プレゼンで質問に備えて用意しておくなら backup slides。"
+    },
+    {
+      "id": "summary-doc",
+      "themeJa": "要点をまとめた資料",
+      "commonMeaningJa": "内容の要点を短くまとめたもの",
+      "category": "deliverables",
+      "members": [
+        {
+          "formality": "formal",
+          "usageJa": "経営層向けに要点をまとめた冒頭部分。報告書の一部として付ける。",
+          "termId": "executive-summary"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "1枚にまとめた要約資料。単独で配る資料として使う。",
+          "termId": "one-pager"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "「要するに」。too long; didn't read の略で、長文の冒頭や末尾に要約を一言添える。社外の正式な文書には使わない。",
+          "expression": "TL;DR",
+          "exampleEn": "TL;DR: the migration is on track, but we need two more testers.",
+          "exampleJa": "要するに、移行は予定どおりですが、テスト担当があと2人必要です。"
+        }
+      ],
+      "tipJa": "長い報告書の冒頭に付けるなら executive summary。単独の1枚資料なら one-pager。チャットやメールで一言添えるなら TL;DR。"
+    },
+    {
+      "id": "easy-wins",
+      "themeJa": "すぐ取れる成果",
+      "commonMeaningJa": "少ない労力で早く出せる成果",
+      "category": "strategy",
+      "members": [
+        {
+          "formality": "casual",
+          "usageJa": "手の届く低い枝の果実のように、簡単に取れる成果。最初に着手する対象として使う。",
+          "termId": "low-hanging-fruit"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "短期間で出せる目に見える成果。勢いをつけたり支持を得たりする目的で使う。",
+          "termId": "quick-win"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "プロジェクトの初期に出す成果。関係者の信頼を得るという目的を強調する。",
+          "expression": "early win",
+          "exampleEn": "Automating the invoice process would be a good early win for the program.",
+          "exampleJa": "請求処理の自動化は、プログラムの初期の成果としてちょうどよい。"
+        }
+      ],
+      "tipJa": "労力の少なさを言うなら low-hanging fruit、早く見せられる成果なら quick win。"
+    },
+    {
+      "id": "win-support",
+      "themeJa": "支持を得る",
+      "commonMeaningJa": "関係者に案を受け入れてもらう",
+      "category": "strategy",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "関係者の納得と支持。\"get buy-in from 〜\" の形で、意思決定者に味方になってもらうときに使う。",
+          "termId": "buy-in"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "関係者全員の合意。buy-in より「全員がそろって」いることが強調される。",
+          "termId": "consensus"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "人を計画に賛同させ、一緒に動いてもらう。",
+          "expression": "get on board",
+          "exampleEn": "We need to get the sales team on board before we change the pricing.",
+          "exampleJa": "価格を変える前に、営業チームの賛同を得る必要がある。"
+        }
+      ],
+      "tipJa": "意思決定者の納得と支持なら buy-in。全員の合意なら consensus。人を計画に乗せるなら get on board。"
+    },
+    {
+      "id": "capacity",
+      "themeJa": "仕事を引き受ける余力",
+      "commonMeaningJa": "新しい仕事を受けられる余裕",
+      "category": "project-management",
+      "members": [
+        {
+          "formality": "casual",
+          "usageJa": "人の作業キャパシティ。\"I don't have the bandwidth\" のように否定形で使うことが多い。",
+          "termId": "bandwidth"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "チームや組織が処理できる仕事の量。人数や工数で示す計画の場面でも使う。",
+          "expression": "capacity",
+          "exampleEn": "The team is at full capacity until the end of the quarter.",
+          "exampleJa": "チームは四半期末まで手いっぱいです。"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "仕事を抱えすぎて余裕がない状態。余力がないことを伝えるときに使う。",
+          "expression": "stretched thin",
+          "exampleEn": "Everyone is stretched thin, so let's move the nice-to-have features to the next release.",
+          "exampleJa": "皆手いっぱいなので、あれば良い程度の機能は次のリリースに回しましょう。"
+        }
+      ],
+      "tipJa": "個人の余裕を言うなら bandwidth。チームや組織の処理能力なら capacity。余裕がない状態なら stretched thin。"
+    },
+    {
+      "id": "obstacle",
+      "themeJa": "進行を妨げるもの",
+      "commonMeaningJa": "作業や計画の前進を止めている障害",
+      "category": "project-management",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "作業の進行を止めている障害。朝会などで \"Any blockers?\" と聞く。",
+          "termId": "blocker"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "計画の前進を阻む大きな障害。予算や承認など、組織的な問題に使うことが多い。",
+          "expression": "roadblock",
+          "exampleEn": "Budget approval is the main roadblock to starting phase two.",
+          "exampleJa": "第2フェーズを始めるうえで、予算承認が最大の障害です。"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "進行の妨げ。スクラムの用語としても使う、改まった言い方。",
+          "expression": "impediment",
+          "exampleEn": "The scrum master's job is to remove impediments for the team.",
+          "exampleJa": "スクラムマスターの役割は、チームの妨げを取り除くことだ。"
+        }
+      ],
+      "tipJa": "日々の作業を止めている具体的な問題なら blocker。計画全体の大きな障害なら roadblock。"
+    },
+    {
+      "id": "quick-check",
+      "themeJa": "ざっと確かめる",
+      "commonMeaningJa": "大きな問題がないか手早く確認する",
+      "category": "communication",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "常識的に見ておかしくないか、大きな誤りがないかを簡単に確かめる。",
+          "termId": "sanity-check"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "理屈より直感で、違和感がないかを確かめる。相手の率直な感想を求めるときに使う。",
+          "termId": "gut-check"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "間違いがないよう、もう一度念入りに確認する。sanity check より丁寧な確認。",
+          "expression": "double-check",
+          "exampleEn": "Please double-check the figures before we send the report to the client.",
+          "exampleJa": "クライアントにレポートを送る前に、数字をもう一度確認してください。"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "全部ではなく、一部を抜き出して確認する。",
+          "expression": "spot-check",
+          "exampleEn": "We spot-checked fifty records and found no errors.",
+          "exampleJa": "50件を抜き取りで確認したところ、誤りはありませんでした。"
+        }
+      ],
+      "tipJa": "数字や論理の明らかな誤りを見てほしいなら sanity check。感覚的な違和感なら gut check。念入りに確かめるなら double-check。"
+    },
+    {
+      "id": "object",
+      "themeJa": "異を唱える",
+      "commonMeaningJa": "相手の提案や依頼に反対の意見を示す",
+      "category": "communication",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "提案や依頼に異論を唱えて押し返す。必ずしも敵対的ではなく、建設的な反論にも使う。",
+          "termId": "push-back"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "前提や根拠に疑問を投げかけて、考え直しを促す。反対とは限らない。",
+          "expression": "challenge",
+          "exampleEn": "I'd like to challenge the assumption that customers will pay more for faster delivery.",
+          "exampleJa": "配送が速ければ顧客は高く払う、という前提には疑問があります。"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "正式に反対を表明する。会議の議事や契約の場面で使う。",
+          "expression": "object",
+          "exampleEn": "Legal objected to the proposed changes in the contract terms.",
+          "exampleJa": "法務部は、契約条件の変更案に反対した。"
+        }
+      ],
+      "tipJa": "相手の要求を押し返すなら push back。前提や根拠を問い直すなら challenge。正式に反対を表明するなら object。"
+    },
+    {
+      "id": "approve",
+      "themeJa": "承認する",
+      "commonMeaningJa": "案や計画の実行を認める",
+      "category": "communication",
+      "members": [
+        {
+          "formality": "formal",
+          "usageJa": "責任者として正式に承認する。\"sign off on 〜\" の形で、成果物や予算に使う。",
+          "termId": "sign-off"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "計画の実行に許可を出す。名詞（get the green light）でも動詞でも使う。",
+          "termId": "green-light"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "気軽に賛成・了承を示す。正式な承認ではない。",
+          "expression": "give the thumbs-up",
+          "exampleEn": "The client gave the thumbs-up on the new design, so we can move ahead.",
+          "exampleJa": "クライアントが新しいデザインに了承をくれたので、先に進められます。"
+        }
+      ],
+      "tipJa": "成果物や予算に正式な承認を出すなら sign off。計画を「進めてよい」と許可するなら green light。"
+    },
+    {
+      "id": "give-notice",
+      "themeJa": "前もって知らせる",
+      "commonMeaningJa": "後で困らないよう、事前に情報を伝えておく",
+      "category": "communication",
+      "members": [
+        {
+          "formality": "casual",
+          "usageJa": "事前の知らせや注意喚起。\"Just a heads-up, ...\" の形で、相手に心の準備をしてもらう。",
+          "termId": "heads-up"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "対応は求めず、念のため関係者に共有しておく。メールの冒頭によく書く。",
+          "termId": "for-visibility"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "「参考までに」。for your information の略で、メールやチャットで情報を転送するときに使う。",
+          "expression": "FYI",
+          "exampleEn": "FYI, the client moved the review meeting to Thursday.",
+          "exampleJa": "参考までに、クライアントがレビュー会議を木曜に移しました。"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "状況が変わったら、その都度知らせると約束する。",
+          "expression": "keep you posted",
+          "exampleEn": "I'll keep you posted on the contract negotiations.",
+          "exampleJa": "契約交渉の状況は、随時お知らせします。"
+        }
+      ],
+      "tipJa": "注意してほしいことを前もって伝えるなら heads-up。対応は不要で「見ておいて」なら for visibility や FYI。"
+    },
+    {
+      "id": "raise-issue",
+      "themeJa": "問題を指摘する",
+      "commonMeaningJa": "気づいた問題や懸念を表に出して伝える",
+      "category": "communication",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "注意すべき点として指摘する。目印の旗を立てるイメージ。",
+          "termId": "flag"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "隠れていた問題や情報を表に出す。調査や分析の結果として使うことが多い。",
+          "termId": "surface"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "懸念や論点を正式に持ち出す。\"raise a concern\" の形。",
+          "expression": "raise",
+          "exampleEn": "Several stakeholders raised concerns about the data privacy risks.",
+          "exampleJa": "複数の関係者が、データプライバシーのリスクについて懸念を示した。"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "問題点をはっきり名指しして指摘する。率直さが強く、場合によっては非難に聞こえる。",
+          "expression": "call out",
+          "exampleEn": "Thanks for calling out the gap in our testing plan.",
+          "exampleJa": "テスト計画の抜けを指摘してくれてありがとう。"
+        }
+      ],
+      "tipJa": "「気をつけて」と注意を促すなら flag。隠れていた問題を見つけて出すなら surface。正式な場で問題提起するなら raise。"
+    },
+    {
+      "id": "try-small",
+      "themeJa": "小さく試す",
+      "commonMeaningJa": "本格導入の前に、小さな規模で試す",
+      "category": "tech-data",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "実現可能性を確かめるための検証。技術的に動くかどうかを確かめる段階。",
+          "termId": "poc"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "最小限の機能で出す最初の製品。実際の利用者の反応から学ぶ目的がある。",
+          "termId": "mvp"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "限られた部署や期間で、実際の業務に試験導入する。",
+          "expression": "pilot",
+          "exampleEn": "We'll run a three-month pilot with one business unit before the full rollout.",
+          "exampleJa": "全社展開の前に、1事業部で3か月の試験導入を行います。"
+        }
+      ],
+      "tipJa": "技術的にできるかを確かめるなら PoC。利用者に使ってもらう最初の製品なら MVP。限られた範囲で運用してみるなら pilot。"
+    },
+    {
+      "id": "start-over",
+      "themeJa": "一からやり直す",
+      "commonMeaningJa": "これまでの案を捨てて、最初から作り直す",
+      "category": "idioms",
+      "members": [
+        {
+          "formality": "casual",
+          "usageJa": "計画がうまくいかず、白紙に戻して練り直す。\"It's back to the drawing board.\" の形。",
+          "termId": "back-to-the-drawing-board"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "既存のものを使わず、ゼロから作る。失敗を前提としない。",
+          "expression": "start from scratch",
+          "exampleEn": "The old code is too messy, so we're starting from scratch.",
+          "exampleJa": "古いコードは複雑すぎるので、ゼロから作り直します。"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "振り出しに戻る。努力が無駄になった落胆を含む。",
+          "expression": "back to square one",
+          "exampleEn": "The client rejected all three options, so we're back to square one.",
+          "exampleJa": "クライアントが3案とも却下したので、振り出しに戻りました。"
+        }
+      ],
+      "tipJa": "計画が失敗して練り直すなら back to the drawing board。何もない状態から作るなら start from scratch。"
+    },
+    {
+      "id": "ultimately",
+      "themeJa": "結局のところ",
+      "commonMeaningJa": "いろいろあっても、最終的に大事なこと",
+      "category": "idioms",
+      "members": [
+        {
+          "formality": "casual",
+          "usageJa": "結局のところ。最も大事な点を切り出すときの決まり文句。",
+          "termId": "at-the-end-of-the-day"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "最終的には。文書や改まった発表で使う。",
+          "expression": "ultimately",
+          "exampleEn": "Ultimately, the decision depends on the client's appetite for risk.",
+          "exampleJa": "最終的には、判断はクライアントがどこまでリスクを取れるかしだいです。"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "何だかんだ言っても。議論を締めくくるときに使う。",
+          "expression": "when all is said and done",
+          "exampleEn": "When all is said and done, users only care whether the app works.",
+          "exampleJa": "何だかんだ言っても、利用者が気にするのはアプリが動くかどうかだけだ。"
+        }
+      ],
+      "tipJa": "会話で結論を切り出すなら at the end of the day。文書では ultimately が落ち着く。"
+    },
+    {
+      "id": "postpone",
+      "themeJa": "後回しにする・保留にする",
+      "commonMeaningJa": "今は扱わず、優先度を下げて後に回す",
+      "category": "idioms",
+      "members": [
+        {
+          "formality": "casual",
+          "usageJa": "優先度を下げて、しばらく後回しにする。完全にやめるわけではない。",
+          "termId": "put-on-the-back-burner"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "会議で今は扱わない論点を一時的に置いておく場所（名詞）。\"Let's put that in the parking lot.\" のように使う。",
+          "termId": "parking-lot"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "議題を正式に保留にする（米国）。英国では逆に「議題に載せる」の意味になるので注意。",
+          "termId": "table"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "判断や対応を後の時期に延ばす。公式な文書や議事録で使う。",
+          "expression": "defer",
+          "exampleEn": "The steering committee decided to defer the decision until the third quarter.",
+          "exampleJa": "運営委員会は、判断を第3四半期まで延ばすことにした。"
+        }
+      ],
+      "tipJa": "会議で論点を一時的に置いておくなら parking lot、優先度を下げるなら put on the back burner。table は米英で意味が逆になるので、相手を選んで使う。"
+    },
+    {
+      "id": "make-use",
+      "themeJa": "活用する",
+      "commonMeaningJa": "すでにある資源や強みをうまく使う",
+      "category": "business-usage",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "既存の資源を活用して、より大きな成果につなげる。多用すると大げさに聞こえる。",
+          "termId": "leverage"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "まだ使われていない資源や市場を引き出して使う。",
+          "expression": "tap into",
+          "exampleEn": "We can tap into the client's existing customer data to personalize the offers.",
+          "exampleJa": "クライアントの既存の顧客データを使って、提案を個別化できます。"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "「使う」の改まった言い方。報告書で使うが、多用すると硬く聞こえる。",
+          "expression": "utilize",
+          "exampleEn": "Only 40% of the purchased licenses are currently utilized.",
+          "exampleJa": "購入したライセンスのうち、現在使われているのは40%だけです。"
+        }
+      ],
+      "tipJa": "強みや資産をてこにして成果を広げるなら leverage。まだ使っていない資源を引き出すなら tap into。"
+    },
+    {
+      "id": "pre-share",
+      "themeJa": "事前に案を見せて意見を聞く",
+      "commonMeaningJa": "正式に決める前に、関係者に案を共有しておく",
+      "category": "business-usage",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "正式決定の前に、複数の関係者へ案を共有して意見を集める。根回しに近い。",
+          "termId": "socialize"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "決める前に、特定の人に案を見せて意見をもらう。\"run it by someone\" の形。",
+          "expression": "run by",
+          "exampleEn": "Let me run the new timeline by my manager before we commit.",
+          "exampleJa": "確約する前に、新しいスケジュールを上司に見てもらいます。"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "相手の考えや反応を、それとなく探る。",
+          "expression": "sound out",
+          "exampleEn": "Can you sound out the finance team about extending the budget?",
+          "exampleJa": "予算の延長について、財務チームの感触を探ってもらえますか。"
+        }
+      ],
+      "tipJa": "複数の関係者に案をなじませるなら socialize。特定の人に軽く意見を聞くなら run by。"
+    },
+    {
+      "id": "explain",
+      "themeJa": "詳しく説明する",
+      "commonMeaningJa": "内容を相手が分かるように詳しく伝える",
+      "category": "business-usage",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "資料や手順を、順を追って説明する。\"walk someone through 〜\" の形。",
+          "termId": "walk-through"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "複雑な内容を要素に分解して、詳しく説明する。",
+          "termId": "unpack"
+        },
+        {
+          "formality": "casual",
+          "usageJa": "補足の背景情報や具体的な説明。\"add some color\" のように名詞で使う。",
+          "termId": "color"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "説明をさらに詳しくする。\"Could you elaborate on 〜?\" と丁寧に頼む形で使う。",
+          "expression": "elaborate",
+          "exampleEn": "Could you elaborate on how the model handles missing data?",
+          "exampleJa": "モデルが欠損データをどう扱うのか、もう少し詳しく説明していただけますか。"
+        }
+      ],
+      "tipJa": "資料や手順を順番に説明するなら walk through。複雑な話を分解するなら unpack。背景や具体例を足すなら color。"
+    },
+    {
+      "id": "take-the-lead",
+      "themeJa": "中心になって進める",
+      "commonMeaningJa": "自分が責任を持って物事を前に進める",
+      "category": "business-usage",
+      "members": [
+        {
+          "formality": "neutral",
+          "usageJa": "主導して推し進める。前に進める推進力に重点がある。",
+          "termId": "drive"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "責任者として最後まで受け持つ。成果への責任に重点がある。",
+          "termId": "own"
+        },
+        {
+          "formality": "neutral",
+          "usageJa": "人やチームを率いる、最も一般的な言い方。",
+          "expression": "lead",
+          "exampleEn": "Our new manager will lead the data migration workstream.",
+          "exampleJa": "新任のマネージャーが、データ移行の作業領域を率います。"
+        },
+        {
+          "formality": "formal",
+          "usageJa": "新しい取り組みの先頭に立って推進する。報告や紹介文で使う。",
+          "expression": "spearhead",
+          "exampleEn": "She spearheaded the company's move to cloud-based analytics.",
+          "exampleJa": "彼女が、会社のクラウド型分析への移行を先頭に立って進めた。"
+        }
+      ],
+      "tipJa": "前に進める推進力を言うなら drive。最後まで責任を持つことを言うなら own。新しい取り組みの先頭に立つなら spearhead。"
+    }
+  ]
 }
