@@ -78,6 +78,7 @@ async function main() {
   };
   // 画面を公開したコンテンツは、0件になると静的生成できないためエラーにする（SR-8・SY-8）
   const result = buildContent({ termPages, storyPages, synonymPages }, previous, new Date().toISOString(), {
+    stories: { requireAtLeastOne: true },
     synonyms: { requireAtLeastOne: true },
   });
 

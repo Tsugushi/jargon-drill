@@ -18,10 +18,10 @@ import {
 const terms = termsFile.terms as Term[];
 const groups = synonymsFile.groups as unknown as SynonymGroup[];
 
-// 画面を公開したコンテンツは requireAtLeastOne: true（SR-8・SY-8）。ストーリーは画面の公開時に true にする
+// 画面を公開したコンテンツは requireAtLeastOne: true（SR-8・SY-8）
 describe("src/data のストーリー・類義語（data-model.md 5〜6章）", () => {
   it("stories.json が SR-1〜SR-8 を満たす", () => {
-    expect(validateStoriesFile(storiesFile, terms).errors).toEqual([]);
+    expect(validateStoriesFile(storiesFile, terms, { requireAtLeastOne: true }).errors).toEqual([]);
   });
 
   it("synonyms.json が SY-1〜SY-9 を満たす", () => {
