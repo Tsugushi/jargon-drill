@@ -1,5 +1,6 @@
 // Notion用語DBのページ → Term への変換（docs/data-model.md 3章）。副作用のない関数だけを置く。
 import { categoryIdFromName, CATEGORY_IDS } from "../src/data/categories";
+import type { ExclusionPair } from "../src/data/exclusions";
 import type { Term, TermsFile } from "../src/data/types";
 import { validateTerms } from "../src/data/validate";
 
@@ -13,6 +14,7 @@ export type NotionProperty =
   | { type: "select"; select: { name: string } | null }
   | { type: "checkbox"; checkbox: boolean }
   | { type: "relation"; relation: { id: string }[] }
+  | { type: "number"; number: number | null }
   | { type: string; [key: string]: unknown };
 
 export type NotionPage = { id: string; properties: Record<string, NotionProperty> };
@@ -35,7 +37,7 @@ export const PROP = {
 
 export const PUBLISHED_STATUS = "確認済み";
 
-function text(p: NotionProperty | undefined): string {
+export function text(p: NotionProperty | undefined): string {
   if (!p) return "";
   if (p.type === "title") return (p as { title: RichText[] }).title.map((t) => t.plain_text).join("").trim();
   if (p.type === "rich_text")
@@ -43,19 +45,23 @@ function text(p: NotionProperty | undefined): string {
   return "";
 }
 
-function selectName(p: NotionProperty | undefined): string {
+export function selectName(p: NotionProperty | undefined): string {
   return p?.type === "select" ? ((p as { select: { name: string } | null }).select?.name ?? "") : "";
 }
 
-function checkbox(p: NotionProperty | undefined): boolean {
+export function checkbox(p: NotionProperty | undefined): boolean {
   return p?.type === "checkbox" ? Boolean((p as { checkbox: boolean }).checkbox) : false;
 }
 
-function relationIds(p: NotionProperty | undefined): string[] {
+export function relationIds(p: NotionProperty | undefined): string[] {
   return p?.type === "relation" ? (p as { relation: { id: string }[] }).relation.map((r) => r.id) : [];
 }
 
-const normalizeId = (id: string) => id.replace(/-/g, "");
+export function numberValue(p: NotionProperty | undefined): number | null {
+  return p?.type === "number" ? ((p as { number: number | null }).number ?? null) : null;
+}
+
+export const normalizeId = (id: string) => id.replace(/-/g, "");
 
 export function statusOf(page: NotionPage): string {
   return selectName(page.properties[PROP.status]);
@@ -140,9 +146,14 @@ export type SyncResult = {
  * 同期の判定部分（書き出し以外）。検証エラーがあれば file=null。
  * 用語の内容が前回と同じなら generatedAt を維持し、無駄な差分を出さない。
  */
-export function buildTermsFile(pages: readonly NotionPage[], previous: TermsFile | null, now: string): SyncResult {
+export function buildTermsFile(
+  pages: readonly NotionPage[],
+  previous: TermsFile | null,
+  now: string,
+  synonymPairs: readonly ExclusionPair[] = [],
+): SyncResult {
   const { terms, warnings } = mapPagesToTerms(pages);
-  const v = validateTerms(terms);
+  const v = validateTerms(terms, synonymPairs);
   const allWarnings = [...warnings, ...v.warnings];
   if (v.errors.length) return { file: null, changed: false, errors: v.errors, warnings: allWarnings };
   const changed = !previous || JSON.stringify(previous.terms) !== JSON.stringify(terms);

@@ -9,7 +9,7 @@
 
 ## 決定
 
-- 同期スクリプト `scripts/sync-terms.ts` を**オーナーのPCで手動実行**する（`npm run sync:terms`）。
+- 同期スクリプト `scripts/sync-terms.ts` を**オーナーのPCで手動実行**する（`npm run sync:terms`）。※ v1.1 でストーリー・類義語と合わせて `scripts/sync-content.ts`（`npm run sync:content`）に統合した（ADR 0006）
   - Notion のトークンとデータソースIDは `.env.local`（`NOTION_TOKEN`、`NOTION_TERMS_DATA_SOURCE_ID`）に置き、コミットしない。
   - ステータスが「確認済み」の用語だけを取得し、[検証ルール](../data-model.md) V-1〜V-7 を満たさなければ書き出さずに終了する。
   - `src/data/terms.json` を書き出し、`content/〜` ブランチでPRを作る。
