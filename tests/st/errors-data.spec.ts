@@ -138,9 +138,9 @@ test.describe("ST 4.6 データ", () => {
         if (score >= 0.3) pairs.push({ a: a.id, b: b.id, score: Math.round(score * 100) / 100, ma: a.meaningJa, mb: b.meaningJa });
       }
     pairs.sort((x, y) => y.score - x.score);
-    mkdirSync("test-results", { recursive: true });
-    writeFileSync("test-results/st-d03-similar-pairs.json", JSON.stringify(pairs, null, 2));
-    info.annotations.push({ type: "measure", description: `意味が近い候補 ${pairs.length}組（test-results/st-d03-similar-pairs.json）` });
+    mkdirSync("st-results", { recursive: true });
+    writeFileSync("st-results/st-d03-similar-pairs.json", JSON.stringify(pairs, null, 2));
+    info.annotations.push({ type: "measure", description: `意味が近い候補 ${pairs.length}組（st-results/st-d03-similar-pairs.json）` });
   });
 
   test("ST-S01補 ソースに dangerouslySetInnerHTML を使っていない", async ({ browserName }, info) => {

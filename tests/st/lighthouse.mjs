@@ -1,41 +1,48 @@
-// ST-P01：Lighthouse（モバイル既定：シミュレートした低速4G・CPU 4倍低速化）で各ページを3回計測し、中央値を出す。
-// 使い方: CHROME_PATH=<chrome.exe> node tests/st/lighthouse.mjs [baseURL]
-import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// ST-P01：Lighthouse の計測結果（st-results/lighthouse/*.json）を集計して中央値を出す。
+//
+// 計測（モバイル既定：シミュレートした低速4G・CPU 4倍低速化、各ページ3回）はシェルから実行する。
+// Node の子プロセスから起動すると、この開発環境のサンドボックスで Chrome が起動できないため（spawn UNKNOWN）。
+//
+//   for p in "/" "/quiz?src=all&n=10" "/review" "/terms"; do
+//     name=$(echo "$p" | sed 's/[^a-zA-Z0-9]\+/_/g')
+//     for i in 0 1 2; do
+//       node node_modules/lighthouse/cli/index.js "https://jargon-drill.vercel.app$p" --only-categories=performance \
+//         --output=json --output-path="st-results/lighthouse/${name}-$i.json" --quiet \
+//         "--chrome-flags=--headless=new --no-sandbox" --chrome-path="<chrome.exe>"
+//     done
+//   done
+//   node tests/st/lighthouse.mjs
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const base = process.argv[2] ?? "https://jargon-drill.vercel.app";
-const pages = ["/", "/quiz?src=all&n=10", "/review", "/terms"];
-const RUNS = 3;
-const chrome = process.env.CHROME_PATH;
-mkdirSync("st-results/lighthouse", { recursive: true });
-
+const DIR = "st-results/lighthouse";
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
-const result = {};
-for (const path of pages) {
-  const runs = [];
-  for (let i = 0; i < RUNS; i++) {
-    const out = `st-results/lighthouse/${path.replace(/[^a-z0-9]+/gi, "_") || "root"}-${i}.json`;
-    // シェルを介さずに Lighthouse の CLI を Node で直接実行する（Windows で引数の空白が分割されないように）
-    execFileSync(
-      process.execPath,
-      ["node_modules/lighthouse/cli/index.js", base + path, "--only-categories=performance", "--output=json", `--output-path=${out}`, "--quiet",
-        "--chrome-flags=--headless=new --no-sandbox", ...(chrome ? [`--chrome-path=${chrome}`] : [])],
-      { stdio: "inherit" },
-    );
-    const lhr = JSON.parse(readFileSync(out, "utf8"));
-    const a = lhr.audits;
-    runs.push({
-      score: Math.round(lhr.categories.performance.score * 100),
-      fcp: a["first-contentful-paint"].numericValue,
-      lcp: a["largest-contentful-paint"].numericValue,
-      tbt: a["total-blocking-time"].numericValue,
-      cls: a["cumulative-layout-shift"].numericValue,
-      bytes: a["total-byte-weight"].numericValue,
-    });
-  }
-  result[path] = Object.fromEntries(
-    Object.keys(runs[0]).map((k) => [k, k === "cls" ? +median(runs.map((r) => r[k])).toFixed(3) : Math.round(median(runs.map((r) => r[k])))]),
-  );
-  console.log(path, JSON.stringify(result[path]));
+const groups = {};
+for (const f of readdirSync(DIR).filter((f) => /-\d+\.json$/.test(f))) {
+  const lhr = JSON.parse(readFileSync(`${DIR}/${f}`, "utf8"));
+  const page = new URL(lhr.finalDisplayedUrl ?? lhr.finalUrl).pathname + new URL(lhr.finalDisplayedUrl ?? lhr.finalUrl).search;
+  const a = lhr.audits;
+  (groups[page] ??= []).push({
+    score: Math.round(lhr.categories.performance.score * 100),
+    fcp: a["first-contentful-paint"].numericValue,
+    lcp: a["largest-contentful-paint"].numericValue,
+    tbt: a["total-blocking-time"].numericValue,
+    cls: a["cumulative-layout-shift"].numericValue,
+    kb: a["total-byte-weight"].numericValue / 1024,
+    throttling: `${lhr.configSettings.formFactor} rtt=${lhr.configSettings.throttling.rttMs}ms down=${Math.round(lhr.configSettings.throttling.throughputKbps)}kbps cpu×${lhr.configSettings.throttling.cpuSlowdownMultiplier}`,
+  });
 }
-writeFileSync("st-results/lighthouse/summary.json", JSON.stringify({ base, measuredAt: new Date().toISOString(), result }, null, 2));
+const result = {};
+for (const [page, runs] of Object.entries(groups)) {
+  result[page] = {
+    runs: runs.length,
+    score: median(runs.map((r) => r.score)),
+    fcpMs: Math.round(median(runs.map((r) => r.fcp))),
+    lcpMs: Math.round(median(runs.map((r) => r.lcp))),
+    tbtMs: Math.round(median(runs.map((r) => r.tbt))),
+    cls: +median(runs.map((r) => r.cls)).toFixed(3),
+    totalKB: Math.round(median(runs.map((r) => r.kb))),
+    conditions: runs[0].throttling,
+  };
+  console.log(page, JSON.stringify(result[page]));
+}
+writeFileSync(`${DIR}/summary.json`, JSON.stringify({ measuredAt: new Date().toISOString(), result }, null, 2));
