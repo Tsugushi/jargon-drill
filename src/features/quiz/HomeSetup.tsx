@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { CATEGORIES, TERMS, type CategoryId } from "@/data";
 import { useProgress } from "@/features/progress/useProgress";
 import { DEFAULT_SETUP, QUESTION_COUNTS, selectPool, type QuizSetup } from "./engine";
 import { toQuery } from "./query";
+import { StarIcon } from "@/components/ui/StarIcon";
 
 type Draft = Pick<QuizSetup, "categories" | "importantOnly" | "count">;
 
@@ -27,7 +28,7 @@ export function HomeSetup() {
     router.push(`/quiz${toQuery(setup)}`);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Enter" || e.repeat) return;
       const t = e.target;
@@ -98,7 +99,7 @@ export function HomeSetup() {
           className="h-5 w-5 accent-zinc-900 dark:accent-zinc-100"
         />
         <span>
-          <span className="text-amber-600 dark:text-amber-400" aria-hidden="true">★</span>重要表現だけ
+          <StarIcon filled className="mr-0.5 text-amber-600 dark:text-amber-400" />重要表現だけ
         </span>
       </label>
 

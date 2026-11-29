@@ -28,3 +28,10 @@ test("#id 付きで開くとその用語が展開される", async ({ page }) =>
   await page.goto("/terms#circle-back");
   await expect(page.getByRole("button", { name: /circle back/, expanded: true })).toBeVisible();
 });
+
+test("表示直後に入力した検索語でも絞り込まれる（#12 の回帰テスト）", async ({ page }) => {
+  await page.goto("/terms");
+  // 読み込み完了を待たずにすぐ入力する（ハイドレーション前の入力を想定）
+  await page.getByRole("searchbox", { name: "用語を検索" }).fill("strawman");
+  await expect(page.locator("main li")).toHaveCount(1);
+});

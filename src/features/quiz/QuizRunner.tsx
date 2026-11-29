@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getCategory, TERMS, type Term } from "@/data";
 import { progressStore } from "@/features/progress/store";
 import { useProgress } from "@/features/progress/useProgress";
@@ -13,6 +13,7 @@ import { TermExplanation } from "@/features/terms/TermExplanation";
 import { TermRow } from "@/features/terms/TermRow";
 import { buildQuestions, buildQuizSet, type QuizSet, type QuizSetup } from "./engine";
 import { parseSetup } from "./query";
+import { StarIcon } from "@/components/ui/StarIcon";
 
 const noopSubscribe = () => () => {};
 const RESULT_ENTER_GUARD_MS = 500;
@@ -36,7 +37,7 @@ function QuizRunnerInner() {
   const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [run, setRun] = useState<{ key: number; onlyIds?: string[] }>({ key: 0 });
 
-  if (!isClient) return <p className="py-16 text-center text-zinc-500">準備しています…</p>;
+  if (!isClient) return <p className="py-16 text-center text-zinc-600 dark:text-zinc-400">準備しています…</p>;
   return (
     <QuizSession
       key={run.key}
@@ -124,8 +125,8 @@ function QuizSession({
     else if (phase === "result") resultHeadingRef.current?.focus();
   }, [phase, index]);
 
-  // キーボード操作（screens.md 4章）
-  useEffect(() => {
+  // キーボード操作（screens.md 4章）。描画前に登録し、問題が表示された直後のキー入力も取りこぼさない（ST で検出）
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
@@ -193,7 +194,7 @@ function QuizSession({
       <div className="space-y-2 text-center">
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
           {category.name}
-          {q.term.important ? <span role="img" className="ml-1 text-amber-600 dark:text-amber-400" aria-label="重要表現">★</span> : null}
+          {q.term.important ? <span role="img" className="ml-1 text-amber-600 dark:text-amber-400" aria-label="重要表現"><StarIcon filled /></span> : null}
         </p>
         <div className="flex items-center justify-center gap-3">
           <h1 ref={questionHeadingRef} tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none" lang="en">
@@ -274,7 +275,7 @@ function EmptyQuiz({ setup }: { setup: QuizSetup }) {
     setup.src === "review"
       ? "復習する用語はありません。通常のクイズで間違えた用語がここに入ります。"
       : setup.src === "bookmarks"
-        ? "ブックマークはまだありません。解説や用語一覧の☆で登録できます。"
+        ? "ブックマークはまだありません。解説や用語一覧の星のボタンで登録できます。"
         : "条件に合う用語がありません。";
   return (
     <div className="space-y-6 py-12 text-center">

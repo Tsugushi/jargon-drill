@@ -1,6 +1,7 @@
 "use client";
 
 import { useProgress } from "@/features/progress/useProgress";
+import { StarIcon } from "@/components/ui/StarIcon";
 
 export function BookmarkToggle({ termId, term }: { termId: string; term: string }) {
   const { progress, bookmark } = useProgress();
@@ -14,7 +15,7 @@ export function BookmarkToggle({ termId, term }: { termId: string; term: string 
       onClick={() => bookmark(termId)}
       className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-2xl text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-zinc-800"
     >
-      <span aria-hidden="true">{on ? "★" : "☆"}</span>
+      <StarIcon filled={on} />
     </button>
   );
 }

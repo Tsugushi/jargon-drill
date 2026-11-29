@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "sync:terms": "node --env-file=.env.local --import tsx scripts/sync-terms.ts"
+    "sync:terms": "node --env-file=.env.local --import tsx scripts/sync-terms.ts",
+    "test:st": "playwright test -c playwright.st.config.ts",
+    "test:st:perf": "playwright test -c playwright.st.perf.config.ts"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -20,6 +22,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@notionhq/client": "^5.32.0",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
@@ -33,6 +36,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsdom": "^29.1.1",
+    "lighthouse": "^13.6.0",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
