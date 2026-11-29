@@ -17,3 +17,11 @@ describe("buildExclusionMap", () => {
     expect(buildExclusionMap([t("a"), t("b")]).size).toBe(0);
   });
 });
+
+describe("buildExclusionMap（類義語の組）", () => {
+  it("追加の組も双方向に展開し、用語の除外と合わせる", () => {
+    const map = buildExclusionMap([t("a", ["b"]), t("b"), t("c")], [["a", "c"]]);
+    expect([...(map.get("a") ?? [])].sort()).toEqual(["b", "c"]);
+    expect([...(map.get("c") ?? [])]).toEqual(["a"]);
+  });
+});

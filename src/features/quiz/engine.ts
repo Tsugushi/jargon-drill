@@ -1,6 +1,7 @@
 // 出題・誤答選択・採点（docs/basic-design.md 6.2）。React に依存しない純粋関数だけを置く。
 import type { CategoryId } from "@/data/categories";
-import { buildExclusionMap } from "@/data/exclusions";
+import { SYNONYM_EXCLUSION_PAIRS } from "@/data";
+import { buildExclusionMap, type ExclusionPair } from "@/data/exclusions";
 import type { Term } from "@/data/types";
 import { shuffle, type Rng } from "@/lib/random";
 
@@ -78,14 +79,18 @@ export type QuizSet = {
   skipped: string[]; // 4択を作れずに外した用語ID（本番データでは V-7 により発生しない）
 };
 
-/** 用語リストからセットを作る（出題順はシャッフル） */
+/**
+ * 用語リストからセットを作る（出題順はシャッフル）。
+ * 誤答除外には、用語の除外リストに加えて、同じ類義語グループの組を使う（synonyms.md 7章）
+ */
 export function buildQuestions(
   pool: readonly Term[],
   allTerms: readonly Term[],
   count: number,
   rng: Rng,
+  synonymPairs: readonly ExclusionPair[] = SYNONYM_EXCLUSION_PAIRS,
 ): QuizSet {
-  const exclusions = buildExclusionMap(allTerms);
+  const exclusions = buildExclusionMap(allTerms, synonymPairs);
   const questions: Question[] = [];
   const skipped: string[] = [];
   for (const term of shuffle(pool, rng)) {

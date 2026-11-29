@@ -52,26 +52,37 @@ AIレビュー（`ai-review`）は必須チェックに**入れない**（方針
    - Settings → Deployment Protection：プレビューはデフォルトの Vercel Authentication のままでよい（本番は公開）
 6. （任意）Vercel のデプロイ成功をブランチ保護の必須チェックに加える場合は、B の status checks に `Vercel` を追加
 
-## D. 用語データの同期（Notion → `src/data/terms.json`）
+## D. コンテンツの同期（Notion → `src/data/*.json`）
 
-用語の追加・修正は Notion の [Jargon用語DB](https://app.notion.com/p/427f1395f43181f0bb65e46df49a8666) で行い、ステータスを **確認済み** にしてから同期する（ADR 0003）。
+用語・ストーリー・類義語は Notion で編集し、ステータスを **確認済み** にしてから同期する（ADR 0003・0006）。1回の同期で次の4ファイルをまとめて書き出す。
+
+| Notion | 書き出すファイル |
+| --- | --- |
+| [Jargon用語DB](https://app.notion.com/p/427f1395f43181f0bb65e46df49a8666) | `src/data/terms.json` |
+| [ストーリーDB](https://app.notion.com/p/427f1395f43181bd9eb2fcb0e818dd52) | `src/data/stories.json` |
+| [類義語グループDB](https://app.notion.com/p/427f1395f43181f69c56c8b3055e2a08)・[類義語の表現DB](https://app.notion.com/p/427f1395f431810a95a2ce86c2e5a473) | `src/data/synonyms.json`、`src/data/synonym-exclusions.json`（誤答除外の組） |
 
 ### 初回だけ：Notion インテグレーションの準備（オーナーが行う）
 
 1. https://www.notion.so/profile/integrations → **New integration**（種類：Internal、権限：Read content のみ）→ 作成後に表示される **Internal Integration Secret** をコピー
-2. Notion で「Business Jargon English」ページを開き、右上 **…** → **Connections** → 作成したインテグレーションを追加（配下の用語DBも読めるようになる）
-3. リポジトリ直下で `.env.example` を `.env.local` にコピーし、`NOTION_TOKEN=` にシークレットを貼り付ける（`.env.local` はコミットされない。チャットや PR には貼らない）
+2. Notion で「Business Jargon English」ページを開き、右上 **…** → **Connections** → 作成したインテグレーションを追加（配下の用語DB・ストーリーDB・類義語の2つのDBも読めるようになる。DBを別の場所に移した場合は、そのDBにも接続を追加する）
+3. リポジトリ直下で `.env.example` を `.env.local` にコピーし、`NOTION_TOKEN=` にシークレットを貼り付ける（`.env.local` はコミットされない。チャットや PR には貼らない）。各データソースIDは `.env.example` に入っている値のままでよい
+   - 既に `.env.local` がある場合は、`.env.example` の `NOTION_STORIES_DATA_SOURCE_ID` 以下の3行を追記する
 
 ### 同期の手順
 
 ```bash
 git switch main && git pull
 git switch -c content/<変更内容>
-npm run sync:terms        # 確認済みの用語だけを書き出す。検証エラーがあれば書き出さずに終了
-git diff src/data/terms.json
+npm run sync:content      # 確認済みのものだけを書き出す。検証エラーが1件でもあれば、どのファイルも書き出さずに終了
+git diff src/data
 npm run check
-git commit -am "content: <変更内容>" && git push -u origin HEAD   # → PR
+git add src/data && git commit -m "content: <変更内容>" && git push -u origin HEAD   # → PR
 ```
 
+- `npm run sync:terms` は互換のため残してあり、`sync:content` と同じ処理を行う
+- データソースIDが未設定のコンテンツは同期を飛ばし、既存の JSON をそのまま使う（警告を表示）
 - 誤答除外の相手が確認済みでない場合は、警告を出してその除外を外して書き出す（data-model.md V-4）
-- `terms.json` は手で編集しない
+- ストーリーの本文の記法（`[[用語ID]]`、引用＝台詞、区切り線＝オチ）の誤りや、下書きの用語の参照はエラーになる（data-model.md SR-1〜8）。直すか、そのストーリーを「確認待ち」に戻すと出力対象から外れる
+- 類義語の組を加えて誤答の候補が足りなくなる用語があればエラーになる（SY-7）。グループの分け方を見直す
+- `src/data/*.json` は手で編集しない

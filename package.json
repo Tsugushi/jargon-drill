@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test",
-    "sync:terms": "node --env-file=.env.local --import tsx scripts/sync-terms.ts",
+    "sync:content": "node --env-file=.env.local --import tsx scripts/sync-content.ts",
+    "sync:terms": "npm run sync:content",
     "test:st": "playwright test -c playwright.st.config.ts",
     "test:st:perf": "playwright test -c playwright.st.perf.config.ts"
   },

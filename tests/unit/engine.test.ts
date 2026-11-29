@@ -111,3 +111,17 @@ describe("buildQuizSet / buildQuestions", () => {
     expect(set.questions.map((q) => q.term.id).sort()).toEqual(["b", "c", "d", "e"]);
   });
 });
+
+describe("類義語グループの組を誤答除外に使う（synonyms.md 7章）", () => {
+  it("同じグループの収録語は、同じ問題の選択肢に並ばない", () => {
+    const pairs = [["circle-back", "take-it-offline"]] as const;
+    const pool = TERMS.filter((t) => t.id === "circle-back" || t.id === "take-it-offline");
+    for (let seed = 1; seed <= 50; seed++) {
+      const set = buildQuestions(pool, TERMS, 2, seededRng(seed), pairs);
+      for (const q of set.questions) {
+        const ids = q.choices.map((c) => c.termId);
+        expect(ids.includes("circle-back") && ids.includes("take-it-offline")).toBe(false);
+      }
+    }
+  });
+});

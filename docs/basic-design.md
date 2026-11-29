@@ -29,7 +29,7 @@ flowchart LR
     DB[(用語DB)]
   end
   subgraph Local["オーナーのPC"]
-    S[scripts/sync-terms.ts]
+    S[scripts/sync-content.ts]
   end
   subgraph GitHub
     J[src/data/terms.json]
@@ -127,7 +127,7 @@ src/
 └── lib/
     └── random.ts             # シード付き乱数・シャッフル
 scripts/
-└── sync-terms.ts             # Notion → terms.json
+└── sync-content.ts           # Notion → terms / stories / synonyms の JSON（ADR 0006）
 ```
 
 依存の向きは `app → features → (data, lib, components/ui)` の一方向とする。`features` 同士の参照は `terms`・`speech`・`progress` を他から使う場合のみ許可し、循環させない。

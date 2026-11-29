@@ -45,7 +45,7 @@ npm run dev        # 開発サーバー
 npm run check      # lint + typecheck + unit test（PR前に必ず実行）
 npm run test:e2e   # Playwright（要: npm run build。未起動なら自動で next start）
 npm run build      # 本番ビルド
-npm run sync:terms # Notion → src/data/terms.json（要 .env.local。docs/setup.md D章）
+npm run sync:content # Notion → src/data/*.json（用語・ストーリー・類義語。要 .env.local。docs/setup.md D章）
 ```
 
 ## 設計上の必須要件（PRDの最優先要件）

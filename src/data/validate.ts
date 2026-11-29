@@ -2,7 +2,7 @@
 // 同期スクリプトとユニットテストからのみ使う（zod はアプリの実行時バンドルに含めない）。
 import { z } from "zod";
 import { CATEGORY_IDS } from "./categories";
-import { buildExclusionMap } from "./exclusions";
+import { buildExclusionMap, type ExclusionPair } from "./exclusions";
 import type { Term, TermsFile } from "./types";
 
 const nonEmpty = z.string().trim().min(1);
@@ -30,7 +30,10 @@ const fileSchema = z.object({
 
 export type ValidationResult = { errors: string[]; warnings: string[] };
 
-export function validateTerms(terms: readonly Term[]): ValidationResult {
+/**
+ * V-1〜V-7。synonymPairs を渡すと、類義語グループの組も誤答除外に含めて V-7 を確認する（SY-7）
+ */
+export function validateTerms(terms: readonly Term[], synonymPairs: readonly ExclusionPair[] = []): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
@@ -87,7 +90,7 @@ export function validateTerms(terms: readonly Term[]): ValidationResult {
   }
 
   // V-7
-  const exclusion = buildExclusionMap(terms);
+  const exclusion = buildExclusionMap(terms, synonymPairs);
   for (const t of terms) {
     const excluded = exclusion.get(t.id) ?? new Set<string>();
     const candidates = terms.filter(
@@ -99,7 +102,10 @@ export function validateTerms(terms: readonly Term[]): ValidationResult {
   return { errors, warnings };
 }
 
-export function validateTermsFile(data: unknown): ValidationResult & { file?: TermsFile } {
+export function validateTermsFile(
+  data: unknown,
+  synonymPairs: readonly ExclusionPair[] = [],
+): ValidationResult & { file?: TermsFile } {
   const r = fileSchema.safeParse(data);
   if (!r.success) {
     return {
@@ -108,5 +114,5 @@ export function validateTermsFile(data: unknown): ValidationResult & { file?: Te
     };
   }
   const file = r.data as TermsFile;
-  return { ...validateTerms(file.terms), file };
+  return { ...validateTerms(file.terms, synonymPairs), file };
 }
