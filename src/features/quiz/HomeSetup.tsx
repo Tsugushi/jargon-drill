@@ -33,6 +33,7 @@ export function HomeSetup() {
       if (e.key !== "Enter" || e.repeat) return;
       const t = e.target;
       if (t instanceof HTMLElement && t.closest("button, a, input, textarea, select")) return;
+      if (document.querySelector("dialog[open]")) return; // 「Jargonとは？」を開いている間は始めない
       e.preventDefault();
       start();
     };
@@ -48,20 +49,68 @@ export function HomeSetup() {
   };
 
   const countIn = (id: CategoryId) => TERMS.filter((t) => t.category === id).length;
+  // 出題範囲のチップ（visual-design.md 7.3）
   const chip = (active: boolean) =>
-    `min-h-11 rounded-full border px-4 text-sm transition-colors ${
-      active
-        ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
-        : "border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+    `min-h-10 rounded-xl border-2 px-3.5 text-sm transition-colors ${
+      active ? "border-primary bg-surface-tint font-bold text-on-tint" : "border-line bg-surface text-ink hover:border-primary"
     }`;
+  const focusRing = "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]";
 
   return (
-    <div className="space-y-7">
-      <p className="text-zinc-600 dark:text-zinc-400">会議前の5分で、Jargonをテンポよく。</p>
+    <div className="space-y-5">
+      {/* ヒーローカード：開いたらすぐスタートできる（visual-design.md 7.2） */}
+      <section
+        aria-labelledby="home-title"
+        className="space-y-3.5 rounded-[20px] bg-primary p-5 text-on-primary shadow-[0_6px_0_var(--primary-strong)]"
+      >
+        <p className="text-xs font-bold tracking-wider text-on-primary-muted">TODAY&apos;S ROUND · {TERMS.length}表現から出題</p>
+        <h1 id="home-title" className="text-[22px] leading-snug font-bold min-[360px]:text-[25px]">
+          {current.count}問で、
+          <br />
+          会議の英語をウォームアップ
+        </h1>
+        <fieldset>
+          <legend className="sr-only">問題数</legend>
+          <div className="grid grid-cols-3 gap-2">
+            {QUESTION_COUNTS.map((n) => {
+              const active = current.count === n;
+              return (
+                <label
+                  key={n}
+                  className={`relative flex min-h-11 cursor-pointer items-center justify-center rounded-xl border-2 text-base font-bold ${focusRing} ${
+                    active ? "border-on-primary bg-on-primary text-primary" : "border-on-primary/45 text-on-primary hover:border-on-primary"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="count"
+                    value={n}
+                    checked={active}
+                    onChange={() => update({ count: n })}
+                    className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+                  />
+                  {n}問
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+        <button
+          type="button"
+          onClick={start}
+          disabled={poolSize === 0}
+          className="press min-h-14 w-full rounded-[14px] bg-accent text-lg font-bold text-on-accent shadow-[0_4px_0_var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          スタート ▶<span className="ml-2 hidden text-sm font-medium opacity-80 sm:inline">（Enter）</span>
+        </button>
+        <p className="text-center text-sm text-on-primary-muted">
+          {poolSize === 0 ? "条件に合う用語がありません" : `対象 ${poolSize}語`}
+        </p>
+      </section>
 
-      <fieldset className="space-y-3">
-        <div className="flex items-center justify-between">
-          <legend className="font-semibold">カテゴリ</legend>
+      <fieldset className="space-y-2.5">
+        <legend className="mb-2.5 text-[13px] font-bold text-muted">出題範囲</legend>
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => update({ categories: [] })}
@@ -70,8 +119,6 @@ export function HomeSetup() {
           >
             すべて
           </button>
-        </div>
-        <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => {
             const active = current.categories.includes(c.id);
             return (
@@ -84,65 +131,30 @@ export function HomeSetup() {
                 className={chip(active)}
               >
                 {c.shortName}
-                <span className="ml-1 text-xs">{countIn(c.id)}</span>
+                <span className={`ml-1 text-xs ${active ? "" : "text-muted"}`}>{countIn(c.id)}</span>
               </button>
             );
           })}
+          <label className={`${chip(current.importantOnly)} ${focusRing} relative inline-flex cursor-pointer items-center`}>
+            <input
+              type="checkbox"
+              checked={current.importantOnly}
+              onChange={(e) => update({ importantOnly: e.target.checked })}
+              className="absolute inset-0 cursor-pointer appearance-none opacity-0"
+            />
+            <StarIcon filled className="mr-1 text-on-accent-soft" />
+            重要表現だけ
+          </label>
         </div>
       </fieldset>
-
-      <label className="flex min-h-11 items-center gap-3">
-        <input
-          type="checkbox"
-          checked={current.importantOnly}
-          onChange={(e) => update({ importantOnly: e.target.checked })}
-          className="h-5 w-5 accent-zinc-900 dark:accent-zinc-100"
-        />
-        <span>
-          <StarIcon filled className="mr-0.5 text-amber-600 dark:text-amber-400" />重要表現だけ
-        </span>
-      </label>
-
-      <fieldset className="space-y-2">
-        <legend className="font-semibold">問題数</legend>
-        <div className="flex gap-2">
-          {QUESTION_COUNTS.map((n) => (
-            <label key={n} className={`${chip(current.count === n)} inline-flex cursor-pointer items-center`}>
-              <input
-                type="radio"
-                name="count"
-                value={n}
-                checked={current.count === n}
-                onChange={() => update({ count: n })}
-                className="sr-only"
-              />
-              {n}問
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="space-y-2">
-        <button
-          type="button"
-          onClick={start}
-          disabled={poolSize === 0}
-          className="h-14 w-full rounded-xl bg-zinc-900 text-lg font-semibold text-white hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
-        >
-          スタート<span className="ml-2 hidden text-sm opacity-70 sm:inline">（Enter）</span>
-        </button>
-        <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
-          {poolSize === 0 ? "条件に合う用語がありません" : `対象 ${poolSize}語`}
-        </p>
-      </div>
 
       {hydrated && reviewIds.length > 0 ? (
         <Link
           href="/quiz?src=review&n=20"
-          className="flex min-h-12 items-center justify-between rounded-xl border border-zinc-300 px-4 dark:border-zinc-700"
+          className="press flex min-h-13 items-center justify-between rounded-2xl border-2 border-line bg-surface px-4 shadow-[0_4px_0_var(--border)]"
         >
           <span>復習する用語 {reviewIds.length}語</span>
-          <span className="font-semibold">復習を始める →</span>
+          <span className="font-bold text-on-tint">復習を始める →</span>
         </Link>
       ) : null}
     </div>

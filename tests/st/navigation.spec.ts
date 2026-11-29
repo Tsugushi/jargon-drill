@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 import { checkAndAnswer, currentTerm, playSet, seedProgress, speechCalls, stubSpeech, STORAGE_KEY } from "./support";
 
-const home = (page: import("@playwright/test").Page) => page.getByRole("link", { name: "Jargon Drill" });
+const home = (page: import("@playwright/test").Page) => page.getByRole("link", { name: "ホーム", exact: true });
 
 test("ST-N01 全画面をリンク・ボタンで行き来しても古い状態が残らない @core", async ({ page }) => {
   await stubSpeech(page);

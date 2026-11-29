@@ -4,7 +4,7 @@ test("用語一覧で検索し、解説を開いてブックマークできる",
   await page.goto("/terms");
   await expect(page.getByRole("heading", { name: "用語一覧（120語）" })).toBeVisible();
   await page.getByRole("searchbox", { name: "用語を検索" }).fill("Strawman");
-  const rows = page.getByRole("listitem");
+  const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(1);
   await rows.getByRole("button", { name: /strawman/ }).click();
   await expect(page.getByText("議論のたたき台").first()).toBeVisible();

@@ -37,7 +37,7 @@ function QuizRunnerInner() {
   const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [run, setRun] = useState<{ key: number; onlyIds?: string[] }>({ key: 0 });
 
-  if (!isClient) return <p className="py-16 text-center text-zinc-600 dark:text-zinc-400">準備しています…</p>;
+  if (!isClient) return <p className="py-16 text-center text-muted">準備しています…</p>;
   return (
     <QuizSession
       key={run.key}
@@ -173,7 +173,7 @@ function QuizSession({
   return (
     <div className="space-y-5">
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="flex items-center justify-between text-sm text-muted">
           <Link href="/" prefetch={false} className="rounded px-1 py-1 hover:underline">
             × 中断
           </Link>
@@ -185,14 +185,14 @@ function QuizSession({
           <div className="h-full bg-sky-600 transition-[width]" style={{ width: `${((index + (phase === "answered" ? 1 : 0)) / total) * 100}%` }} />
         </div>
         {index === 0 && quiz.poolSize < setup.count && !onlyIds ? (
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm text-muted">
             対象が{quiz.poolSize}語のため{total}問で出題します
           </p>
         ) : null}
       </div>
 
       <div className="space-y-2 text-center">
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="text-sm text-muted">
           {category.name}
           {q.term.important ? <span role="img" className="ml-1 text-amber-600 dark:text-amber-400" aria-label="重要表現"><StarIcon filled /></span> : null}
         </p>
@@ -202,7 +202,7 @@ function QuizSession({
           </h1>
           <SpeakButton text={q.term.term} label={q.term.term} />
         </div>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">ビジネスでの意味は？</p>
+        <p className="text-sm text-muted">ビジネスでの意味は？</p>
       </div>
 
       <ol className="space-y-2" aria-label="選択肢">
@@ -315,9 +315,9 @@ function ResultView({
         <p className="text-4xl font-bold">
           {correctCount} / {total}
         </p>
-        <p className="text-zinc-600 dark:text-zinc-400">正答率 {Math.round((correctCount / total) * 100)}%</p>
+        <p className="text-muted">正答率 {Math.round((correctCount / total) * 100)}%</p>
         {added || graduated ? (
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm text-muted">
             復習リストに{added}語追加、{graduated}語卒業しました
           </p>
         ) : null}

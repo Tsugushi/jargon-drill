@@ -1,28 +1,94 @@
 @import "tailwindcss";
 
+/* 色のトークン（docs/design/visual-design.md 3章）。コンポーネントには色の値を直接書かず、ここで定義した名前を使う */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --bg: #f1f8f5;
+  --surface: #ffffff;
+  --surface-tint: #d5efe6;
+  --border: #cfe6dd;
+  --text: #12251f;
+  --text-muted: #4f6660;
+  --primary: #0e7c66;
+  --primary-strong: #075445;
+  --on-primary: #ffffff;
+  --on-primary-muted: #e3f7ef;
+  --on-tint: #064a3c;
+  --accent: #ffb547;
+  --accent-strong: #b87300;
+  --on-accent: #12251f;
+  --accent-soft: #ffe9c2;
+  --on-accent-soft: #7a4a00;
+  --correct-bg: #d5efe6;
+  --correct-border: #0e7c66;
+  --correct-text: #064a3c;
+  --wrong-bg: #fde3dc;
+  --wrong-border: #c2410c;
+  --wrong-text: #7c2d12;
+  --focus: #1d63c9;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* 既存コンポーネント向けの別名 */
+  --background: var(--bg);
+  --foreground: var(--text);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0d1a16;
+    --surface: #15261f;
+    --surface-tint: #123b31;
+    --border: #24403a;
+    --text: #e6f2ee;
+    --text-muted: #9db8b0;
+    --primary: #3cc7a6;
+    --primary-strong: #1e8c73;
+    --on-primary: #06201a;
+    --on-primary-muted: #06201a;
+    --on-tint: #a7f0dc;
+    --accent-soft: #3a2a0e;
+    --on-accent-soft: #ffd08a;
+    --correct-bg: #123b31;
+    --correct-border: #3cc7a6;
+    --correct-text: #a7f0dc;
+    --wrong-bg: #3b1a12;
+    --wrong-border: #ff8a5c;
+    --wrong-text: #ffc2ad;
+    --focus: #7cc4ff;
   }
 }
 
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-tint: var(--surface-tint);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-on-primary-muted: var(--on-primary-muted);
+  --color-on-tint: var(--on-tint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent-soft: var(--on-accent-soft);
+  --color-correct-bg: var(--correct-bg);
+  --color-correct-border: var(--correct-border);
+  --color-correct-text: var(--correct-text);
+  --color-wrong-bg: var(--wrong-bg);
+  --color-wrong-border: var(--wrong-border);
+  --color-wrong-text: var(--wrong-text);
+  --font-sans: var(--font-latin), system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI",
-    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  /* 英字は Space Grotesk、日本語は端末の書体（ADR 0005） */
+  font-family: var(--font-sans);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,11 +101,46 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #0284c7;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 /* スクリーンリーダー向けにプログラムでフォーカスを移す見出しには枠を出さない */
 [tabindex="-1"]:focus-visible {
   outline: none;
+}
+
+/* 押せる物の立体（visual-design.md 5章）。押すと影が沈む */
+.press {
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out;
+}
+.press:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: none !important;
+}
+
+/* 「Jargonとは？」の説明シート（visual-design.md 7.6） */
+dialog.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 40rem;
+  max-height: 85dvh;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+dialog.sheet::backdrop {
+  background: rgb(18 37 31 / 0.45);
+}
+dialog.sheet[open] > div {
+  animation: sheet-up 200ms ease-out;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
 }

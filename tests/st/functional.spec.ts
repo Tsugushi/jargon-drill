@@ -80,7 +80,7 @@ test.describe("ST 4.1 機能", () => {
 
     // 再生中に別の画面へ移動すると止まる
     const before = (await speechCalls(page)).length;
-    await page.getByRole("link", { name: "Jargon Drill" }).click();
+    await page.getByRole("link", { name: "ホーム", exact: true }).click();
     await expect(page.getByRole("button", { name: /スタート/ })).toBeVisible();
     calls = await speechCalls(page);
     expect(calls.slice(before).some((c) => c.type === "cancel")).toBe(true);

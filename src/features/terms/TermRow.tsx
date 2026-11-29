@@ -33,7 +33,7 @@ export function TermRow({
         <span className="font-semibold" lang="en">
           {term.term}
         </span>
-        <span className="min-w-0 flex-1 truncate text-sm text-zinc-600 dark:text-zinc-400">{term.meaningJa}</span>
+        <span className="min-w-0 flex-1 truncate text-sm text-muted">{term.meaningJa}</span>
         {suffix}
         <span aria-hidden="true" className={`text-zinc-400 transition-transform ${open ? "rotate-180" : ""}`}>
           ▾
