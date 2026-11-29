@@ -38,11 +38,14 @@ export type ContentResult = {
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
+/** 画面を公開したコンテンツは requireAtLeastOne: true（SR-8・SY-8：静的生成に1件以上必要） */
+export type BuildOptions = { stories?: ContentOptions; synonyms?: ContentOptions };
+
 export function buildContent(
   input: ContentInput,
   previous: PreviousFiles,
   now: string,
-  opts: ContentOptions = {},
+  opts: BuildOptions = {},
 ): ContentResult {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -81,8 +84,8 @@ export function buildContent(
   }
 
   // 4. 用語を参照する検証（既存ファイルを使う場合も、用語の変更で参照が切れていないか確認する）
-  const vs = validateStories(stories, terms, opts);
-  const vg = validateSynonyms(groups, terms, opts);
+  const vs = validateStories(stories, terms, opts.stories);
+  const vg = validateSynonyms(groups, terms, opts.synonyms);
   errors.push(...vs.errors, ...vg.errors);
   warnings.push(...vs.warnings, ...vg.warnings);
 

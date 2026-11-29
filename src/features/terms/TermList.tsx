@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CATEGORIES, TERMS, type CategoryId, type Term } from "@/data";
 import { RateToggle } from "@/features/speech/SpeakButton";
 import { TermRow } from "./TermRow";
+import type { SynonymLink } from "./TermExplanation";
 import { StarIcon } from "@/components/ui/StarIcon";
 
 const normalize = (s: string) => s.trim().toLowerCase();
@@ -17,7 +18,7 @@ export function matchesQuery(term: Term, query: string): boolean {
 }
 
 /** S-6 用語一覧 */
-export function TermList() {
+export function TermList({ synonymsByTerm = {} }: { synonymsByTerm?: Record<string, SynonymLink[]> }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [starOnly, setStarOnly] = useState(false);
@@ -104,6 +105,7 @@ export function TermList() {
                     key={t.id + (hash === t.id ? "-open" : "")}
                     term={t}
                     anchor
+                    synonymLinks={synonymsByTerm[t.id]}
                     defaultOpen={hash === t.id}
                     prefix={<span role={t.important ? "img" : undefined} className="w-4 shrink-0 text-on-accent-soft" aria-label={t.important ? "重要表現" : undefined}>{t.important ? <StarIcon filled /> : null}</span>}
                   />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Term } from "@/data";
-import { TermExplanation } from "./TermExplanation";
+import { TermExplanation, type SynonymLink } from "./TermExplanation";
 
 /** 押すと解説を展開する1行（結果の振り返り・見直し・用語一覧で共用） */
 export function TermRow({
@@ -11,12 +11,14 @@ export function TermRow({
   prefix,
   suffix,
   anchor = false,
+  synonymLinks,
 }: {
   term: Term;
   defaultOpen?: boolean;
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
   anchor?: boolean;
+  synonymLinks?: SynonymLink[];
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const panelId = `term-panel-${term.id}`;
@@ -41,7 +43,7 @@ export function TermRow({
       </button>
       {open ? (
         <div id={panelId} className="pb-4">
-          <TermExplanation term={term} showHeader />
+          <TermExplanation term={term} showHeader synonymLinks={synonymLinks} />
         </div>
       ) : null}
     </li>

@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { checkAndAnswer, isProject, playSet, seedProgress } from "./support";
 
-const PAGES = ["/", "/quiz?src=all&n=5", "/review", "/terms"];
+const PAGES = ["/", "/quiz?src=all&n=5", "/review", "/terms", "/synonyms", "/synonyms/talk-later"];
 
 async function axe(page: Page) {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -40,6 +40,10 @@ for (const scheme of ["light", "dark"] as const) {
     await check("見直し（ブックマーク）");
     await page.goto("/terms#deck");
     await check("用語一覧（展開）");
+    await page.goto("/synonyms");
+    await check("類義語一覧");
+    await page.goto("/synonyms/talk-later");
+    await check("類義語詳細");
     await page.goto("/no-such-page");
     await check("404");
     expect(found, found.join("\n")).toEqual([]);

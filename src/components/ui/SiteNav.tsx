@@ -23,6 +23,12 @@ const HomeIcon = () => (
     <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
   </svg>
 );
+const SynonymIcon = () => (
+  <svg {...iconProps}>
+    <path d="M4 9c2.5-2 5.5-2 8 0s5.5 2 8 0" />
+    <path d="M4 15c2.5-2 5.5-2 8 0s5.5 2 8 0" />
+  </svg>
+);
 const ReviewIcon = () => (
   <svg {...iconProps}>
     <path d="M3 12a9 9 0 1 0 3-6.7" />
@@ -45,6 +51,7 @@ export function SiteNav({ reviewBadge }: { reviewBadge?: ReactNode }) {
   const pathname = usePathname();
   const items: Item[] = [
     { href: "/", label: "ホーム", icon: <HomeIcon /> },
+    { href: "/synonyms", label: "類義語", icon: <SynonymIcon /> },
     { href: "/review", label: "見直し", icon: <ReviewIcon />, badge: reviewBadge },
     { href: "/terms", label: "用語一覧", icon: <TermsIcon /> },
   ];
@@ -55,7 +62,7 @@ export function SiteNav({ reviewBadge }: { reviewBadge?: ReactNode }) {
       aria-label="メイン"
       className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-surface pb-[env(safe-area-inset-bottom)] md:static md:border-0 md:bg-transparent md:pb-0"
     >
-      <ul className="mx-auto grid h-16 max-w-xl grid-cols-3 md:flex md:h-auto md:max-w-none md:gap-1">
+      <ul className="mx-auto grid h-16 max-w-xl grid-cols-4 md:flex md:h-auto md:max-w-none md:gap-1">
         {items.map((item) => {
           const current = isCurrent(item.href);
           return (

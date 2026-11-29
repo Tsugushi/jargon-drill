@@ -82,7 +82,8 @@ describe("buildContent", () => {
 
   it("画面の公開後（requireAtLeastOne）は、ストーリー・類義語が0件ならエラー", () => {
     const r = buildContent(input({ storyPages: [], synonymPages: { groupPages: [], memberPages: [] } }), empty, NOW, {
-      requireAtLeastOne: true,
+      stories: { requireAtLeastOne: true },
+      synonyms: { requireAtLeastOne: true },
     });
     expect(r.errors.some((e) => e.startsWith("SR-8"))).toBe(true);
     expect(r.errors.some((e) => e.startsWith("SY-8"))).toBe(true);
