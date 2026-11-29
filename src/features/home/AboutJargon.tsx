@@ -92,8 +92,8 @@ export function AboutJargon() {
             })}
           </ul>
           <p className="text-sm leading-[1.7] text-muted">
-            このサイトでは、コンサル・IT・AI・データ領域で頻出の{TERMS.length}表現を、<b className="text-ink">クイズ</b>と
-            <b className="text-ink">類義語</b>で身につけます。
+            このサイトでは、コンサル・IT・AI・データ領域で頻出の{TERMS.length}表現を、<b className="text-ink">クイズ</b>・
+            <b className="text-ink">ストーリー</b>・<b className="text-ink">類義語</b>の3つの方法で身につけます。
           </p>
           <button
             type="button"
