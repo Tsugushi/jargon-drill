@@ -1,6 +1,7 @@
 // ST 用の共通処理
 import { expect, type Page, type TestInfo } from "@playwright/test";
 import termsFile from "../../src/data/terms.json";
+import synonymExclusionsFile from "../../src/data/synonym-exclusions.json";
 
 export type T = (typeof termsFile.terms)[number] & { generalMeaningJa?: string; regionalNoteJa?: string; related?: string[]; distractorExclusions?: string[] };
 export const TERMS = termsFile.terms as T[];
@@ -8,7 +9,7 @@ export const termByText = new Map(TERMS.map((t) => [t.term, t]));
 export const termById = new Map(TERMS.map((t) => [t.id, t]));
 export const STORAGE_KEY = "jargon-drill:progress";
 
-/** 誤答除外（双方向）：用語ID → 除外する用語IDの集合 */
+/** 誤答除外（双方向）：用語ID → 除外する用語IDの集合。同じ類義語グループの組も含める（features/synonyms.md 7章） */
 export const EXCLUSIONS = (() => {
   const m = new Map<string, Set<string>>();
   const add = (a: string, b: string) => (m.get(a) ?? m.set(a, new Set()).get(a)!).add(b);
@@ -17,6 +18,10 @@ export const EXCLUSIONS = (() => {
       add(t.id, o);
       add(o, t.id);
     }
+  for (const [a, b] of synonymExclusionsFile.pairs as [string, string][]) {
+    add(a, b);
+    add(b, a);
+  }
   return m;
 })();
 
