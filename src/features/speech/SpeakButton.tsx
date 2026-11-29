@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useProgress } from "@/features/progress/useProgress";
 import { isSpeechSupported, speak, stopSpeaking } from "./speech";
 
@@ -11,18 +11,19 @@ export function SpeakButton({ text, label, size = "md" }: { text: string; label:
   const { progress } = useProgress();
   const [playing, setPlaying] = useState(false);
 
+  // このボタンで再生を始めたか。音声エンジンには、ユーザーが再生を押すまで触れない
+  // （Chromium では speechSynthesis への最初のアクセスで音声エンジンの初期化が走り、
+  //   約0.5秒画面が止まる。マウント時や後片付けで触ると、最初の回答や「次へ」で固まる：ST-R02）
+  const startedRef = useRef(false);
+
   // 画面を離れたら（ページ移動で非表示になったときも）読み上げを止める。
   // Cache Components ではページが破棄されず <Activity> で隠されるため、後片付けで止める必要がある
   useLayoutEffect(() => {
     return () => {
-      if (isSpeechSupported() && window.speechSynthesis.speaking) stopSpeaking();
+      if (startedRef.current && isSpeechSupported() && window.speechSynthesis.speaking) stopSpeaking();
+      startedRef.current = false;
       setPlaying(false);
     };
-  }, []);
-
-  useEffect(() => {
-    // 声の一覧は非同期で届くため、先に読み込みを始めておく
-    if (isSpeechSupported()) window.speechSynthesis.getVoices();
   }, []);
 
   const dim = size === "sm" ? "h-9 w-9 text-base" : "h-11 w-11 text-lg";
@@ -30,7 +31,10 @@ export function SpeakButton({ text, label, size = "md" }: { text: string; label:
     <button
       type="button"
       onClick={() => {
-        if (speak(text, progress.settings.speechRate, { onEnd: () => setPlaying(false) })) setPlaying(true);
+        if (speak(text, progress.settings.speechRate, { onEnd: () => setPlaying(false) })) {
+          startedRef.current = true;
+          setPlaying(true);
+        }
       }}
       disabled={!supported}
       aria-label={supported ? `${label}を再生` : "このブラウザは音声読み上げに対応していません"}

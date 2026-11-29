@@ -50,12 +50,12 @@ export function ReviewView() {
 
       <div role="tabpanel" className="space-y-4">
         {!hydrated ? (
-          <p className="py-8 text-center text-zinc-500">読み込んでいます…</p>
+          <p className="py-8 text-center text-zinc-600 dark:text-zinc-400">読み込んでいます…</p>
         ) : terms.length === 0 ? (
           <p className="py-8 text-center text-zinc-600 dark:text-zinc-400">
             {tab === "review"
               ? "復習する用語はありません。クイズで間違えた用語がここに入ります。"
-              : "ブックマークはまだありません。解説や用語一覧の☆で登録できます。"}
+              : "ブックマークはまだありません。解説や用語一覧の星のボタンで登録できます。"}
           </p>
         ) : (
           <>

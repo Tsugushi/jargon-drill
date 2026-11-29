@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CATEGORIES, TERMS, type CategoryId, type Term } from "@/data";
 import { RateToggle } from "@/features/speech/SpeakButton";
 import { TermRow } from "./TermRow";
+import { StarIcon } from "@/components/ui/StarIcon";
 
 const normalize = (s: string) => s.trim().toLowerCase();
 
@@ -21,6 +22,14 @@ export function TermList() {
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [starOnly, setStarOnly] = useState(false);
   const [hash, setHash] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // 検索欄はサーバーで描画済みのため、React が動き出す前に入力された文字は state に届かない
+  // （ST で WebKit にて検出：表示は「deck」なのに一覧が絞り込まれない）。動き出した時点で入力欄の値を取り込む
+  useLayoutEffect(() => {
+    const typed = inputRef.current?.value ?? "";
+    if (typed) setQuery(typed);
+  }, []);
 
   // #term-id で開いたときは、その用語を展開して表示する
   useEffect(() => {
@@ -51,6 +60,7 @@ export function TermList() {
         <RateToggle />
       </div>
       <input
+        ref={inputRef}
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -74,8 +84,8 @@ export function TermList() {
             {c.shortName}
           </button>
         ))}
-        <button type="button" aria-pressed={starOnly} onClick={() => setStarOnly((v) => !v)} className={chip(starOnly)}>
-          ★のみ
+        <button type="button" aria-pressed={starOnly} aria-label="重要表現のみ" onClick={() => setStarOnly((v) => !v)} className={chip(starOnly)}>
+          <StarIcon filled className="mr-0.5" />のみ
         </button>
       </div>
 
@@ -97,7 +107,7 @@ export function TermList() {
                     term={t}
                     anchor
                     defaultOpen={hash === t.id}
-                    prefix={<span role={t.important ? "img" : undefined} className="w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-label={t.important ? "重要表現" : undefined}>{t.important ? "★" : ""}</span>}
+                    prefix={<span role={t.important ? "img" : undefined} className="w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-label={t.important ? "重要表現" : undefined}>{t.important ? <StarIcon filled /> : null}</span>}
                   />
                 ))}
               </ul>
