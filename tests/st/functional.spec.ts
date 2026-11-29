@@ -255,7 +255,7 @@ test.describe("ST 4.1 機能", () => {
 
   test("ST-F14 ホーム：前回の条件の復元、復習の導線は1語以上のときだけ", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("link", { name: /復習を始める/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /復習を始める →/ })).toHaveCount(0);
     await page.getByRole("button", { name: /^戦略\s*15$/ }).click();
     await page.getByRole("checkbox", { name: /重要表現だけ/ }).check();
     await page.getByRole("radio", { name: "5問" }).check({ force: true });
@@ -265,7 +265,7 @@ test.describe("ST 4.1 機能", () => {
     await expect(page.getByRole("button", { name: /^戦略\s*15$/ })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("checkbox", { name: /重要表現だけ/ })).toBeChecked();
     await expect(page.getByRole("radio", { name: "5問" })).toBeChecked();
-    await expect(page.getByRole("link", { name: /復習を始める/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /復習を始める →/ })).toBeVisible();
     // 条件に合う語が0になる組み合わせは現データでは作れない（各カテゴリに★がある）ため、ユニットテストで担保
   });
 });

@@ -101,7 +101,7 @@ export function HomeSetup() {
           disabled={poolSize === 0}
           className="press min-h-14 w-full rounded-[14px] bg-accent text-lg font-bold text-on-accent shadow-[0_4px_0_var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          スタート ▶<span className="ml-2 hidden text-sm font-medium opacity-80 sm:inline">（Enter）</span>
+          スタート ▶<span className="ml-2 hidden text-sm font-medium sm:inline">（Enter）</span>
         </button>
         <p className="text-center text-sm text-on-primary-muted">
           {poolSize === 0 ? "条件に合う用語がありません" : `対象 ${poolSize}語`}

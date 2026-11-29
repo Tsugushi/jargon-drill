@@ -11,6 +11,9 @@ test("ST-N01 全画面をリンク・ボタンで行き来しても古い状態�
   await page.getByRole("button", { name: /スタート/ }).click();
   const q1 = await currentTerm(page);
   await checkAndAnswer(page, false); // 解説を出したまま
+  // クイズ中はナビを出さない（visual-design.md 7.1）ので、中断してから移る
+  await expect(page.getByRole("navigation", { name: "メイン" })).toBeHidden();
+  await page.getByRole("link", { name: "× 中断" }).click();
   // 用語一覧へ → 行を開く → 音声再生中に見直しへ
   await page.getByRole("link", { name: "用語一覧" }).click();
   await page.getByRole("searchbox", { name: "用語を検索" }).fill(q1.term);
@@ -21,7 +24,7 @@ test("ST-N01 全画面をリンク・ボタンで行き来しても古い状態�
   await expect.poll(async () => (await speechCalls(page)).slice(before).some((c) => c.type === "cancel"), { message: "画面を離れたら音声を止める" }).toBe(true);
   await expect(page.getByRole("tab", { name: "復習リスト（1）" })).toBeVisible();
   // 見直し → 復習を始める（新しいクイズ）
-  await page.getByRole("link", { name: /復習を始める/ }).click();
+  await page.getByRole("link", { name: /^復習を始める/ }).click();
   await expect(page.getByText("1 / 1", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "解説" })).toHaveCount(0);
   await playSet(page, 1);
@@ -35,8 +38,8 @@ test("ST-N01 全画面をリンク・ボタンで行き来しても古い状態�
   await page.getByRole("button", { name: /スタート/ }).click();
   await expect(page.getByText("1 / 5", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "解説" })).toHaveCount(0);
-  // ホームのナビから戻ってもヘッダーの復習バッジが最新
-  await home(page).click();
+  // 中断してホームに戻ると、ヘッダーの復習バッジが最新（クイズ中はナビを出さない：visual-design.md 7.1）
+  await page.getByRole("link", { name: "× 中断" }).click();
   await expect(page.getByLabel(/復習 \d+語/)).toBeVisible();
 });
 
@@ -60,11 +63,13 @@ test("ST-N02 ブラウザの戻る／進むで直前の画面が復元される�
 test("ST-N03 4画面以上を移動した後（保持される3ルートを超えた後）も各画面が正しく動く", async ({ page }) => {
   await page.goto("/quiz?src=all&n=5");
   await checkAndAnswer(page, true);
+  await page.getByRole("link", { name: "× 中断" }).click();
   await page.getByRole("link", { name: "用語一覧" }).click();
   await page.getByRole("link", { name: /見直し/ }).click();
   await home(page).click();
   await page.getByRole("button", { name: /スタート/ }).click();
   await expect(page.getByText(/^1 \/ \d+$/)).toBeVisible();
+  await page.getByRole("link", { name: "× 中断" }).click();
   await page.getByRole("link", { name: "用語一覧" }).click();
   await expect(page.getByRole("heading", { name: "用語一覧（120語）" })).toBeVisible();
   await page.getByRole("link", { name: /見直し/ }).click();

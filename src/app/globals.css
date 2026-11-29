@@ -110,6 +110,14 @@ body {
   outline: none;
 }
 
+/* クイズの出題・解説中はサイトのヘッダーとナビを出さない（visual-design.md 7.1）。結果画面では戻す */
+[data-quiz-chrome] {
+  display: none;
+}
+html[data-quiz-phase="result"] [data-quiz-chrome] {
+  display: block;
+}
+
 /* 押せる物の立体（visual-design.md 5章）。押すと影が沈む */
 .press {
   transition:

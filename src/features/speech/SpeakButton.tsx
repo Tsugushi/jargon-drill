@@ -28,7 +28,8 @@ export function SpeakButton({ text, label, size = "md" }: { text: string; label:
     };
   }, []);
 
-  const dim = size === "sm" ? "h-9 w-9 text-base" : "h-11 w-11 text-lg";
+  // アイコンだけのボタンは 44×44px 以上（visual-design.md 5章）。sm は余白の少ない場所向けにアイコンだけ小さくする
+  const icon = size === "sm" ? 16 : 18;
   return (
     <button
       type="button"
@@ -41,9 +42,14 @@ export function SpeakButton({ text, label, size = "md" }: { text: string; label:
       disabled={!supported}
       aria-label={supported ? `${label}を再生` : "このブラウザは音声読み上げに対応していません"}
       title={supported ? `${label}を再生` : "このブラウザは音声読み上げに対応していません"}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 ${dim} ${playing ? "ring-2 ring-sky-500" : ""}`}
+      className={`press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary shadow-[0_3px_0_var(--primary-strong)] disabled:cursor-not-allowed disabled:opacity-40 ${playing ? "ring-2 ring-[var(--focus)] ring-offset-2" : ""}`}
     >
-      <span aria-hidden="true">🔊</span>
+      {/* 絵文字は端末の書体を探す処理で初回の描画が止まることがあるため SVG にする（#11 と同じ理由） */}
+      <svg aria-hidden="true" width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M11 5L6 9H3v6h3l5 4z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+      </svg>
     </button>
   );
 }
@@ -52,14 +58,14 @@ export function RateToggle() {
   const { progress, setRate } = useProgress();
   const rate = progress.settings.speechRate;
   return (
-    <div role="group" aria-label="読み上げ速度" className="inline-flex rounded-full border border-zinc-300 p-0.5 text-sm dark:border-zinc-700">
+    <div role="group" aria-label="読み上げ速度" className="inline-flex rounded-full border-2 border-line bg-surface p-0.5 text-sm">
       {(["normal", "slow"] as const).map((r) => (
         <button
           key={r}
           type="button"
           aria-pressed={rate === r}
           onClick={() => setRate(r)}
-          className={`rounded-full px-3 py-1 ${rate === r ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-muted"}`}
+          className={`rounded-full px-3 py-1 ${rate === r ? "bg-primary font-bold text-on-primary" : "text-muted"}`}
         >
           {r === "normal" ? "通常" : "ゆっくり"}
         </button>

@@ -154,6 +154,18 @@ function QuizSession({
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // 出題・解説中はサイトのヘッダーとナビを隠し、結果（と出題できないとき）は戻す（visual-design.md 7.1）。
+  // 別の画面へ移ると Activity の後片付けで外れる
+  const showChrome = total === 0 || phase === "result";
+  useLayoutEffect(() => {
+    if (!showChrome) return;
+    const root = document.documentElement;
+    root.dataset.quizPhase = "result";
+    return () => {
+      delete root.dataset.quizPhase;
+    };
+  }, [showChrome]);
+
   if (total === 0) return <EmptyQuiz setup={setup} />;
 
   if (phase === "result") {
@@ -170,19 +182,20 @@ function QuizSession({
 
   const current = answers[index];
   const category = getCategory(q.term.category);
+  const progressed = index + (phase === "answered" ? 1 : 0);
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-sm text-muted">
-          <Link href="/" prefetch={false} className="rounded px-1 py-1 hover:underline">
+        <div className="flex items-center gap-3">
+          <Link href="/" prefetch={false} className="-ml-1 flex min-h-11 items-center rounded-lg px-1 text-sm font-bold text-muted hover:text-ink">
             × 中断
           </Link>
-          <span aria-live="off">
+          <div className="h-3.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+            <div className="h-full rounded-full bg-primary transition-[width] duration-150" style={{ width: `${(progressed / total) * 100}%` }} />
+          </div>
+          <span aria-live="off" className="text-[15px] font-bold tabular-nums">
             {index + 1} / {total}
           </span>
-        </div>
-        <div className="h-1.5 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800" aria-hidden="true">
-          <div className="h-full bg-sky-600 transition-[width]" style={{ width: `${((index + (phase === "answered" ? 1 : 0)) / total) * 100}%` }} />
         </div>
         {index === 0 && quiz.poolSize < setup.count && !onlyIds ? (
           <p className="text-sm text-muted">
@@ -191,13 +204,17 @@ function QuizSession({
         ) : null}
       </div>
 
-      <div className="space-y-2 text-center">
-        <p className="text-sm text-muted">
+      <div className="space-y-2 rounded-[20px] border-2 border-line bg-surface px-4 py-5 text-center shadow-[0_4px_0_var(--border)]">
+        <p className="text-xs font-bold text-muted">
           {category.name}
-          {q.term.important ? <span role="img" className="ml-1 text-amber-600 dark:text-amber-400" aria-label="重要表現"><StarIcon filled /></span> : null}
+          {q.term.important ? (
+            <span role="img" className="ml-1 text-on-accent-soft" aria-label="重要表現">
+              <StarIcon filled />
+            </span>
+          ) : null}
         </p>
         <div className="flex items-center justify-center gap-3">
-          <h1 ref={questionHeadingRef} tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none" lang="en">
+          <h1 ref={questionHeadingRef} tabIndex={-1} className="text-[32px] leading-tight font-bold tracking-tight outline-none" lang="en">
             {q.term.term}
           </h1>
           <SpeakButton text={q.term.term} label={q.term.term} />
@@ -205,21 +222,23 @@ function QuizSession({
         <p className="text-sm text-muted">ビジネスでの意味は？</p>
       </div>
 
-      <ol className="space-y-2" aria-label="選択肢">
+      {/* 選択肢：幅360px以上は2×2のタイル、未満は1列（visual-design.md 7.4）。
+          正誤表示に動きを付けない（R-1：回答と同じ描画で色・記号・解説を出す） */}
+      <ol className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2" aria-label="選択肢">
         {q.choices.map((c, i) => {
           const isAnswer = i === q.correctIndex;
           const isChosen = current?.chosen === i;
-          let tone = "border-zinc-300 bg-white hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800";
+          let tone = "press border-line bg-surface shadow-[0_4px_0_var(--border)] hover:border-primary";
           let mark: string | null = null;
           if (phase === "answered") {
             if (isAnswer) {
-              tone = "border-emerald-600 bg-emerald-50 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-50";
-              mark = "○ 正解";
+              tone = "border-correct-border bg-correct-bg font-bold text-correct-text shadow-[0_4px_0_var(--correct-border)]";
+              mark = "○ 正解！";
             } else if (isChosen) {
-              tone = "border-rose-600 bg-rose-50 text-rose-950 dark:bg-rose-950 dark:text-rose-50";
+              tone = "border-wrong-border bg-wrong-bg text-wrong-text shadow-[0_4px_0_var(--wrong-border)]";
               mark = "× あなたの回答";
             } else {
-              tone = "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400";
+              tone = "border-line bg-surface text-muted";
             }
           }
           return (
@@ -228,14 +247,13 @@ function QuizSession({
                 type="button"
                 onClick={() => choose(i)}
                 aria-disabled={phase !== "question"}
-                className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors ${tone}`}
+                className={`flex h-full min-h-[76px] w-full flex-col items-start gap-1 rounded-[14px] border-2 px-3 py-2.5 text-left text-[15px] leading-snug ${tone}`}
               >
-                <kbd className="hidden h-6 w-6 shrink-0 items-center justify-center rounded border border-current text-xs sm:inline-flex">
-                  {i + 1}
-                </kbd>
-                <span className="sm:hidden shrink-0 text-sm">{i + 1}</span>
-                <span className="flex-1">{c.text}</span>
-                {mark ? <span className="shrink-0 text-sm font-semibold">{mark}</span> : null}
+                <span className="flex w-full items-center justify-between gap-2 text-xs font-bold">
+                  <span className="flex h-6 min-w-6 items-center justify-center rounded-md border-2 border-current px-1 tabular-nums">{i + 1}</span>
+                  {mark ? <span>{mark}</span> : null}
+                </span>
+                <span>{c.text}</span>
               </button>
             </li>
           );
@@ -247,9 +265,9 @@ function QuizSession({
       </div>
 
       {phase === "answered" ? (
-        <section className="space-y-4 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800" aria-label="解説">
+        <section className="space-y-4 rounded-2xl border-2 border-line bg-surface p-4" aria-label="解説">
           <div className="flex items-center justify-between">
-            <p className={`text-lg font-bold ${current?.correct ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>
+            <p className={`text-lg font-bold ${current?.correct ? "text-correct-text" : "text-wrong-text"}`}>
               {current?.correct ? "○ 正解" : "× 不正解"}
             </p>
             <BookmarkToggle termId={q.term.id} term={q.term.term} />
@@ -259,10 +277,10 @@ function QuizSession({
             ref={nextRef}
             type="button"
             onClick={next}
-            className="h-12 w-full rounded-xl bg-zinc-900 font-semibold text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+            className="press h-14 w-full rounded-2xl bg-primary text-lg font-bold text-on-primary shadow-[0_5px_0_var(--primary-strong)]"
           >
             {index + 1 >= total ? "結果を見る" : "次へ"}
-            <span className="ml-2 hidden text-sm opacity-70 sm:inline">（Enter）</span>
+            <span className="ml-2 hidden text-sm font-medium sm:inline">（Enter）</span>
           </button>
         </section>
       ) : null}
@@ -280,7 +298,11 @@ function EmptyQuiz({ setup }: { setup: QuizSetup }) {
   return (
     <div className="space-y-6 py-12 text-center">
       <p>{message}</p>
-      <Link href="/" prefetch={false} className="inline-block rounded-xl bg-zinc-900 px-6 py-3 font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900">
+      <Link
+        href="/"
+        prefetch={false}
+        className="press inline-flex min-h-12 items-center rounded-2xl bg-primary px-6 font-bold text-on-primary shadow-[0_4px_0_var(--primary-strong)]"
+      >
         ホームへ
       </Link>
     </div>
@@ -307,28 +329,28 @@ function ResultView({
   const graduated = answers.filter((a) => a.change === "graduated").length;
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1 text-center">
-        <h1 ref={headingRef} tabIndex={-1} className="text-lg font-semibold outline-none">
+    <div className="space-y-5">
+      <div className="space-y-1 rounded-[20px] bg-primary p-6 text-center text-on-primary shadow-[0_6px_0_var(--primary-strong)]">
+        <h1 ref={headingRef} tabIndex={-1} className="text-sm font-bold tracking-wider text-on-primary-muted outline-none">
           結果
         </h1>
-        <p className="text-4xl font-bold">
+        <p className="text-5xl font-bold tabular-nums">
           {correctCount} / {total}
         </p>
-        <p className="text-muted">正答率 {Math.round((correctCount / total) * 100)}%</p>
+        <p className="font-bold">正答率 {Math.round((correctCount / total) * 100)}%</p>
         {added || graduated ? (
-          <p className="text-sm text-muted">
+          <p className="text-sm text-on-primary-muted">
             復習リストに{added}語追加、{graduated}語卒業しました
           </p>
         ) : null}
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         {wrongIds.length ? (
           <button
             type="button"
             onClick={() => onRetryWrong(wrongIds)}
-            className="h-12 rounded-xl border-2 border-zinc-900 font-semibold dark:border-zinc-100"
+            className="press min-h-13 rounded-2xl border-2 border-primary bg-surface font-bold text-on-tint shadow-[0_4px_0_var(--primary-strong)]"
           >
             間違えた{wrongIds.length}問だけもう一度
           </button>
@@ -336,14 +358,14 @@ function ResultView({
         <button
           type="button"
           onClick={onRetryAll}
-          className={`h-12 rounded-xl bg-zinc-900 font-semibold text-white dark:bg-zinc-100 dark:text-zinc-900 ${wrongIds.length ? "" : "sm:col-span-2"}`}
+          className={`press min-h-13 rounded-2xl bg-accent font-bold text-on-accent shadow-[0_4px_0_var(--accent-strong)] ${wrongIds.length ? "" : "sm:col-span-2"}`}
         >
-          同じ条件でもう一度<span className="ml-2 hidden text-sm opacity-70 sm:inline">（Enter）</span>
+          同じ条件でもう一度<span className="ml-2 hidden text-sm font-medium sm:inline">（Enter）</span>
         </button>
       </div>
 
-      <section aria-label="振り返り" className="space-y-2">
-        <h2 className="font-semibold">振り返り</h2>
+      <section aria-label="振り返り" className="space-y-2 rounded-2xl border-2 border-line bg-surface px-4 pt-3 pb-1">
+        <h2 className="text-[13px] font-bold text-muted">振り返り</h2>
         <ul>
           {quiz.questions.map((q, i) => (
             <ResultRow key={q.term.id} term={q.term} correct={Boolean(answers[i]?.correct)} />
@@ -352,7 +374,7 @@ function ResultView({
       </section>
 
       <p className="text-center">
-        <Link href="/" prefetch={false} className="underline">
+        <Link href="/" prefetch={false} className="inline-flex min-h-11 items-center font-bold text-on-tint underline underline-offset-4">
           ホームへ
         </Link>
       </p>
@@ -367,7 +389,7 @@ function ResultRow({ term, correct }: { term: Term; correct: boolean }) {
       defaultOpen={!correct}
       prefix={
         <span
-          className={`w-6 shrink-0 text-center font-bold ${correct ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}
+          className={`w-6 shrink-0 text-center font-bold ${correct ? "text-correct-text" : "text-wrong-text"}`}
           aria-label={correct ? "正解" : "不正解"}
         >
           {correct ? "○" : "×"}
