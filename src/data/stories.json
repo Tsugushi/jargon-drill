@@ -1,5 +1,1763 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T00:00:00.000Z",
-  "stories": []
+  "generatedAt": "2026-11-29T09:01:27.167Z",
+  "stories": [
+    {
+      "id": "whose-strawman",
+      "number": 1,
+      "title": "たたき台は、誰のもの？",
+      "category": "deliverables",
+      "setupJa": "提案書の提出前日。新任マネージャーの佐藤は、初めてクライアント向けの資料づくりを任された。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "夕方6時。パートナーの高橋が、佐藤のデスクに来て言った。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Let's lock the "
+            },
+            {
+              "kind": "term",
+              "termId": "deck",
+              "text": "deck"
+            },
+            {
+              "kind": "text",
+              "text": " by tomorrow morning."
+            }
+          ],
+          "ja": "明日の朝までに資料を固めよう。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "高橋の言う deck は、プレゼン用のスライド資料一式のことだ。佐藤は夜までかけて20枚を仕上げ、恐る恐る高橋に見せた。高橋はざっと目を通して、うなずいた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "It's a good "
+            },
+            {
+              "kind": "term",
+              "termId": "strawman",
+              "text": "strawman"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "いいたたき台だね。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "褒められた、と佐藤は思った。だが strawman は「議論のたたき台」のことだ。完成品ではなく、ここから叩かれ、直される前提の案。つまり「ここからが本番だ」と言われたのである。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Can you "
+            },
+            {
+              "kind": "term",
+              "termId": "sanity-check",
+              "text": "sanity check"
+            },
+            {
+              "kind": "text",
+              "text": " the numbers on page 12?"
+            }
+          ],
+          "ja": "12ページの数字、おかしくないか見てくれる？"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "sanity check は、細かい検証ではなく、常識的に見て大きな誤りがないかを確かめること。見直すと、売上の単位が「千円」と「百万円」で混ざっていた。桁が三つ違えば、提案の前提が崩れる。佐藤は冷や汗をかきながら直した。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "深夜0時。修正版をめくった高橋は、ようやく満足そうにうなずいた。数字の単位はそろい、各ページの見出しも一文で言い切る形に直っている。佐藤は、これで提出できると胸をなで下ろした。だが、高橋の話には続きがあった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Let's "
+            },
+            {
+              "kind": "term",
+              "termId": "socialize",
+              "text": "socialize"
+            },
+            {
+              "kind": "text",
+              "text": " this with the client's IT team before Friday."
+            }
+          ],
+          "ja": "金曜までに、先方のIT部門にも事前に見せておこう。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "socialize は、正式に決める前に関係者へ案を共有して、意見を集めておくこと。日本語で言えば根回しに近い。高橋は最後のスライドを指さした。「ここが "
+            },
+            {
+              "kind": "term",
+              "termId": "takeaway",
+              "text": "takeaway"
+            },
+            {
+              "kind": "text",
+              "text": " だね」。takeaway は、聞き手が要点として持ち帰るべき結論のことだ。佐藤はその一文を、何度も声に出して読み直した。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "翌朝、クライアントのIT部長から返信が届いた。「資料、拝見しました。ちょうど弊社でも strawman を作っていたところです」。添付されていたのは、表紙の色まで同じ20枚の deck だった。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "deck",
+        "strawman",
+        "sanity-check",
+        "socialize",
+        "takeaway"
+      ]
+    },
+    {
+      "id": "where-circle-back-goes",
+      "number": 2,
+      "title": "「あとで話そう」の行き先",
+      "category": "meeting",
+      "setupJa": "週次の定例会議。佐藤が初めて進行役を任された会議は、議題が10個もあった。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "定例会議は1時間。議題は10個。最初の議題は、問い合わせ件数の推移だった。アナリストの田中が、勢いよく手を挙げた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "田中",
+          "en": [
+            {
+              "kind": "text",
+              "text": "I did a "
+            },
+            {
+              "kind": "term",
+              "termId": "deep-dive",
+              "text": "deep dive"
+            },
+            {
+              "kind": "text",
+              "text": " on the call logs over the weekend."
+            }
+          ],
+          "ja": "週末に、問い合わせの記録を詳しく分析してみました。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "deep dive は、特定のテーマに時間をかけて詳しく掘り下げること。田中は曜日別、時間帯別、担当者別のグラフを次々に映し始めた。15分が過ぎても、まだ一つ目の議題が終わらない。見かねた高橋が、穏やかに口を挟んだ。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "I think we're getting "
+            },
+            {
+              "kind": "term",
+              "termId": "in-the-weeds",
+              "text": "in the weeds"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "細かいところに入り込みすぎているね。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "in the weeds は、細部に入り込みすぎている状態のことだ。雑草の中に分け入って、道が見えなくなるイメージである。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Tanaka, can we "
+            },
+            {
+              "kind": "term",
+              "termId": "take-it-offline",
+              "text": "take it offline"
+            },
+            {
+              "kind": "text",
+              "text": "? I'd love to see the rest later."
+            }
+          ],
+          "ja": "田中さん、その話は別途にしようか。続きは後でぜひ見せて。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "take it offline は、会議の場では続けず、関係者だけで別途話すこと。佐藤はほっとして、次の議題に進んだ。新システムの名前を決める議論は、意見が真っ二つに割れた。「短くて覚えやすい名前がいい」「いや、機能が伝わる名前にすべきだ」。議論は堂々めぐりになり、時計の針だけが進んでいく。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "We're out of time, so let's "
+            },
+            {
+              "kind": "term",
+              "termId": "circle-back",
+              "text": "circle back"
+            },
+            {
+              "kind": "text",
+              "text": " on the name next week."
+            }
+          ],
+          "ja": "時間切れなので、名前の件は来週改めて話しましょう。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "circle back は、後ほど改めて議論すること。その場で結論を出さないときの便利な言葉だが、先送りの婉曲表現にもなる。残りの議題も時間が足りず、佐藤は最後の三つを "
+            },
+            {
+              "kind": "term",
+              "termId": "put-on-the-back-burner",
+              "text": "put on the back burner"
+            },
+            {
+              "kind": "text",
+              "text": " することにした。優先度を下げて、いったん後回しにするという意味だ。ホワイトボードの「来週」の欄は、気づけば付箋でいっぱいになっていた。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "翌週の定例会議。議題は13個に増えていた。先週 circle back した1件と、後回しにした3件が、そっくりそのまま戻ってきたからだ。田中がまた勢いよく手を挙げた。「新しい deep dive があります」。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "deep-dive",
+        "in-the-weeds",
+        "take-it-offline",
+        "circle-back",
+        "put-on-the-back-burner"
+      ]
+    },
+    {
+      "id": "any-bandwidth",
+      "number": 3,
+      "title": "余力はありますか",
+      "category": "project-management",
+      "setupJa": "大型のシステム刷新プロジェクト。佐藤のチームに、クライアントから追加の依頼が届いた。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "月曜の朝、クライアントの山本部長からメールが届いた。「ついでに、海外拠点のデータも移行の対象に入れてもらえますか」。佐藤はチームの顔ぶれを思い浮かべた。手が空いている人は一人もいない。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "田中",
+          "en": [
+            {
+              "kind": "text",
+              "text": "I don't have the "
+            },
+            {
+              "kind": "term",
+              "termId": "bandwidth",
+              "text": "bandwidth"
+            },
+            {
+              "kind": "text",
+              "text": " for that right now."
+            }
+          ],
+          "ja": "今は、それを引き受ける余力がありません。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "bandwidth は、もともと通信の帯域幅のこと。ビジネスでは、人が仕事を引き受ける余力を指す。田中はすでに、データ移行とテストの二つの "
+            },
+            {
+              "kind": "term",
+              "termId": "workstream",
+              "text": "workstream"
+            },
+            {
+              "kind": "text",
+              "text": " を掛け持ちしていた。workstream は、プロジェクトの中の作業領域の単位だ。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "さらに悪いことに、テスト環境が先週から使えないままだった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "田中",
+          "en": [
+            {
+              "kind": "text",
+              "text": "The test environment is our biggest "
+            },
+            {
+              "kind": "term",
+              "termId": "blocker",
+              "text": "blocker"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "テスト環境が、いちばんの障害になっています。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "blocker は、作業の進行を止めている障害のこと。毎朝の打ち合わせで \"Any blockers?\" と聞かれるたびに、田中は同じ答えを繰り返していた。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "佐藤はこれまでの依頼を振り返った。「ついでに」は、この1か月で5回目だ。最初の計画になかった作業が、少しずつ、なし崩しに増えている。これが "
+            },
+            {
+              "kind": "term",
+              "termId": "scope-creep",
+              "text": "scope creep"
+            },
+            {
+              "kind": "text",
+              "text": " である。一つ一つは小さくても、積み重なればプロジェクトを押しつぶす。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "I think we need to "
+            },
+            {
+              "kind": "term",
+              "termId": "escalate",
+              "text": "escalate"
+            },
+            {
+              "kind": "text",
+              "text": " this to the steering committee."
+            }
+          ],
+          "ja": "これは運営委員会に上げて、判断を仰ぐべきだと思います。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "escalate は、自分たちでは決められない問題を上位者に上げて、判断や対応を仰ぐこと。佐藤は、追加の作業量と必要な人数を一枚の資料にまとめた。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "運営委員会の結論は早かった。「海外拠点のデータ移行は、新しい workstream として立ち上げる。リーダーは、状況を一番よく分かっている佐藤さんに」。こうして、佐藤の bandwidth はゼロになった。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "bandwidth",
+        "workstream",
+        "blocker",
+        "scope-creep",
+        "escalate"
+      ]
+    },
+    {
+      "id": "counting-back-from-the-deadline",
+      "number": 4,
+      "title": "締め切りから逆算する",
+      "category": "project-management",
+      "setupJa": "本番稼働まで残り3週間。PMOの鈴木は、毎日スケジュール表とにらめっこしている。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "鈴木のスケジュール表には、数百の作業が並んでいる。その中に、赤い線で結ばれた一本の列があった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "鈴木",
+          "en": [
+            {
+              "kind": "text",
+              "text": "These tasks are on the "
+            },
+            {
+              "kind": "term",
+              "termId": "critical-path",
+              "text": "critical path"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "この作業は、クリティカルパスに乗っています。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "critical path は、一つでも遅れると全体の完了が遅れてしまう、一連の作業のつながりのことだ。ほかの作業は多少遅れても取り返せるが、この列だけは一日も遅らせられない。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "その列の真ん中に、外部のベンダーが担当する接続テストがあった。ここが遅れれば、本番稼働の日がそのまま後ろにずれる。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "鈴木",
+          "en": [
+            {
+              "kind": "text",
+              "text": "What's the "
+            },
+            {
+              "kind": "term",
+              "termId": "eta",
+              "text": "ETA"
+            },
+            {
+              "kind": "text",
+              "text": " on the connection test?"
+            }
+          ],
+          "ja": "接続テストは、いつ終わる見込みですか。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "ETA は estimated time of arrival の略で、本来は到着予定時刻のこと。仕事では、作業が完了する見込みの時刻を指す。ベンダーの担当者は「金曜です」と答えたが、その声には自信がなかった。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "鈴木は、この不安をすぐに佐藤へ伝えた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "鈴木",
+          "en": [
+            {
+              "kind": "text",
+              "text": "I want to "
+            },
+            {
+              "kind": "term",
+              "termId": "flag",
+              "text": "flag"
+            },
+            {
+              "kind": "text",
+              "text": " a risk on the vendor side."
+            }
+          ],
+          "ja": "ベンダー側のリスクを、一つ指摘しておきたいです。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "flag は、注意すべき点として指摘すること。目印の旗を立てておくイメージだ。佐藤は、高橋にも一報を入れた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Just a "
+            },
+            {
+              "kind": "term",
+              "termId": "heads-up",
+              "text": "heads-up"
+            },
+            {
+              "kind": "text",
+              "text": ", the test might slip."
+            }
+          ],
+          "ja": "念のためお知らせですが、テストが遅れるかもしれません。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "heads-up は、事前の知らせや注意喚起のこと。後で相手を驚かせないための、ちょっとした気づかいである。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "金曜の夕方、ベンダーから「テスト完了」の連絡が来た。予定どおりだ。ところが、テスト結果を集計するはずだった田中が、その作業をすっかり忘れていた。担当していたことをやり損なう、つまり "
+            },
+            {
+              "kind": "term",
+              "termId": "drop-the-ball",
+              "text": "drop the ball"
+            },
+            {
+              "kind": "text",
+              "text": " したのは、心配されていたベンダーではなく身内だった。鈴木のスケジュール表で、田中の作業だけが赤く光った。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "critical-path",
+        "eta",
+        "flag",
+        "heads-up",
+        "drop-the-ball"
+      ]
+    },
+    {
+      "id": "one-page-or-nothing",
+      "number": 5,
+      "title": "1枚で伝えろ",
+      "category": "deliverables",
+      "setupJa": "経営会議の前日。佐藤は、50枚の分析資料を役員向けにまとめ直すよう頼まれた。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "「役員は、最初の1ページしか読まない」。高橋はそう言って、佐藤の50枚の資料を閉じた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Start with a strong "
+            },
+            {
+              "kind": "term",
+              "termId": "executive-summary",
+              "text": "executive summary"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "まず、しっかりしたエグゼクティブサマリーを作ろう。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "executive summary は、経営層向けに要点をまとめた冒頭部分のこと。忙しい役員は、ここだけを読んで判断する。佐藤が分析結果を箇条書きにして見せると、高橋は首をかしげた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "These are just facts. What's the "
+            },
+            {
+              "kind": "term",
+              "termId": "so-what",
+              "text": "so what"
+            },
+            {
+              "kind": "text",
+              "text": "?"
+            }
+          ],
+          "ja": "これは事実だけだね。で、何が言えるの？"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "so what は、事実やデータから導かれる示唆のこと。「売上が3%減った」は事実で、「だから価格を見直すべきだ」が so what だ。佐藤は、事実の一つ一つに「だから何か」を書き足した。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "次に高橋は、ページをめくる手を止めて、資料全体の流れを問題にした。市場の話の次に社内の課題が来て、また市場の話に戻っている。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "The "
+            },
+            {
+              "kind": "term",
+              "termId": "storyline",
+              "text": "storyline"
+            },
+            {
+              "kind": "text",
+              "text": " jumps around too much."
+            }
+          ],
+          "ja": "話の流れが、あちこちに飛びすぎている。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "storyline は、資料全体を貫く論理の流れのことだ。結論、理由、打ち手が、一本の線でつながっていなければならない。佐藤は理由を三つに整理し直した。市場、顧客、社内。漏れもなく、重複もない。これが "
+            },
+            {
+              "kind": "term",
+              "termId": "mece",
+              "text": "MECE"
+            },
+            {
+              "kind": "text",
+              "text": " で、「漏れなく重複なく」分類することを指す。コンサルタントの口癖のような言葉だ。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "夜11時、ようやく1ページに収まった。結論が一行目にあり、理由が三つ、打ち手が二つ。50枚分の分析は、その裏にすべて詰まっている。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "This will "
+            },
+            {
+              "kind": "term",
+              "termId": "land",
+              "text": "land"
+            },
+            {
+              "kind": "text",
+              "text": " well with the board."
+            }
+          ],
+          "ja": "これなら、役員にちゃんと伝わるよ。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "land は、本来は着陸すること。ビジネスでは、話や提案が意図どおりに相手に伝わることを言う。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "翌日の経営会議。社長は1ページ目を読み終えると、資料を閉じて言った。「よく分かった。で、残りの49ページは何のためにあるのかね」。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "executive-summary",
+        "so-what",
+        "storyline",
+        "mece",
+        "land"
+      ]
+    },
+    {
+      "id": "the-fruit-within-reach",
+      "number": 6,
+      "title": "手の届く果実",
+      "category": "strategy",
+      "setupJa": "業務改善プロジェクトの初日。クライアントの現場では、毎月の報告書づくりに丸3日かかっていた。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "現場へのヒアリングで、担当者たちは口をそろえて言った。「毎月の報告書づくりが、本当にしんどいんです」。数字を集め、表に貼り、上司の確認を待ち、直して、また貼る。その繰り返しで、月末の3日間が消えていく。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "田中",
+          "en": [
+            {
+              "kind": "text",
+              "text": "That's their biggest "
+            },
+            {
+              "kind": "term",
+              "termId": "pain-point",
+              "text": "pain point"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "それが、現場のいちばんの困りごとですね。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "pain point は、顧客や業務が抱える困りごとのことだ。田中が調べると、報告書の数字は、三つのシステムからすべて手作業で集められていた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Honestly, this report is the "
+            },
+            {
+              "kind": "term",
+              "termId": "low-hanging-fruit",
+              "text": "low-hanging fruit"
+            },
+            {
+              "kind": "text",
+              "text": " here."
+            }
+          ],
+          "ja": "正直、すぐに成果が出せるのはこの報告書だね。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "low-hanging fruit は、低い枝になった果実のように、少ない労力ですぐ成果が出る施策のこと。表計算の仕組みを少し整えるだけで、3日の作業が半日になる見込みだった。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "高橋も賛成した。ただし、狙いは別のところにあった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "We need a "
+            },
+            {
+              "kind": "term",
+              "termId": "quick-win",
+              "text": "quick win"
+            },
+            {
+              "kind": "text",
+              "text": " to get their "
+            },
+            {
+              "kind": "term",
+              "termId": "buy-in",
+              "text": "buy-in"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "現場の支持を得るには、早く目に見える成果が必要だ。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "quick win は、短期間で出せる目に見える成果。buy-in は、関係者の納得と支持のことだ。改革を進めるには、まず現場に「この人たちと組むと楽になる」と思ってもらう必要がある。最初の一歩で信頼を得られれば、その先の大きな改革にも協力してもらいやすい。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "一方で、高橋はくぎを刺すことも忘れなかった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "But this alone won't "
+            },
+            {
+              "kind": "term",
+              "termId": "move-the-needle",
+              "text": "move the needle"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "でも、これだけでは大きな変化にはならない。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "move the needle は、計器の針を動かすような、目に見える大きな変化をもたらすこと。本当の目標は、受注から出荷までの日数を半分にすることだった。報告書が楽になっても、お客様に商品が届くまでの時間は一日も縮まらない。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "2週間後、報告書の自動化が完成した。現場の担当者たちは大喜びだった。「おかげで、毎月3日も時間が空きました」。その3日を使って、彼らは新しい報告書を二つ作り始めていた。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "pain-point",
+        "low-hanging-fruit",
+        "quick-win",
+        "buy-in",
+        "move-the-needle"
+      ]
+    },
+    {
+      "id": "ai-makes-mistakes",
+      "number": 7,
+      "title": "AIも間違える",
+      "category": "tech-data",
+      "setupJa": "問い合わせ対応に生成AIを使う検証が始まった。クライアントの山本部長は、すぐにでも全社に広げたいと意気込んでいる。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "最初の打ち合わせで、山本部長は身を乗り出した。「来月から、全部の問い合わせにAIで答えたいんです」。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Let's start with a "
+            },
+            {
+              "kind": "term",
+              "termId": "poc",
+              "text": "PoC"
+            },
+            {
+              "kind": "text",
+              "text": " first."
+            }
+          ],
+          "ja": "まずは、実現できるかを確かめる検証から始めましょう。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "PoC は proof of concept の略で、実現可能性を確かめるための検証のことだ。いきなり本番に入れるのではなく、小さく試して確かめる。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "2週間の PoC で、AIは九割の質問に正しく答えた。残りの一割では、存在しない割引制度を自信たっぷりに案内した。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "田中",
+          "en": [
+            {
+              "kind": "text",
+              "text": "We need stronger "
+            },
+            {
+              "kind": "term",
+              "termId": "guardrails",
+              "text": "guardrails"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "もっと強い安全策が必要です。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "guardrails は、道路のガードレールのように、誤った使い方や出力を防ぐ安全策のこと。田中は、AIが答えてよい範囲を料金と手続きに限る設定を加えた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "And we should keep a "
+            },
+            {
+              "kind": "term",
+              "termId": "human-in-the-loop",
+              "text": "human in the loop"
+            },
+            {
+              "kind": "text",
+              "text": " for refunds."
+            }
+          ],
+          "ja": "それと、返金の案件は人が確認する仕組みを残すべきです。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "human in the loop は、処理の途中に人の判断や確認を組み込むこと。お金が絡む回答だけは、担当者が目を通してから送る。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "山本部長は少し不満そうだった。「それでは結局、人手が減らないじゃないですか」。それでも佐藤は引かなかった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "I have to "
+            },
+            {
+              "kind": "term",
+              "termId": "push-back",
+              "text": "push back"
+            },
+            {
+              "kind": "text",
+              "text": " on going company-wide next month."
+            }
+          ],
+          "ja": "来月の全社展開には、異を唱えざるを得ません。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "push back は、相手の提案や依頼に異論を唱えて押し返すこと。けんか腰とは限らず、建設的な反論にも使う。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "3か月後、ようやく本番で運用できる状態に仕上がった。試作を本番に耐える形にする、つまり "
+            },
+            {
+              "kind": "term",
+              "termId": "productionize",
+              "text": "productionize"
+            },
+            {
+              "kind": "text",
+              "text": " が完了したのだ。山本部長は満足そうに言った。「慎重に進めてよかった。ところで、この返金の案内文はとても丁寧ですね。AIもずいぶん賢くなった」。それは、確認係の担当者が毎回書き直していた文だった。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "poc",
+        "guardrails",
+        "human-in-the-loop",
+        "push-back",
+        "productionize"
+      ]
+    },
+    {
+      "id": "moving-to-the-cloud",
+      "number": 8,
+      "title": "クラウドへの引っ越し",
+      "category": "tech-data",
+      "setupJa": "20年使われてきた社内システムを、クラウドに移す計画が持ち上がった。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "キックオフの会議で、山本部長が聞いた。「で、いくらかかるんですか」。まだ何も調べていない。だが、何も答えないわけにはいかない。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "For now, I can only give you a "
+            },
+            {
+              "kind": "term",
+              "termId": "ballpark",
+              "text": "ballpark"
+            },
+            {
+              "kind": "text",
+              "text": " number."
+            }
+          ],
+          "ja": "今の時点では、おおよその数字しかお伝えできません。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "ballpark は、もともと野球場のこと。「だいたいこの球場の中」という意味から、おおよその概算を指す。佐藤は、似た規模の案件をもとに、幅を持たせた金額を伝えた。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "進め方は二つあった。システムを作り直すか、そのまま移すか。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "田中",
+          "en": [
+            {
+              "kind": "text",
+              "text": "The fastest option is a "
+            },
+            {
+              "kind": "term",
+              "termId": "lift-and-shift",
+              "text": "lift and shift"
+            },
+            {
+              "kind": "text",
+              "text": "."
+            }
+          ],
+          "ja": "いちばん早いのは、作り変えずにそのまま移す方法です。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "lift and shift は、システムを作り変えずに、持ち上げて置き直すようにクラウドへ移すこと。早くて安いが、古い仕組みの問題もそのまま引き継いでしまう。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "調べてみると、問題は思ったより深かった。顧客の住所が、五つのシステムにばらばらに登録されていたのだ。どれが正しいのか、誰にも分からない。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "We need a "
+            },
+            {
+              "kind": "term",
+              "termId": "single-source-of-truth",
+              "text": "single source of truth"
+            },
+            {
+              "kind": "text",
+              "text": " for customer data."
+            }
+          ],
+          "ja": "顧客データの、唯一の正しい源が必要です。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "single source of truth は、全員が参照する唯一の正しいデータの源のこと。データの置き場所を一つに決めなければ、移行した後も混乱が続く。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "計画書がまとまり、残るは役員の承認だけになった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "山本部長",
+          "en": [
+            {
+              "kind": "text",
+              "text": "The board will "
+            },
+            {
+              "kind": "term",
+              "termId": "sign-off",
+              "text": "sign off"
+            },
+            {
+              "kind": "text",
+              "text": " on the plan next week."
+            }
+          ],
+          "ja": "来週、役員会が計画を正式に承認します。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "sign off は、正式に承認すること。責任者が書類に署名するイメージだ。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "役員会は、計画を無事に承認した。ただし、条件が一つ付いていた。「費用は、最初に聞いた ballpark の範囲に収めること」。キックオフで口にしたあの金額は、その日いちばん自信のない数字だった。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "ballpark",
+        "lift-and-shift",
+        "single-source-of-truth",
+        "sign-off"
+      ]
+    },
+    {
+      "id": "five-minutes-before",
+      "number": 9,
+      "title": "会議の前の5分",
+      "category": "meeting",
+      "setupJa": "月曜の朝9時。佐藤は、10時のクライアント会議に向けて最後の準備をしている。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "会議まであと1時間。佐藤は、チームのチャットに書き込んだ。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Can everyone "
+            },
+            {
+              "kind": "term",
+              "termId": "sync-up",
+              "text": "sync up"
+            },
+            {
+              "kind": "text",
+              "text": " quickly before the client joins?"
+            }
+          ],
+          "ja": "クライアントが入る前に、みんなで手短に打ち合わせできますか。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "sync up は、短く打ち合わせて最新情報を共有し合うこと。集まったのは田中だけだった。高橋は移動中だという。佐藤は高橋に電話をかけた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "I just wanted to "
+            },
+            {
+              "kind": "term",
+              "termId": "touch-base",
+              "text": "touch base"
+            },
+            {
+              "kind": "text",
+              "text": " before the client call."
+            }
+          ],
+          "ja": "クライアントとの会議の前に、状況を確認しておきたくて。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "touch base は、簡単に連絡を取り合って状況を確かめること。走者がベースに触れていくように、軽く接点を持つイメージだ。高橋は電車の中から小声で答えた。「価格の話が出るかもしれないな」。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Let's "
+            },
+            {
+              "kind": "term",
+              "termId": "loop-in",
+              "text": "loop in"
+            },
+            {
+              "kind": "text",
+              "text": " the pricing team, just in case."
+            }
+          ],
+          "ja": "念のため、価格の担当チームにも入ってもらおう。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "loop in は、関係者を話の輪に加えること。佐藤はすぐに会議の招待を送った。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "田中が、先週から気になっていることを口にした。競合が、似たサービスを安く出したらしい。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "田中",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Is that "
+            },
+            {
+              "kind": "term",
+              "termId": "on-the-radar",
+              "text": "on the radar"
+            },
+            {
+              "kind": "text",
+              "text": " for the client?"
+            }
+          ],
+          "ja": "それは、クライアントも把握しているんでしょうか。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "on the radar は、レーダーに映っている、つまり注意して把握している対象のこと。佐藤も、まだ確かめられていなかった。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "9時55分。準備は完璧とは言えなかった。オンライン会議に入ってきた高橋が、静かに言った。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "term",
+              "termId": "at-the-end-of-the-day",
+              "text": "At the end of the day"
+            },
+            {
+              "kind": "text",
+              "text": ", they just want a clear answer."
+            }
+          ],
+          "ja": "結局のところ、先方は明確な答えが欲しいだけだよ。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "at the end of the day は「結局のところ」。いろいろあっても、最も大事な点を切り出すときの決まり文句だ。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "10時。画面に現れたクライアントの担当者は、開口一番こう言った。「すみません、先に社内で10分だけ sync up させてください」。全員が、黙って待機画面を見つめることになった。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "sync-up",
+        "touch-base",
+        "loop-in",
+        "on-the-radar",
+        "at-the-end-of-the-day"
+      ]
+    },
+    {
+      "id": "who-takes-the-lead",
+      "number": 10,
+      "title": "主役は誰だ",
+      "category": "business-usage",
+      "setupJa": "新しいデータ活用の取り組みが始まる。誰がリーダーになるのか、会議室には微妙な空気が流れていた。",
+      "body": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "取り組みの中身は決まっていた。社内にたまった購買データを使って、売り場の品ぞろえを見直す。問題は、誰がやるかだった。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Someone needs to "
+            },
+            {
+              "kind": "term",
+              "termId": "drive",
+              "text": "drive"
+            },
+            {
+              "kind": "text",
+              "text": " this initiative."
+            }
+          ],
+          "ja": "誰かが、この取り組みを主導して進めないといけない。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "drive は、車を運転するように、主導して物事を推し進めること。会議室が静かになった。誰も目を合わせようとしない。前の取り組みが途中で立ち消えになったことを、全員が覚えていたからだ。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "山本部長が、慎重に言葉を選んだ。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "山本部長",
+          "en": [
+            {
+              "kind": "text",
+              "text": "First, let's check the management's "
+            },
+            {
+              "kind": "term",
+              "termId": "appetite",
+              "text": "appetite"
+            },
+            {
+              "kind": "text",
+              "text": " for risk."
+            }
+          ],
+          "ja": "まず、経営陣がどこまでリスクを取る気があるか確かめましょう。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "appetite は、本来は「食欲」のこと。ビジネスでは、取り組みやリスクを受け入れる意欲を指す。失敗しても許されるのかが分からないうちは、誰も手を挙げたくない。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "沈黙に耐えかねて、佐藤が口を開いた。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "佐藤",
+          "en": [
+            {
+              "kind": "text",
+              "text": "We can "
+            },
+            {
+              "kind": "term",
+              "termId": "leverage",
+              "text": "leverage"
+            },
+            {
+              "kind": "text",
+              "text": " the data the stores already collect."
+            }
+          ],
+          "ja": "店舗がすでに集めているデータを活用できます。"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "leverage は、てこのように、既存の資源を活用して、より大きな成果につなげること。新しいシステムを買わずに始められると分かり、会議室の空気が少しゆるんだ。購買データは毎晩自動で集められているのに、これまで誰も使っていなかったのだ。"
+            }
+          ]
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "高橋は満足そうにうなずき、それから会議室を見回した。"
+            }
+          ]
+        },
+        {
+          "kind": "line",
+          "speaker": "高橋",
+          "en": [
+            {
+              "kind": "text",
+              "text": "Great. So who will "
+            },
+            {
+              "kind": "term",
+              "termId": "own",
+              "text": "own"
+            },
+            {
+              "kind": "text",
+              "text": " the results?"
+            }
+          ],
+          "ja": "いいね。では、結果に責任を持つのは誰？"
+        },
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "own は、責任者として最後まで受け持つこと。drive が前に進める力なら、own は結果まで引き受ける覚悟である。全員の視線が、なぜか佐藤に集まった。"
+            }
+          ]
+        }
+      ],
+      "punchline": [
+        {
+          "kind": "para",
+          "inlines": [
+            {
+              "kind": "text",
+              "text": "こうして佐藤は、新しい取り組みを drive し、その結果を own することになった。会議の帰り道、高橋が笑って言った。「見事に leverage できたね。君の、頼まれると断れない性格を」。"
+            }
+          ]
+        }
+      ],
+      "termIds": [
+        "drive",
+        "appetite",
+        "leverage",
+        "own"
+      ]
+    }
+  ]
 }
