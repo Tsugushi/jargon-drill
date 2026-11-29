@@ -35,6 +35,8 @@
 
 **Next.js 16 は学習データと異なる点が多い。** API・規約を使う前に `node_modules/next/dist/docs/` を確認すること（AGENTS.md 参照）。
 
+**画面遷移で状態が残る（重要）。** `cacheComponents: true` のため、移動したページは破棄されず `<Activity>` で状態ごと保持される（`docs/01-app/02-guides/preserving-ui-state.md`）。状態を持つ画面を作る・直すときは「別の画面へ移動して戻ったときに何が残るべきか」を決め、リセットが必要なら `useRouter().bfcacheId` の key や `useLayoutEffect` の後片付けで対応する。E2E は `page.goto` だけでなく、リンク・ボタンでの遷移をまたぐ操作を必ず含める。
+
 ## コマンド
 
 ```bash

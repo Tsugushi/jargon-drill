@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { useProgress } from "@/features/progress/useProgress";
-import { isSpeechSupported, speak } from "./speech";
+import { isSpeechSupported, speak, stopSpeaking } from "./speech";
 
 const noopSubscribe = () => () => {};
 
@@ -10,6 +10,15 @@ export function SpeakButton({ text, label, size = "md" }: { text: string; label:
   const supported = useSyncExternalStore(noopSubscribe, isSpeechSupported, () => true);
   const { progress } = useProgress();
   const [playing, setPlaying] = useState(false);
+
+  // 画面を離れたら（ページ移動で非表示になったときも）読み上げを止める。
+  // Cache Components ではページが破棄されず <Activity> で隠されるため、後片付けで止める必要がある
+  useLayoutEffect(() => {
+    return () => {
+      if (isSpeechSupported() && window.speechSynthesis.speaking) stopSpeaking();
+      setPlaying(false);
+    };
+  }, []);
 
   useEffect(() => {
     // 声の一覧は非同期で届くため、先に読み込みを始めておく
