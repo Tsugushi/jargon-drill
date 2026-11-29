@@ -10,7 +10,8 @@ export default defineConfig({
   retries: 1,
   workers: 4,
   timeout: 60_000,
-  reporter: [["list"], ["json", { outputFile: process.argv.includes("@perf") && !process.argv.includes("--grep-invert") ? "st-results/perf.json" : "st-results/results.json" }]],
+  grepInvert: /@perf/, // R-1 の計測（@perf）は playwright.st.perf.config.ts で直列に実行する
+  reporter: [["list"], ["json", { outputFile: "st-results/results.json" }]],
   use: { baseURL, trace: "retain-on-failure" },
   projects: [
     // 主対象：全ケース

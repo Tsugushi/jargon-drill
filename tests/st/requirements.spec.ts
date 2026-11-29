@@ -80,7 +80,7 @@ test("ST-R03 キー操作：1〜4で回答、Enterで次へ、押しっぱなし
   for (let i = 0; i < 4; i++) await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "結果" })).toBeVisible();
   // 500ms 経過後の Enter は「同じ条件でもう一度」
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(600); // 結果画面に入って 500ms は Enter を受け付けない仕様のため、意図的に待つ
   await page.locator("body").click({ position: { x: 5, y: 5 } }); // フォーカスをボタン以外へ
   await page.keyboard.press("Enter");
   await expect(page.getByText("1 / 5", { exact: true })).toBeVisible();

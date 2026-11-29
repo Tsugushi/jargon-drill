@@ -18,6 +18,8 @@ export default defineConfig({
     // PRD: スマホ優先。モバイル（Chromium版Pixel）とデスクトップの両方で確認する
     { name: "mobile", use: { ...devices["Pixel 7"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    // iPhone（Safari のエンジン）。ST で WebKit だけに出る不具合を検出したため CI でも確認する（#12・#13）
+    { name: "iphone", use: { ...devices["iPhone 15"] } },
   ],
   // PLAYWRIGHT_BASE_URL 指定時（Vercelプレビュー等）はローカルサーバーを起動しない
   webServer: process.env.PLAYWRIGHT_BASE_URL

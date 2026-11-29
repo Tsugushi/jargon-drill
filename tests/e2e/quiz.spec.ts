@@ -137,3 +137,10 @@ test("Enter の押しっぱなし・連打でも1問ずつしか進まず、最�
   await expect(page.getByRole("heading", { name: "結果" })).toBeVisible();
   await expect(page.getByText("5 / 5")).toBeVisible();
 });
+
+test("問題が表示された直後のキー入力も受け付ける（#13 の回帰テスト）", async ({ page }) => {
+  await page.goto("/quiz?src=all&n=5");
+  await expect(page.getByText("1 / 5")).toBeVisible();
+  await page.keyboard.press("1"); // 表示を確認した直後に押す
+  await expect(page.getByRole("region", { name: "解説" })).toBeVisible();
+});

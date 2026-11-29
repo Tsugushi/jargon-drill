@@ -13,8 +13,8 @@
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test",
     "sync:terms": "node --env-file=.env.local --import tsx scripts/sync-terms.ts",
-    "test:st": "playwright test -c playwright.st.config.ts --grep-invert @perf",
-    "test:st:perf": "playwright test -c playwright.st.config.ts --grep @perf --workers=1"
+    "test:st": "playwright test -c playwright.st.config.ts",
+    "test:st:perf": "playwright test -c playwright.st.perf.config.ts"
   },
   "dependencies": {
     "next": "16.4.6",
