@@ -97,7 +97,7 @@ export function TermList() {
                     term={t}
                     anchor
                     defaultOpen={hash === t.id}
-                    prefix={<span className="w-4 shrink-0 text-amber-500" aria-label={t.important ? "重要表現" : undefined}>{t.important ? "★" : ""}</span>}
+                    prefix={<span role={t.important ? "img" : undefined} className="w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-label={t.important ? "重要表現" : undefined}>{t.important ? "★" : ""}</span>}
                   />
                 ))}
               </ul>

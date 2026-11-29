@@ -125,7 +125,8 @@ export function createProgressStore(getStorage: () => StorageLike | null): Progr
   const notify = () => listeners.forEach((l) => l());
 
   const onStorage = (e: StorageEvent) => {
-    if (e.key !== STORAGE_KEY) return;
+    // key === null は他タブでの localStorage.clear()
+    if (e.key !== null && e.key !== STORAGE_KEY) return;
     state = load();
     notify();
   };

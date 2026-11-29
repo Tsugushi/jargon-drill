@@ -181,7 +181,7 @@ function QuizSession({
       <div className="space-y-2 text-center">
         <p className="text-sm text-zinc-500 dark:text-zinc-400">
           {category.name}
-          {q.term.important ? <span className="ml-1 text-amber-500" aria-label="重要表現">★</span> : null}
+          {q.term.important ? <span role="img" className="ml-1 text-amber-600 dark:text-amber-400" aria-label="重要表現">★</span> : null}
         </p>
         <div className="flex items-center justify-center gap-3">
           <h1 ref={questionHeadingRef} tabIndex={-1} className="text-3xl font-bold tracking-tight outline-none" lang="en">
@@ -206,7 +206,7 @@ function QuizSession({
               tone = "border-rose-600 bg-rose-50 text-rose-950 dark:bg-rose-950 dark:text-rose-50";
               mark = "× あなたの回答";
             } else {
-              tone = "border-zinc-200 bg-white opacity-50 dark:border-zinc-800 dark:bg-zinc-900";
+              tone = "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400";
             }
           }
           return (
@@ -217,10 +217,10 @@ function QuizSession({
                 aria-disabled={phase !== "question"}
                 className={`flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors ${tone}`}
               >
-                <kbd className="hidden h-6 w-6 shrink-0 items-center justify-center rounded border border-current text-xs opacity-60 sm:inline-flex">
+                <kbd className="hidden h-6 w-6 shrink-0 items-center justify-center rounded border border-current text-xs sm:inline-flex">
                   {i + 1}
                 </kbd>
-                <span className="sm:hidden shrink-0 text-sm opacity-60">{i + 1}</span>
+                <span className="sm:hidden shrink-0 text-sm">{i + 1}</span>
                 <span className="flex-1">{c.text}</span>
                 {mark ? <span className="shrink-0 text-sm font-semibold">{mark}</span> : null}
               </button>

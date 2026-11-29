@@ -83,7 +83,7 @@ export function HomeSetup() {
                 className={chip(active)}
               >
                 {c.shortName}
-                <span className="ml-1 text-xs opacity-60">{countIn(c.id)}</span>
+                <span className="ml-1 text-xs">{countIn(c.id)}</span>
               </button>
             );
           })}
@@ -98,7 +98,7 @@ export function HomeSetup() {
           className="h-5 w-5 accent-zinc-900 dark:accent-zinc-100"
         />
         <span>
-          <span className="text-amber-500">★</span>重要表現だけ
+          <span className="text-amber-600 dark:text-amber-400" aria-hidden="true">★</span>重要表現だけ
         </span>
       </label>
 
