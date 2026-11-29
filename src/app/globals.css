@@ -24,3 +24,22 @@ body {
     system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI",
     sans-serif;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* スクリーンリーダー向けにプログラムでフォーカスを移す見出しには枠を出さない */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}

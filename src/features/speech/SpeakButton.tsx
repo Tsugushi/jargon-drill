@@ -1,0 +1,54 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { useProgress } from "@/features/progress/useProgress";
+import { isSpeechSupported, speak } from "./speech";
+
+const noopSubscribe = () => () => {};
+
+export function SpeakButton({ text, label, size = "md" }: { text: string; label: string; size?: "sm" | "md" }) {
+  const supported = useSyncExternalStore(noopSubscribe, isSpeechSupported, () => true);
+  const { progress } = useProgress();
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    // 声の一覧は非同期で届くため、先に読み込みを始めておく
+    if (isSpeechSupported()) window.speechSynthesis.getVoices();
+  }, []);
+
+  const dim = size === "sm" ? "h-9 w-9 text-base" : "h-11 w-11 text-lg";
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (speak(text, progress.settings.speechRate, { onEnd: () => setPlaying(false) })) setPlaying(true);
+      }}
+      disabled={!supported}
+      aria-label={supported ? `${label}を再生` : "このブラウザは音声読み上げに対応していません"}
+      title={supported ? `${label}を再生` : "このブラウザは音声読み上げに対応していません"}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 ${dim} ${playing ? "ring-2 ring-sky-500" : ""}`}
+    >
+      <span aria-hidden="true">🔊</span>
+    </button>
+  );
+}
+
+export function RateToggle() {
+  const { progress, setRate } = useProgress();
+  const rate = progress.settings.speechRate;
+  return (
+    <div role="group" aria-label="読み上げ速度" className="inline-flex rounded-full border border-zinc-300 p-0.5 text-sm dark:border-zinc-700">
+      {(["normal", "slow"] as const).map((r) => (
+        <button
+          key={r}
+          type="button"
+          aria-pressed={rate === r}
+          onClick={() => setRate(r)}
+          className={`rounded-full px-3 py-1 ${rate === r ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-600 dark:text-zinc-300"}`}
+        >
+          {r === "normal" ? "通常" : "ゆっくり"}
+        </button>
+      ))}
+    </div>
+  );
+}
