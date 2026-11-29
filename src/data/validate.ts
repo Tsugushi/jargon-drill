@@ -2,6 +2,7 @@
 // 同期スクリプトとユニットテストからのみ使う（zod はアプリの実行時バンドルに含めない）。
 import { z } from "zod";
 import { CATEGORY_IDS } from "./categories";
+import { buildExclusionMap } from "./exclusions";
 import type { Term, TermsFile } from "./types";
 
 const nonEmpty = z.string().trim().min(1);
@@ -28,22 +29,6 @@ const fileSchema = z.object({
 });
 
 export type ValidationResult = { errors: string[]; warnings: string[] };
-
-/** 誤答除外を双方向に展開したマップ（id → 除外する id の集合） */
-export function buildExclusionMap(terms: readonly Term[]): Map<string, Set<string>> {
-  const map = new Map<string, Set<string>>();
-  const add = (a: string, b: string) => {
-    if (!map.has(a)) map.set(a, new Set());
-    map.get(a)!.add(b);
-  };
-  for (const t of terms) {
-    for (const other of t.distractorExclusions ?? []) {
-      add(t.id, other);
-      add(other, t.id);
-    }
-  }
-  return map;
-}
 
 export function validateTerms(terms: readonly Term[]): ValidationResult {
   const errors: string[] = [];

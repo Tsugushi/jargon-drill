@@ -1,0 +1,110 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { CATEGORIES, TERMS, type CategoryId, type Term } from "@/data";
+import { RateToggle } from "@/features/speech/SpeakButton";
+import { TermRow } from "./TermRow";
+
+const normalize = (s: string) => s.trim().toLowerCase();
+
+export function matchesQuery(term: Term, query: string): boolean {
+  const q = normalize(query);
+  if (!q) return true;
+  return [term.term, term.meaningJa, term.exampleEn, term.exampleJa, term.generalMeaningJa ?? ""].some((f) =>
+    f.toLowerCase().includes(q),
+  );
+}
+
+/** S-6 用語一覧 */
+export function TermList() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<CategoryId | "all">("all");
+  const [starOnly, setStarOnly] = useState(false);
+  const [hash, setHash] = useState<string | null>(null);
+
+  // #term-id で開いたときは、その用語を展開して表示する
+  useEffect(() => {
+    const read = () => setHash(decodeURIComponent(window.location.hash.slice(1)) || null);
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  useEffect(() => {
+    if (hash) document.getElementById(hash)?.scrollIntoView();
+  }, [hash]);
+
+  const filtered = TERMS.filter(
+    (t) => (category === "all" || t.category === category) && (!starOnly || t.important) && matchesQuery(t, query),
+  );
+
+  const chip = (active: boolean) =>
+    `min-h-10 rounded-full border px-3 text-sm ${
+      active
+        ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+        : "border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
+    }`;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-2xl font-bold">用語一覧（{TERMS.length}語）</h1>
+        <RateToggle />
+      </div>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="英語・日本語で検索"
+        aria-label="用語を検索"
+        className="h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 dark:border-zinc-700 dark:bg-zinc-900"
+      />
+      <div className="flex flex-wrap gap-2" role="group" aria-label="絞り込み">
+        <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={chip(category === "all")}>
+          すべて
+        </button>
+        {CATEGORIES.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            aria-pressed={category === c.id}
+            onClick={() => setCategory(c.id)}
+            className={chip(category === c.id)}
+            title={c.name}
+          >
+            {c.shortName}
+          </button>
+        ))}
+        <button type="button" aria-pressed={starOnly} onClick={() => setStarOnly((v) => !v)} className={chip(starOnly)}>
+          ★のみ
+        </button>
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className="py-8 text-center text-zinc-600 dark:text-zinc-400">該当する用語がありません</p>
+      ) : (
+        CATEGORIES.map((c) => {
+          const items = filtered.filter((t) => t.category === c.id).sort((a, b) => a.term.localeCompare(b.term));
+          if (!items.length) return null;
+          return (
+            <section key={c.id} aria-label={c.name}>
+              <h2 className="sticky top-14 z-10 bg-[var(--background)] py-2 font-semibold">
+                {c.name}（{items.length}）
+              </h2>
+              <ul>
+                {items.map((t) => (
+                  <TermRow
+                    key={t.id + (hash === t.id ? "-open" : "")}
+                    term={t}
+                    anchor
+                    defaultOpen={hash === t.id}
+                    prefix={<span className="w-4 shrink-0 text-amber-500" aria-label={t.important ? "重要表現" : undefined}>{t.important ? "★" : ""}</span>}
+                  />
+                ))}
+              </ul>
+            </section>
+          );
+        })
+      )}
+    </div>
+  );
+}
