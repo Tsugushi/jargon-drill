@@ -19,7 +19,14 @@ async function main() {
   const notion = new Client({ auth: token });
   const results = await collectPaginatedAPI(notion.dataSources.query, { data_source_id: dataSourceId });
   const pages = results.filter(isFullPage) as unknown as NotionPage[];
-  const previous: TermsFile | null = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
+  let previous: TermsFile | null = null;
+  if (existsSync(OUT)) {
+    try {
+      previous = JSON.parse(readFileSync(OUT, "utf8"));
+    } catch {
+      console.warn("警告: 既存の terms.json を読めなかったため、新規生成します");
+    }
+  }
 
   const { file, changed, errors, warnings } = buildTermsFile(pages, previous, new Date().toISOString());
   for (const w of warnings) console.warn(`警告: ${w}`);
