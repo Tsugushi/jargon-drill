@@ -32,7 +32,7 @@ test("ヘッダーのロゴでホームに戻ってからスタートしても�
   await page.getByRole("radio", { name: "5問" }).check({ force: true });
   await page.getByRole("button", { name: /スタート/ }).click();
   await answer(page, true); // 1問目の解説を出したまま離れる
-  await page.getByRole("link", { name: "Jargon Drill" }).click();
+  await page.getByRole("link", { name: "ホーム", exact: true }).click();
   await page.getByRole("button", { name: /スタート/ }).click();
   await expect(page.getByText("1 / 5")).toBeVisible();
   await expect(page.getByRole("region", { name: "解説" })).toHaveCount(0);

@@ -59,7 +59,7 @@ export function RateToggle() {
           type="button"
           aria-pressed={rate === r}
           onClick={() => setRate(r)}
-          className={`rounded-full px-3 py-1 ${rate === r ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-600 dark:text-zinc-300"}`}
+          className={`rounded-full px-3 py-1 ${rate === r ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-muted"}`}
         >
           {r === "normal" ? "通常" : "ゆっくり"}
         </button>

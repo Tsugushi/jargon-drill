@@ -90,7 +90,7 @@ export function TermList() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="py-8 text-center text-zinc-600 dark:text-zinc-400">該当する用語がありません</p>
+        <p className="py-8 text-center text-muted">該当する用語がありません</p>
       ) : (
         CATEGORIES.map((c) => {
           const items = filtered.filter((t) => t.category === c.id).sort((a, b) => a.term.localeCompare(b.term));

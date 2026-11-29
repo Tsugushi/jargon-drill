@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Space_Grotesk } from "next/font/google";
 import Link from "next/link";
+import { SiteNav } from "@/components/ui/SiteNav";
 import { ReviewBadge, StorageNotice } from "@/features/progress/ReviewView";
 import "./globals.css";
 
 // 全ページを静的に生成する（ADR 0002）。動的レンダリングが混入したらビルドエラーにする
 export const ensureStatic = "navigation";
 
+// 英字だけ Space Grotesk を自己配信する（ADR 0005）。日本語は端末の書体
+const latin = Space_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-latin" });
+
 export const metadata: Metadata = {
+  // サイト名（タブ）は Jargon Drill のまま。画面のタイトルは「Jargonを攻略しよう！」（visual-design.md 2章）
   title: { default: "Jargon Drill", template: "%s | Jargon Drill" },
   description: "コンサル・IT・AI・データ領域のBusiness Jargonをクイズで繰り返し学ぶ",
   // URLを知っている人だけが使う想定（基本設計 D-7）
@@ -16,29 +22,33 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f1f8f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1a16" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja" className="h-full antialiased">
+    <html lang="ja" className={`h-full antialiased ${latin.variable}`}>
       <body className="flex min-h-full flex-col">
-        <header className="sticky top-0 z-20 border-b border-zinc-200 bg-[var(--background)]/95 backdrop-blur dark:border-zinc-800">
-          {/* クイズ中に通信しないよう先読みしない（R-1）。静的ページなのでクリック後の遷移も速い */}
-          <nav aria-label="メイン" className="mx-auto flex h-14 w-full max-w-xl items-center gap-1 px-4">
-            <Link href="/" prefetch={false} className="mr-auto text-lg font-bold tracking-tight">
-              Jargon Drill
+        <header className="sticky top-0 z-20 bg-bg/95">
+          <div className="mx-auto flex min-h-14 w-full max-w-xl items-center gap-3 px-4 sm:px-5 md:max-w-3xl">
+            <Link href="/" prefetch={false} className="mr-auto flex min-h-11 items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-primary text-base font-bold text-on-primary shadow-[0_3px_0_var(--primary-strong)]"
+              >
+                J
+              </span>
+              <span className="text-xl font-bold tracking-tight">Jargonを攻略しよう！</span>
             </Link>
-            <Link href="/review" prefetch={false} className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
-              見直し
-              <ReviewBadge />
-            </Link>
-            <Link href="/terms" prefetch={false} className="flex min-h-11 items-center rounded-lg px-3 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800">
-              用語一覧
-            </Link>
-          </nav>
+            <SiteNav reviewBadge={<ReviewBadge />} />
+          </div>
         </header>
         <StorageNotice />
-        <main className="mx-auto w-full max-w-xl flex-1 px-4 py-6">{children}</main>
+        {/* 下のタブバー（高さ64px）に隠れないよう、スマホでは下に余白をとる */}
+        <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-2 pb-24 sm:px-5 md:pb-8">{children}</main>
       </body>
     </html>
   );

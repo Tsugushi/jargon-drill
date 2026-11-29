@@ -31,7 +31,7 @@ export function ReviewView() {
   const terms = ids.map(getTerm).filter((t) => t !== undefined);
 
   const tabClass = (active: boolean) =>
-    `min-h-11 flex-1 rounded-lg px-3 text-sm font-semibold ${active ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-600 dark:text-zinc-300"}`;
+    `min-h-11 flex-1 rounded-lg px-3 text-sm font-semibold ${active ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-muted"}`;
 
   return (
     <div className="space-y-5">
@@ -50,9 +50,9 @@ export function ReviewView() {
 
       <div role="tabpanel" className="space-y-4">
         {!hydrated ? (
-          <p className="py-8 text-center text-zinc-600 dark:text-zinc-400">読み込んでいます…</p>
+          <p className="py-8 text-center text-muted">読み込んでいます…</p>
         ) : terms.length === 0 ? (
-          <p className="py-8 text-center text-zinc-600 dark:text-zinc-400">
+          <p className="py-8 text-center text-muted">
             {tab === "review"
               ? "復習する用語はありません。クイズで間違えた用語がここに入ります。"
               : "ブックマークはまだありません。解説や用語一覧の星のボタンで登録できます。"}
@@ -60,7 +60,7 @@ export function ReviewView() {
         ) : (
           <>
             {tab === "review" ? (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              <p className="text-sm text-muted">
                 間違えた用語です。{REQUIRED_STREAK}回続けて正解するとリストから外れます。
               </p>
             ) : null}
@@ -100,7 +100,7 @@ export function ReviewBadge() {
   const { hydrated, reviewIds } = useProgress();
   if (!hydrated || reviewIds.length === 0) return null;
   return (
-    <span className="ml-1 rounded-full bg-rose-600 px-1.5 text-xs font-semibold text-white" aria-label={`復習 ${reviewIds.length}語`}>
+    <span className="ml-1 rounded-full bg-accent px-1.5 text-xs font-bold text-on-accent" aria-label={`復習 ${reviewIds.length}語`}>
       {reviewIds.length}
     </span>
   );
