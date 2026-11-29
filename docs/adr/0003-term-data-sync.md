@@ -11,7 +11,7 @@
 
 - 同期スクリプト `scripts/sync-terms.ts` を**オーナーのPCで手動実行**する（`npm run sync:terms`）。
   - Notion のトークンとDB IDは `.env.local`（`NOTION_TOKEN`、`NOTION_TERMS_DB_ID`）に置き、コミットしない。
-  - ステータスが「確認済み」の用語だけを取得し、[検証ルール](../data-model.md) V-1〜V-6 を満たさなければ書き出さずに終了する。
+  - ステータスが「確認済み」の用語だけを取得し、[検証ルール](../data-model.md) V-1〜V-7 を満たさなければ書き出さずに終了する。
   - `src/data/terms.json` を書き出し、`content/〜` ブランチでPRを作る。
 - **ビルド時・CI・実行時には Notion にアクセスしない。** CIは `terms.json` の検証（ユニットテスト）だけを行う。
 - 初期データは `terms_source.txt`（約120表現）から AI が下書きを作って Notion に「下書き」として登録し、オーナーの確認後に「確認済み」にする。
