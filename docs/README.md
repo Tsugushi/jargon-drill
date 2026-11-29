@@ -10,4 +10,5 @@
 | [data-model.md](data-model.md) | 用語データのスキーマ、Notion用語DB、localStorage の保存形式 | v0.1 |
 | [content-guidelines.md](content-guidelines.md) | 用語コンテンツ規約（意味・例文・和訳の書き方） | v0.1 |
 | [setup.md](setup.md) | 環境セットアップ手順（AIレビュー・ブランチ保護・Vercel） | Phase 0 |
+| [st-plan.md](st-plan.md) | ST計画書（システムテストの範囲・環境・テストケース・終了条件。UATとの分担） | v0.1 |
 | [adr/](adr/) | アーキテクチャ決定記録（ADR） | 0001〜0004 |
