@@ -1,0 +1,150 @@
+# Jargon Drill 初期用語リスト（terms_source.txt）
+#
+# 作成: Claude（AI）2026-11-29。オーナーの依頼で作成した案。
+# 状態: オーナー確認前。採否・★の付け方はオーナーが確認して確定する。
+#
+# 形式:
+#   - 「## 」で始まる行がカテゴリ（PRD 7章の8カテゴリ）
+#   - 1行に1表現。先頭の「★」は重要表現（PRD F-05 の重要表現モードの対象）
+#   - 「#」で始まる行はコメント
+# 方針:
+#   - 対象はコンサル・IT・AI・データ領域（PRD 3章）。一般的な外資系企業向けの表現は対象外
+#   - PRD 7章の代表例はすべて含め、★を付ける
+#   - 各カテゴリ15表現、合計120表現。★は各カテゴリ6表現（合計48）
+#   - 意味・例文・和訳は、このリストを元に Notion の Jargon用語DB に下書きする
+
+## 会議・ディスカッション
+★deep dive
+★circle back
+★take it offline
+★touch base
+★sync up
+★loop in
+align
+level set
+parking lot
+action item
+hard stop
+walk through
+on the same page
+double-click
+table
+
+## 資料・成果物
+★deck
+★strawman
+★takeaway
+★executive summary
+★so what
+★storyline
+one-pager
+key message
+pre-read
+backup slides
+appendix
+deliverable
+ghost deck
+redline
+mock-up
+
+## 戦略・コンサルティング
+★low-hanging fruit
+★move the needle
+★buy-in
+★quick win
+★pain point
+★MECE
+value proposition
+hypothesis-driven
+root cause
+best practice
+as-is / to-be
+north star
+benchmark
+boil the ocean
+80/20
+
+## プロジェクトマネジメント
+★bandwidth
+★blocker
+★scope creep
+★ETA
+★workstream
+★critical path
+milestone
+RACI
+kickoff
+dependency
+slip
+buffer
+at risk
+sprint
+retro
+
+## 判断・合意形成・コミュニケーション
+★push back
+★sanity check
+★flag
+★escalate
+★sign off
+★heads-up
+green light
+weigh in
+make a call
+devil's advocate
+gut check
+go/no-go
+disagree and commit
+for visibility
+consensus
+
+## IT・AI・データコンサルティング
+★lift and shift
+★productionize
+★human in the loop
+★PoC
+★single source of truth
+★guardrails
+tech debt
+hallucination
+data pipeline
+MVP
+greenfield
+use case
+garbage in, garbage out
+edge case
+ground truth
+
+## 頻出の慣用表現
+★at the end of the day
+★put on the back burner
+★ballpark
+★on the radar
+★drop the ball
+★in the weeds
+game changer
+hit the ground running
+elephant in the room
+reinvent the wheel
+apples to apples
+open a can of worms
+back to the drawing board
+move the goalposts
+the devil is in the details
+
+## 普通の単語のビジネス用法
+★drive
+★own
+★socialize
+★land
+★appetite
+★leverage
+action
+cascade
+color
+ping
+unpack
+surface
+cadence
+ask
+stretch
