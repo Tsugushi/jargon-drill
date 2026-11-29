@@ -76,7 +76,10 @@ async function main() {
     stories: readJson<StoriesFile>(OUT.stories),
     synonyms: readJson<SynonymsFile>(OUT.synonyms),
   };
-  const result = buildContent({ termPages, storyPages, synonymPages }, previous, new Date().toISOString());
+  // 画面を公開したコンテンツは、0件になると静的生成できないためエラーにする（SR-8・SY-8）
+  const result = buildContent({ termPages, storyPages, synonymPages }, previous, new Date().toISOString(), {
+    synonyms: { requireAtLeastOne: true },
+  });
 
   for (const w of result.warnings) console.warn(`警告: ${w}`);
   if (!result.files) {

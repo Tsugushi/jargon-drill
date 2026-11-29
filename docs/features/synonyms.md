@@ -19,7 +19,7 @@
 | ID | 画面 | パス | レンダリング |
 | --- | --- | --- | --- |
 | S-9 | 類義語一覧 | `/synonyms` | 静的（全グループの見出しをHTMLに含める） |
-| S-10 | 類義語グループ詳細 | `/synonyms/[id]` | 静的（`generateStaticParams` で全グループを生成。`dynamicParams = false` で、ないIDは404） |
+| S-10 | 類義語グループ詳細 | `/synonyms/[id]` | 静的（`generateStaticParams` で全グループを生成。ないIDはページで `notFound()` を呼んで404。Cache Components では `dynamicParams` を使えないため） |
 
 ```mermaid
 flowchart TD

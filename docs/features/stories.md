@@ -18,7 +18,7 @@
 | ID | 画面 | パス | レンダリング |
 | --- | --- | --- | --- |
 | S-7 | ストーリー一覧 | `/stories` | 静的 |
-| S-8 | ストーリー詳細 | `/stories/[id]` | 静的（`generateStaticParams` で全話を生成。`dynamicParams = false` で、ないIDは404） |
+| S-8 | ストーリー詳細 | `/stories/[id]` | 静的（`generateStaticParams` で全話を生成。ないIDはページで `notFound()` を呼んで404。Cache Components では `dynamicParams` を使えないため） |
 
 ```mermaid
 flowchart TD

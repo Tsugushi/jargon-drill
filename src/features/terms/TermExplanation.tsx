@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Term } from "@/data";
 import { SpeakButton } from "@/features/speech/SpeakButton";
@@ -23,7 +24,18 @@ const dt = "text-[13px] text-muted min-[400px]:text-[15px]";
 const dd = "mb-1.5 min-[400px]:mb-0";
 
 /** 解説ブロック（screens.md S-3、visual-design.md 7.5。クイズ・結果・見直し・用語一覧で共用） */
-export function TermExplanation({ term, showHeader = false }: { term: Term; showHeader?: boolean }) {
+export type SynonymLink = { id: string; themeJa: string };
+
+export function TermExplanation({
+  term,
+  showHeader = false,
+  synonymLinks,
+}: {
+  term: Term;
+  showHeader?: boolean;
+  /** 用語一覧だけで渡す。クイズの解説には出さない（features/synonyms.md 3章） */
+  synonymLinks?: SynonymLink[];
+}) {
   return (
     <div className="space-y-3 text-[15px] leading-relaxed">
       {showHeader ? (
@@ -83,6 +95,22 @@ export function TermExplanation({ term, showHeader = false }: { term: Term; show
         </div>
         <SpeakButton text={term.exampleEn} label="例文" size="sm" />
       </div>
+
+      {synonymLinks?.length ? (
+        // 用語一覧の行（li）の中に入るため、箇条書きにせず並べる
+        <div className="flex flex-wrap gap-2">
+          {synonymLinks.map((g) => (
+            <Link
+              key={g.id}
+              href={`/synonyms/${g.id}`}
+              prefetch={false}
+              className="inline-flex min-h-10 items-center gap-1 rounded-xl border-2 border-line px-3 text-sm font-bold text-on-tint hover:border-primary"
+            >
+              類義語：{g.themeJa} ›
+            </Link>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
