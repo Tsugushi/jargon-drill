@@ -47,10 +47,8 @@ export function TermList() {
   );
 
   const chip = (active: boolean) =>
-    `min-h-10 rounded-full border px-3 text-sm ${
-      active
-        ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
-        : "border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
+    `min-h-10 rounded-xl border-2 px-3.5 text-sm ${
+      active ? "border-primary bg-surface-tint font-bold text-on-tint" : "border-line bg-surface text-ink hover:border-primary"
     }`;
 
   return (
@@ -66,7 +64,7 @@ export function TermList() {
         onChange={(e) => setQuery(e.target.value)}
         placeholder="英語・日本語で検索"
         aria-label="用語を検索"
-        className="h-12 w-full rounded-xl border border-zinc-300 bg-white px-4 dark:border-zinc-700 dark:bg-zinc-900"
+        className="h-12 w-full rounded-2xl border-2 border-line bg-surface px-4 placeholder:text-muted focus:border-primary"
       />
       <div className="flex flex-wrap gap-2" role="group" aria-label="絞り込み">
         <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={chip(category === "all")}>
@@ -85,7 +83,7 @@ export function TermList() {
           </button>
         ))}
         <button type="button" aria-pressed={starOnly} aria-label="重要表現のみ" onClick={() => setStarOnly((v) => !v)} className={chip(starOnly)}>
-          <StarIcon filled className="mr-0.5" />のみ
+          <StarIcon filled className="mr-1 text-on-accent-soft" />のみ
         </button>
       </div>
 
@@ -97,17 +95,17 @@ export function TermList() {
           if (!items.length) return null;
           return (
             <section key={c.id} aria-label={c.name}>
-              <h2 className="sticky top-14 z-10 bg-[var(--background)] py-2 font-semibold">
+              <h2 className="sticky top-14 z-10 bg-bg py-2 text-[13px] font-bold text-muted">
                 {c.name}（{items.length}）
               </h2>
-              <ul>
+              <ul className="rounded-2xl border-2 border-line bg-surface px-4">
                 {items.map((t) => (
                   <TermRow
                     key={t.id + (hash === t.id ? "-open" : "")}
                     term={t}
                     anchor
                     defaultOpen={hash === t.id}
-                    prefix={<span role={t.important ? "img" : undefined} className="w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-label={t.important ? "重要表現" : undefined}>{t.important ? <StarIcon filled /> : null}</span>}
+                    prefix={<span role={t.important ? "img" : undefined} className="w-4 shrink-0 text-on-accent-soft" aria-label={t.important ? "重要表現" : undefined}>{t.important ? <StarIcon filled /> : null}</span>}
                   />
                 ))}
               </ul>

@@ -21,21 +21,21 @@ export function TermRow({
   const [open, setOpen] = useState(defaultOpen);
   const panelId = `term-panel-${term.id}`;
   return (
-    <li id={anchor ? term.id : undefined} className="scroll-mt-20 border-b border-zinc-200 dark:border-zinc-800">
+    <li id={anchor ? term.id : undefined} className="scroll-mt-20 border-b-2 border-line last:border-b-0">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-12 w-full items-center gap-3 py-2 text-left"
+        className="flex min-h-13 w-full items-center gap-3 py-2 text-left"
       >
         {prefix}
-        <span className="font-semibold" lang="en">
+        <span className="font-bold" lang="en">
           {term.term}
         </span>
         <span className="min-w-0 flex-1 truncate text-sm text-muted">{term.meaningJa}</span>
         {suffix}
-        <span aria-hidden="true" className={`text-zinc-400 transition-transform ${open ? "rotate-180" : ""}`}>
+        <span aria-hidden="true" className={`text-muted transition-transform ${open ? "rotate-180" : ""}`}>
           ▾
         </span>
       </button>

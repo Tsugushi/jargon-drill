@@ -12,7 +12,7 @@ export function SiteHeader({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const inQuiz = pathname === "/quiz" || pathname.startsWith("/quiz/");
   return (
-    <header data-quiz-chrome={inQuiz ? "" : undefined} className="sticky top-0 z-20 bg-bg/95">
+    <header data-quiz-chrome={inQuiz ? "" : undefined} className="sticky top-0 z-20 bg-bg">
       {children}
     </header>
   );

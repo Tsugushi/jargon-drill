@@ -1,16 +1,34 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { Term } from "@/data";
 import { SpeakButton } from "@/features/speech/SpeakButton";
 import { BookmarkToggle } from "./BookmarkToggle";
 
-/** 解説ブロック（screens.md S-3。クイズ・結果・見直し・用語一覧で共用） */
+/** 例文の中の用語を太字にする（見つからなければそのまま） */
+function highlight(sentence: string, term: string): ReactNode {
+  const at = sentence.toLowerCase().indexOf(term.toLowerCase());
+  if (at < 0) return sentence;
+  return (
+    <>
+      {sentence.slice(0, at)}
+      <b className="text-on-tint">{sentence.slice(at, at + term.length)}</b>
+      {sentence.slice(at + term.length)}
+    </>
+  );
+}
+
+// 狭い画面（400px未満）ではラベルを上、内容を下に並べ、内容の列が細くならないようにする（#16）
+const dt = "text-[13px] text-muted min-[400px]:text-[15px]";
+const dd = "mb-1.5 min-[400px]:mb-0";
+
+/** 解説ブロック（screens.md S-3、visual-design.md 7.5。クイズ・結果・見直し・用語一覧で共用） */
 export function TermExplanation({ term, showHeader = false }: { term: Term; showHeader?: boolean }) {
   return (
     <div className="space-y-3 text-[15px] leading-relaxed">
       {showHeader ? (
         <div className="flex items-center gap-2">
-          <span className="text-xl font-semibold" lang="en">
+          <span className="text-xl font-bold" lang="en">
             {term.term}
           </span>
           <SpeakButton text={term.term} label={term.term} size="sm" />
@@ -19,44 +37,52 @@ export function TermExplanation({ term, showHeader = false }: { term: Term; show
         </div>
       ) : null}
 
-      <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2">
+      <dl className="grid grid-cols-1 min-[400px]:grid-cols-[5.5rem_1fr] min-[400px]:gap-x-3 min-[400px]:gap-y-2">
         {term.generalMeaningJa ? (
           <>
-            <dt className="text-muted">一般的には</dt>
-            <dd>{term.generalMeaningJa}</dd>
-            <dt className="text-muted">ビジネスでは</dt>
-            <dd className="font-semibold">{term.meaningJa}</dd>
+            <dt className={dt}>一般的には</dt>
+            <dd className={dd}>{term.generalMeaningJa}</dd>
+            <dt className={dt}>ビジネスでは</dt>
+            <dd className={`${dd} font-bold`}>{term.meaningJa}</dd>
           </>
         ) : (
           <>
-            <dt className="text-muted">意味</dt>
-            <dd className="font-semibold">{term.meaningJa}</dd>
+            <dt className={dt}>意味</dt>
+            <dd className={`${dd} font-bold`}>{term.meaningJa}</dd>
           </>
         )}
-        <dt className="text-muted">ニュアンス</dt>
-        <dd>{term.nuanceJa}</dd>
-        <dt className="text-muted">例文</dt>
-        <dd className="flex items-start gap-2">
-          <span lang="en" className="flex-1">
-            {term.exampleEn}
-          </span>
-          <SpeakButton text={term.exampleEn} label="例文" size="sm" />
-        </dd>
-        <dt className="text-muted">和訳</dt>
-        <dd>{term.exampleJa}</dd>
+        <dt className={dt}>ニュアンス</dt>
+        <dd className={dd}>{term.nuanceJa}</dd>
         {term.regionalNoteJa ? (
           <>
-            <dt className="text-muted">地域差</dt>
-            <dd>{term.regionalNoteJa}</dd>
+            <dt className={dt}>地域差</dt>
+            <dd className={dd}>{term.regionalNoteJa}</dd>
           </>
         ) : null}
         {term.related?.length ? (
           <>
-            <dt className="text-muted">関連</dt>
-            <dd lang="en">{term.related.join(", ")}</dd>
+            <dt className={dt}>関連</dt>
+            <dd className={dd} lang="en">
+              {term.related.join(", ")}
+            </dd>
           </>
         ) : null}
       </dl>
+
+      {/* 例文：淡い背景の中に英文 → 和訳、右に再生ボタン（visual-design.md 7.5） */}
+      <div className="flex items-start gap-2 rounded-xl bg-bg p-3">
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="text-xs font-bold text-muted">例文</p>
+          <p lang="en" className="font-medium">
+            {highlight(term.exampleEn, term.term)}
+          </p>
+          <p className="text-sm text-muted">
+            <span className="mr-1.5 text-xs font-bold">和訳</span>
+            {term.exampleJa}
+          </p>
+        </div>
+        <SpeakButton text={term.exampleEn} label="例文" size="sm" />
+      </div>
     </div>
   );
 }
