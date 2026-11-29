@@ -144,3 +144,25 @@ test("問題が表示された直後のキー入力も受け付ける（#13 の�
   await page.keyboard.press("1"); // 表示を確認した直後に押す
   await expect(page.getByRole("region", { name: "解説" })).toBeVisible();
 });
+
+test("出題・解説中はサイトのヘッダーとナビを出さず、結果画面では出す（visual-design.md 7.1）", async ({ page }) => {
+  await page.goto("/quiz?src=all&n=5");
+  const nav = page.getByRole("navigation", { name: "メイン" });
+  await expect(page.getByText("1 / 5", { exact: true })).toBeVisible();
+  await expect(nav).toBeHidden();
+  await answer(page, true);
+  await expect(nav).toBeHidden();
+  await page.keyboard.press("Enter");
+  for (let i = 2; i <= 5; i++) {
+    await answer(page, true);
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.getByRole("heading", { name: "結果" })).toBeVisible();
+  await expect(nav).toBeVisible();
+  // 結果からホームへ戻ってもナビは出たまま、もう一度クイズを始めると隠れる
+  await page.getByRole("link", { name: "ホームへ" }).click();
+  await expect(nav).toBeVisible();
+  await page.getByRole("button", { name: /スタート/ }).click();
+  await expect(page.getByText(/^1 \/ \d+$/)).toBeVisible();
+  await expect(nav).toBeHidden();
+});

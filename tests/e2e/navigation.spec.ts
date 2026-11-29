@@ -27,12 +27,12 @@ test("結果画面 →「ホームへ」→ スタートで、新しいクイズ
   await expect(page.getByRole("heading", { name: "結果" })).toHaveCount(0);
 });
 
-test("ヘッダーのロゴでホームに戻ってからスタートしても、新しいクイズになる", async ({ page }) => {
+test("解説を出したまま「× 中断」でホームに戻ってからスタートしても、新しいクイズになる", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("radio", { name: "5問" }).check({ force: true });
   await page.getByRole("button", { name: /スタート/ }).click();
-  await answer(page, true); // 1問目の解説を出したまま離れる
-  await page.getByRole("link", { name: "ホーム", exact: true }).click();
+  await answer(page, true); // 1問目の解説を出したまま離れる（クイズ中はヘッダーとナビを出さない：visual-design.md 7.1）
+  await page.getByRole("link", { name: "× 中断" }).click();
   await page.getByRole("button", { name: /スタート/ }).click();
   await expect(page.getByText("1 / 5")).toBeVisible();
   await expect(page.getByRole("region", { name: "解説" })).toHaveCount(0);
@@ -57,8 +57,10 @@ test("見直し画面から復習を始めても、前回のクイズ画面が�
   await page.goto("/quiz?src=all&n=5");
   await answer(page, false);
   await page.keyboard.press("Enter");
+  // クイズ中はナビを出さない（visual-design.md 7.1）ので、中断してから見直しへ
+  await page.getByRole("link", { name: "× 中断" }).click();
   await page.getByRole("link", { name: /見直し/ }).click();
-  await page.getByRole("link", { name: /復習を始める/ }).click();
+  await page.getByRole("link", { name: /^復習を始める/ }).click();
   await expect(page.getByText("1 / 1")).toBeVisible();
 });
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import Link from "next/link";
+import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { ReviewBadge, StorageNotice } from "@/features/progress/ReviewView";
 import "./globals.css";
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className={`h-full antialiased ${latin.variable}`}>
       <body className="flex min-h-full flex-col">
-        <header className="sticky top-0 z-20 bg-bg/95">
+        <SiteHeader>
           <div className="mx-auto flex min-h-14 w-full max-w-xl items-center gap-3 px-4 sm:px-5 md:max-w-3xl">
             <Link href="/" prefetch={false} className="mr-auto flex min-h-11 items-center gap-2.5">
               <span
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <SiteNav reviewBadge={<ReviewBadge />} />
           </div>
-        </header>
+        </SiteHeader>
         <StorageNotice />
         {/* 下のタブバー（高さ64px）に隠れないよう、スマホでは下に余白をとる */}
         <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-2 pb-24 sm:px-5 md:pb-8">{children}</main>

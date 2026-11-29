@@ -113,7 +113,7 @@ test("ST-R05 間違えた問題を、複数のセットをまたいで何度で�
   const rv = (await readProgress(page)).review;
   expect(Object.keys(rv)).toEqual(expect.arrayContaining([first[0].id, first[1].id]));
   await page.goto("/review");
-  await page.getByRole("link", { name: /復習を始める/ }).click();
+  await page.getByRole("link", { name: /^復習を始める/ }).click();
   const count = Object.keys(rv).length;
   await playSet(page, count, () => false); // わざと間違えても残る
   await page.goto("/review");
