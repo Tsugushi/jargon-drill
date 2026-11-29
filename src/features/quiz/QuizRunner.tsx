@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getCategory, TERMS, type Term } from "@/data";
 import { progressStore } from "@/features/progress/store";
@@ -17,8 +17,20 @@ import { parseSetup } from "./query";
 const noopSubscribe = () => () => {};
 const RESULT_ENTER_GUARD_MS = 500;
 
-/** /quiz の本体。URLクエリの条件でセットを作り、出題→解説→結果を1ページ内で切り替える */
+/**
+ * /quiz の本体。URLクエリの条件でセットを作り、出題→解説→結果を1ページ内で切り替える。
+ *
+ * Cache Components 有効時、Next.js は移動したページを破棄せず <Activity> で状態ごと保持する。
+ * そのままだと「ホームへ → スタート」で前回の結果画面が再表示されるため、
+ * 新しく開いた（push/replace）ときに変わる bfcacheId をキーにして状態を作り直す。
+ * ブラウザの戻る/進むでは bfcacheId が変わらないので、直前の画面はそのまま復元される。
+ */
 export function QuizRunner() {
+  const { bfcacheId } = useRouter();
+  return <QuizRunnerInner key={bfcacheId} />;
+}
+
+function QuizRunnerInner() {
   const params = useSearchParams();
   const setup = parseSetup(params);
   const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);

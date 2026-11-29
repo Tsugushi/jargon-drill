@@ -28,6 +28,7 @@ AIレビューはCIの**代替ではなく上乗せ**。lint・型・テスト�
 - localStorage が使えない・壊れたデータが入っている場合に落ちないか（SSR時の `window` 参照含む）
 - Web Speech API 非対応ブラウザでの挙動
 - 配列の空・境界値（選択肢が4つ揃わないカテゴリ、問題数がセット数未満 等）
+- **画面遷移後の状態**：Cache Components では移動したページの状態が `<Activity>` で保持される。別画面へ移動して戻ったとき・同じ画面を新しく開き直したときに、古い状態（結果画面、開いたままのパネル、再生中の音声など）が残らないか。リセットが必要な状態に対策（`bfcacheId` の key、`useLayoutEffect` の後片付け）と E2E（リンク・ボタンでの遷移）があるか
 - 秘密情報（APIキー、Notionトークン）のコミット・クライアントへの露出
 - `dangerouslySetInnerHTML` 等によるXSS、外部リンクの `rel="noopener noreferrer"`
 
