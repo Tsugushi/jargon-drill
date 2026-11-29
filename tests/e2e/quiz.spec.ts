@@ -116,3 +116,24 @@ test("localStorage が使えない環境でも動き、保存できないこと�
   await page.keyboard.press("Enter");
   await expect(page.getByText("2 / 5")).toBeVisible();
 });
+
+test("Enter の押しっぱなし・連打でも1問ずつしか進まず、最終問題の連打で次のセットが始まらない", async ({ page }) => {
+  await page.goto("/quiz?src=all&n=5");
+  await answer(page, true);
+  // 押しっぱなし（2回目以降の keydown は repeat=true になる）
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await page.keyboard.up("Enter");
+  await expect(page.getByText("2 / 5")).toBeVisible();
+  for (let i = 2; i <= 5; i++) {
+    await answer(page, true);
+    if (i < 5) await page.keyboard.press("Enter");
+  }
+  // 最終問題で「結果を見る」にフォーカスがある状態で連打
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "結果" })).toBeVisible();
+  await expect(page.getByText("5 / 5")).toBeVisible();
+});
