@@ -1,11 +1,10 @@
 // Notion用語DB → src/data/terms.json（ADR 0003）
 // 使い方: .env.local に NOTION_TOKEN と NOTION_TERMS_DATA_SOURCE_ID を設定して `npm run sync:terms`
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Client, collectPaginatedAPI, isFullPage } from "@notionhq/client";
-import { validateTerms } from "../src/data/validate";
 import type { TermsFile } from "../src/data/types";
-import { mapPagesToTerms, type NotionPage } from "./notion-mapper";
+import { buildTermsFile, type NotionPage } from "./notion-mapper";
 
 const OUT = resolve(import.meta.dirname, "../src/data/terms.json");
 
@@ -20,20 +19,21 @@ async function main() {
   const notion = new Client({ auth: token });
   const results = await collectPaginatedAPI(notion.dataSources.query, { data_source_id: dataSourceId });
   const pages = results.filter(isFullPage) as unknown as NotionPage[];
+  const previous: TermsFile | null = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
 
-  const { terms, warnings } = mapPagesToTerms(pages);
-  const { errors, warnings: vWarnings } = validateTerms(terms);
-
-  for (const w of [...warnings, ...vWarnings]) console.warn(`警告: ${w}`);
-  if (errors.length) {
+  const { file, changed, errors, warnings } = buildTermsFile(pages, previous, new Date().toISOString());
+  for (const w of warnings) console.warn(`警告: ${w}`);
+  if (!file) {
     for (const e of errors) console.error(`エラー: ${e}`);
     console.error(`\n${errors.length} 件のエラーがあるため terms.json を書き出しませんでした`);
     process.exit(1);
   }
-
-  const file: TermsFile = { schemaVersion: 1, generatedAt: new Date().toISOString(), terms };
+  if (!changed) {
+    console.log(`変更はありません（確認済み ${file.terms.length} 語）`);
+    return;
+  }
   writeFileSync(OUT, JSON.stringify(file, null, 2) + "\n", "utf8");
-  console.log(`取得 ${pages.length} 件 / 確認済み ${terms.length} 語を書き出しました: ${OUT}`);
+  console.log(`取得 ${pages.length} 件 / 確認済み ${file.terms.length} 語を書き出しました: ${OUT}`);
   console.log("次: git switch -c content/<内容> → コミット → PR");
 }
 

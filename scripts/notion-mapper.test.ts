@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapPagesToTerms, type NotionPage } from "./notion-mapper";
+import { buildTermsFile, mapPagesToTerms, RELATION_LIMIT, type NotionPage } from "./notion-mapper";
 
 const rt = (s: string) => ({ type: "rich_text", rich_text: s ? [{ plain_text: s }] : [] });
 
@@ -73,5 +73,45 @@ describe("mapPagesToTerms", () => {
       page("p3", { id: "alpha" }),
     ]);
     expect(terms.map((t) => t.id)).toEqual(["alpha", "beta", "zeta"]);
+  });
+});
+
+describe("mapPagesToTerms の警告", () => {
+  it("不明なカテゴリの用語は書き出さずに警告する", () => {
+    const { terms, warnings } = mapPagesToTerms([page("p1", { id: "a", category: "存在しないカテゴリ" })]);
+    expect(terms).toEqual([]);
+    expect(warnings[0]).toContain("存在しないカテゴリ");
+  });
+
+  it(`誤答除外が${RELATION_LIMIT}件以上なら取りこぼしの可能性を警告する`, () => {
+    const many = Array.from({ length: RELATION_LIMIT }, (_, i) => `x${i}`);
+    const { warnings } = mapPagesToTerms([page("p1", { id: "a", exclusions: many })]);
+    expect(warnings.some((w) => w.includes(`${RELATION_LIMIT}件以上`))).toBe(true);
+  });
+});
+
+describe("buildTermsFile", () => {
+  const four = ["a", "b", "c", "d"].map((id, i) => page(`p${i}`, { id }));
+
+  it("検証エラーがあれば file を返さない（書き出さない）", () => {
+    const r = buildTermsFile(four.slice(0, 2), null, "2026-12-01T00:00:00.000Z");
+    expect(r.file).toBeNull();
+    expect(r.errors.some((e) => e.startsWith("V-5"))).toBe(true);
+  });
+
+  it("前回と内容が同じなら generatedAt を維持し changed=false", () => {
+    const first = buildTermsFile(four, null, "2026-12-01T00:00:00.000Z");
+    expect(first.changed).toBe(true);
+    const again = buildTermsFile(four, first.file, "2026-12-02T00:00:00.000Z");
+    expect(again.changed).toBe(false);
+    expect(again.file?.generatedAt).toBe("2026-12-01T00:00:00.000Z");
+  });
+
+  it("内容が変われば generatedAt を更新する", () => {
+    const first = buildTermsFile(four, null, "2026-12-01T00:00:00.000Z");
+    const more = [...four, page("p9", { id: "e" })];
+    const r = buildTermsFile(more, first.file, "2026-12-02T00:00:00.000Z");
+    expect(r.changed).toBe(true);
+    expect(r.file?.generatedAt).toBe("2026-12-02T00:00:00.000Z");
   });
 });
