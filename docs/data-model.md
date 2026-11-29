@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 版 | v0.2（v1.1 のストーリー・類義語を追加。レビュー待ち） |
+| 版 | v0.2（v1.1 のストーリー・類義語を追加。オーナー確認済み） |
 | 関連 | [基本設計書](basic-design.md) / [コンテンツ規約](content-guidelines.md) / [ADR 0003 用語データの同期](adr/0003-term-data-sync.md) / [ADR 0006 ストーリー・類義語の同期](adr/0006-story-synonym-sync.md) / [F-15 ストーリー](features/stories.md) / [F-16 類義語](features/synonyms.md) |
 
 データは次のとおりです。
