@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { ReviewBadge, StorageNotice } from "@/features/progress/ReviewView";
+import { InAppBrowserNotice } from "@/features/speech/InAppBrowserNotice";
 import "./globals.css";
 
 // 全ページを静的に生成する（ADR 0002）。動的レンダリングが混入したらビルドエラーにする
@@ -48,6 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </SiteHeader>
         <StorageNotice />
+        {/* LINE などのアプリ内ブラウザで音声が使えないときの案内（CR-001） */}
+        <InAppBrowserNotice />
         {/* 下のタブバー（高さ64px）に隠れないよう、スマホでは下に余白をとる */}
         <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-2 pb-24 sm:px-5 md:pb-8">{children}</main>
       </body>
