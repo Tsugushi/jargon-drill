@@ -12,6 +12,7 @@
 | [features/synonyms.md](features/synonyms.md) | F-16 類義語で確認する（S-9・S-10、誤答除外との関係） | v1.0 |
 | [data-model.md](data-model.md) | 用語・ストーリー・類義語のデータ形式、Notion DB、検証ルール、localStorage の保存形式 | v0.2 |
 | [content-guidelines.md](content-guidelines.md) | コンテンツ規約（用語・ストーリー・類義語グループの書き方） | v0.2 |
+| [change-management.md](change-management.md) | 変更管理（不具合と変更要求の分け方、手順、変更要求の台帳と各CRの影響分析） | v0.1 |
 | [setup.md](setup.md) | 環境セットアップ手順（AIレビュー・ブランチ保護・Vercel） | Phase 0 |
 | [st-plan.md](st-plan.md) | ST計画書（システムテストの範囲・環境・テストケース・終了条件。UATとの分担） | v1.0 |
 | [st-report.md](st-report.md) | ST結果報告書（ケースごとの結果、計測値、不具合、UATへの申し送り） | v1.0 |
