@@ -8,7 +8,7 @@
 ## 仕様の所在（実装前に必ず読む）
 
 - 方針（開発プロセス）: https://app.notion.com/p/426f1395f4318130a085f291249fd0a8
-- PRD v1.1（要件）: https://app.notion.com/p/426f1395f431814284a1f868cd7bbb7a（v1.1 でストーリー F-15・類義語 F-16・デザイン刷新を追加）
+- PRD v1.2（要件）: https://app.notion.com/p/426f1395f431814284a1f868cd7bbb7a（v1.1 でストーリー F-15・類義語 F-16・デザイン刷新、v1.2 でアプリ内ブラウザの扱い（CR-001）を追加）
 - バックログ: Notion「バックログ」DB（要望・改善・UATの指摘。要件はPRD、設計は docs/、実装は Issue/PR）
 - 実装仕様: `docs/`（画面設計・データモデル・コンテンツ規約・ADR）。見た目は `docs/design/visual-design.md`（色は CSS 変数のトークンを使い、値を直接書かない）
 - 用語の元データ: `terms_source.txt`（120表現・8カテゴリ。オーナーの依頼でAIが作成した案を、オーナーが確認して確定する）
