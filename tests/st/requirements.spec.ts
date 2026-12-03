@@ -5,6 +5,8 @@ import { TERMS, checkAndAnswer, isProject, playSet, readProgress } from "./suppo
 test("ST-R01 クイズ開始後〜結果まで、ネットワーク通信が0件 @core", async ({ page }) => {
   await page.goto("/quiz?src=all&n=10");
   await expect(page.getByText("1 / 10", { exact: true })).toBeVisible();
+  // Ph2.0：解説は最初の問題の表示後に読み込む（ADR 0007 の改訂）。その完了後から数える
+  await expect(page.locator("html")).toHaveAttribute("data-term-details", "ready");
   await page.waitForLoadState("networkidle");
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));

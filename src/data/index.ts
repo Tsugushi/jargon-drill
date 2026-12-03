@@ -1,20 +1,20 @@
-import termsFile from "./terms.json";
-import synonymExclusionsFile from "./synonym-exclusions.json";
-import type { ExclusionPair } from "./exclusions";
-import type { Term, TermFacet } from "./types";
+import quizFile from "./term-quiz.json";
+import detailsFile from "./term-details.json";
+import { joinTerm } from "./term-split";
+import type { QuizTerm, Term, TermDetail, TermFacet } from "./types";
 
 export type { Term, TermFacet } from "./types";
 export { CATEGORIES, CATEGORY_IDS, getCategory, isCategoryId, type CategoryId } from "./categories";
 export { DIFFICULTIES, DIFFICULTY_IDS, difficultyName, type Difficulty } from "./difficulty";
 
-/** 確認済みの全用語（ビルド時に埋め込まれる。実行時に通信しない） */
-export const TERMS: readonly Term[] = termsFile.terms as Term[];
+export { SYNONYM_EXCLUSION_PAIRS } from "./quiz-terms";
 
 /**
- * 同じ類義語グループの収録語の組（data-model.md 6.4）。出題エンジンが誤答除外に使う。
- * グループの本文（説明・例文）はクイズの画面に含めないよう、組だけの小さなファイルから読む。
+ * 確認済みの全用語（ビルド時に埋め込まれる。実行時に通信しない）。
+ * 出題用の索引と解説の2ファイルを合わせて作る（data-model.md 2.7）。クイズ画面はこれを使わない
  */
-export const SYNONYM_EXCLUSION_PAIRS: readonly ExclusionPair[] = synonymExclusionsFile.pairs as unknown as ExclusionPair[];
+const details = detailsFile.details as Record<string, TermDetail>;
+export const TERMS: readonly Term[] = (quizFile.terms as QuizTerm[]).map((q) => joinTerm(q, details[q.id]));
 
 const byId = new Map(TERMS.map((t) => [t.id, t]));
 export function getTerm(id: string): Term | undefined {

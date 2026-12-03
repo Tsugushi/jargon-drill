@@ -1,7 +1,7 @@
 // 出題・誤答選択・採点（docs/basic-design.md 6.2）。React に依存しない純粋関数だけを置く。
-import { SYNONYM_EXCLUSION_PAIRS } from "@/data";
+import { SYNONYM_EXCLUSION_PAIRS } from "@/data/quiz-terms";
 import { buildExclusionMap, type ExclusionPair } from "@/data/exclusions";
-import type { Term } from "@/data/types";
+import type { QuizTerm } from "@/data/types";
 import { shuffle, type Rng } from "@/lib/random";
 import { selectPool, type PoolSource, type QuizSetup } from "./setup";
 
@@ -9,24 +9,24 @@ import { selectPool, type PoolSource, type QuizSetup } from "./setup";
 export * from "./setup";
 
 export type Choice = { termId: string; text: string };
-export type Question = { term: Term; choices: Choice[]; correctIndex: number };
+export type Question = { term: QuizTerm; choices: Choice[]; correctIndex: number };
 
 /**
  * 4択の選択肢を作る。誤答は同カテゴリ優先、足りなければ他カテゴリから補う。
  * 誤答除外の組と、意味の文字列が正解と同じ用語は使わない。3件そろわなければ null。
  */
 export function buildChoices(
-  term: Term,
-  terms: readonly Term[],
+  term: QuizTerm,
+  terms: readonly QuizTerm[],
   rng: Rng,
   exclusions: Map<string, Set<string>> = buildExclusionMap(terms),
 ): Question | null {
   const excluded = exclusions.get(term.id) ?? new Set<string>();
-  const usable = (o: Term) => o.id !== term.id && !excluded.has(o.id) && o.meaningJa !== term.meaningJa;
+  const usable = (o: QuizTerm) => o.id !== term.id && !excluded.has(o.id) && o.meaningJa !== term.meaningJa;
 
-  const picked: Term[] = [];
+  const picked: QuizTerm[] = [];
   const seenMeanings = new Set([term.meaningJa]);
-  const take = (candidates: Term[]) => {
+  const take = (candidates: QuizTerm[]) => {
     for (const c of candidates) {
       if (picked.length >= 3) return;
       if (seenMeanings.has(c.meaningJa)) continue;
@@ -56,8 +56,8 @@ export type QuizSet = {
  * 誤答除外には、用語の除外リストに加えて、同じ類義語グループの組を使う（synonyms.md 7章）
  */
 export function buildQuestions(
-  pool: readonly Term[],
-  allTerms: readonly Term[],
+  pool: readonly QuizTerm[],
+  allTerms: readonly QuizTerm[],
   count: number,
   rng: Rng,
   synonymPairs: readonly ExclusionPair[] = SYNONYM_EXCLUSION_PAIRS,
@@ -78,7 +78,7 @@ export function buildQuestions(
 }
 
 export function buildQuizSet(
-  terms: readonly Term[],
+  terms: readonly QuizTerm[],
   setup: QuizSetup,
   source: PoolSource,
   rng: Rng,

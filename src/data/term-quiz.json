@@ -1,0 +1,4110 @@
+{
+  "terms": [
+    {
+      "id": "30000-foot-view",
+      "term": "30,000-foot view",
+      "meaningJa": "大局的な見方・全体像",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "action-item",
+      "term": "action item",
+      "meaningJa": "会議で決まった担当者付きの宿題",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "align",
+      "term": "align",
+      "meaningJa": "関係者の認識や方向性をそろえる",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "level-set",
+        "on-the-same-page",
+        "sync-up"
+      ]
+    },
+    {
+      "id": "all-hands",
+      "term": "all-hands",
+      "meaningJa": "全社員参加の会議",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "aob",
+      "term": "AOB",
+      "meaningJa": "その他の議題",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "bikeshedding",
+      "term": "bikeshedding",
+      "meaningJa": "些末な点ばかりの議論",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "brainstorm",
+      "term": "brainstorm",
+      "meaningJa": "アイデアを自由に出し合う",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "breakout-session",
+      "term": "breakout session",
+      "meaningJa": "小グループに分かれての議論",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "bubble-up",
+      "term": "bubble up",
+      "meaningJa": "（課題などが）下から上がってくる",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "build-on",
+      "term": "build on",
+      "meaningJa": "人の意見を発展させる",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "circle-back",
+      "term": "circle back",
+      "meaningJa": "後ほど改めて議論する",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "debrief",
+      "term": "debrief",
+      "meaningJa": "終了直後の振り返り",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "deep-dive",
+      "term": "deep dive",
+      "meaningJa": "詳しく掘り下げて分析する",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "double-click"
+      ]
+    },
+    {
+      "id": "dial-in",
+      "term": "dial in",
+      "meaningJa": "電話・Webで会議に参加する",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "double-click",
+      "term": "double-click",
+      "meaningJa": "ある論点をさらに詳しく見る",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "double-down",
+      "term": "double down",
+      "meaningJa": "さらに力を入れる",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "drop-off",
+      "term": "drop off",
+      "meaningJa": "会議から途中で抜ける",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "go-around-the-room",
+      "term": "go around the room",
+      "meaningJa": "全員に順に発言してもらう",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "hard-stop",
+      "term": "hard stop",
+      "meaningJa": "延長できない終了時刻",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "hold-that-thought",
+      "term": "hold that thought",
+      "meaningJa": "その話は後で聞かせて",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "hop-on-a-call",
+      "term": "hop on a call",
+      "meaningJa": "さっと電話・Web会議に入る",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "huddle",
+      "term": "huddle",
+      "meaningJa": "少人数の短い集まり",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "jump-in",
+      "term": "jump in",
+      "meaningJa": "話に割って入る・加わる",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "level-set",
+      "term": "level set",
+      "meaningJa": "議論の前に前提情報をそろえる",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "loop-in",
+      "term": "loop in",
+      "meaningJa": "関係者を話の輪に加える",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "noodle-on",
+      "term": "noodle on",
+      "meaningJa": "じっくり考えてみる",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "offsite",
+      "term": "offsite",
+      "meaningJa": "社外で行う合宿・会議",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "on-the-same-page",
+      "term": "on the same page",
+      "meaningJa": "全員が同じ認識を持っている状態",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "one-on-one",
+      "term": "one-on-one",
+      "meaningJa": "1対1の面談",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "open-the-floor",
+      "term": "open the floor",
+      "meaningJa": "参加者に質問・発言を促す",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "parking-lot",
+      "term": "parking lot",
+      "meaningJa": "後で扱う論点を一時的に置いておく場所",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "piggyback-on",
+      "term": "piggyback on",
+      "meaningJa": "人の発言に乗って補足する",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "quick-sync",
+      "term": "quick sync",
+      "meaningJa": "短い打ち合わせ",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "rabbit-hole",
+      "term": "rabbit hole",
+      "meaningJa": "本題から外れた深掘り",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "readout",
+      "term": "readout",
+      "meaningJa": "結果報告（の場）",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "recap",
+      "term": "recap",
+      "meaningJa": "要点のおさらい（をする）",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "run-long",
+      "term": "run long",
+      "meaningJa": "会議が予定より長引く",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "skip-level",
+      "term": "skip-level",
+      "meaningJa": "上司の上司との面談",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "stand-up",
+      "term": "stand-up",
+      "meaningJa": "毎朝の短い定例会議",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "sync-up",
+      "term": "sync up",
+      "meaningJa": "打ち合わせて最新情報を共有する",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "touch-base"
+      ]
+    },
+    {
+      "id": "table",
+      "term": "table",
+      "meaningJa": "議題をいったん保留にする",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "expert",
+      "distractorExclusions": [
+        "circle-back",
+        "parking-lot",
+        "put-on-the-back-burner"
+      ]
+    },
+    {
+      "id": "take-a-step-back",
+      "term": "take a step back",
+      "meaningJa": "一歩引いて全体を見直す",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "take-it-offline",
+      "term": "take it offline",
+      "meaningJa": "会議の場を離れて別途話す",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "talking-points",
+      "term": "talking points",
+      "meaningJa": "話す要点のメモ",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "timebox",
+      "term": "timebox",
+      "meaningJa": "時間を区切って進める",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "touch-base",
+      "term": "touch base",
+      "meaningJa": "簡単に連絡を取り合い状況を確認する",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "walk-through",
+      "term": "walk through",
+      "meaningJa": "順を追って説明する",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "whiteboard",
+      "term": "whiteboard",
+      "meaningJa": "図を描きながら議論する",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "wrap-up",
+      "term": "wrap up",
+      "meaningJa": "（会議・作業を）締めくくる",
+      "category": "meeting",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "youre-on-mute",
+      "term": "you're on mute",
+      "meaningJa": "ミュートになっていますよ",
+      "category": "meeting",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "2x2-matrix",
+      "term": "2x2 matrix",
+      "meaningJa": "2軸で4象限に分けた図",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "action-title",
+      "term": "action title",
+      "meaningJa": "結論を一文で書いたスライドのタイトル",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "advanced",
+      "distractorExclusions": [
+        "headline"
+      ]
+    },
+    {
+      "id": "appendix",
+      "term": "appendix",
+      "meaningJa": "本文の後ろに付ける参考資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "backup-slides"
+      ]
+    },
+    {
+      "id": "backup-slides",
+      "term": "backup slides",
+      "meaningJa": "本編を補足する予備のスライド",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "brief",
+      "term": "brief",
+      "meaningJa": "要点をまとめた説明資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "business-case",
+      "term": "business case",
+      "meaningJa": "投資の妥当性を示す説明",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "callout",
+      "term": "callout",
+      "meaningJa": "図中の注釈・吹き出し",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "case-study",
+      "term": "case study",
+      "meaningJa": "事例紹介",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "dashboard",
+      "term": "dashboard",
+      "meaningJa": "指標を一覧で見せる画面・資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "deck",
+      "term": "deck",
+      "meaningJa": "プレゼン用のスライド資料",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "deliverable",
+      "term": "deliverable",
+      "meaningJa": "契約で約束した成果物",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "executive-summary",
+      "term": "executive summary",
+      "meaningJa": "経営層向けに要点をまとめた冒頭部分",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "exhibit",
+      "term": "exhibit",
+      "meaningJa": "資料中の図表",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "footnote",
+      "term": "footnote",
+      "meaningJa": "脚注（出典・補足）",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "framework",
+      "term": "framework",
+      "meaningJa": "考え方の枠組み",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "gantt-chart",
+      "term": "Gantt chart",
+      "meaningJa": "線表（工程表）",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "ghost-deck",
+      "term": "ghost deck",
+      "meaningJa": "中身を入れる前の骨組みだけの資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "expert",
+      "distractorExclusions": [
+        "storyline",
+        "strawman"
+      ]
+    },
+    {
+      "id": "headline",
+      "term": "headline",
+      "meaningJa": "スライドの見出し（主張）",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "key-message",
+      "term": "key message",
+      "meaningJa": "資料で最も伝えたい主張",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "so-what"
+      ]
+    },
+    {
+      "id": "landscape",
+      "term": "landscape",
+      "meaningJa": "（市場などの）全体像・見取り図",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "leave-behind",
+      "term": "leave-behind",
+      "meaningJa": "面談後に置いていく資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "markup",
+      "term": "markup",
+      "meaningJa": "修正の書き込み",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "memo",
+      "term": "memo",
+      "meaningJa": "短い社内文書",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "mock-up",
+      "term": "mock-up",
+      "meaningJa": "画面や資料の完成イメージの見本",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "one-pager",
+      "term": "one-pager",
+      "meaningJa": "1枚にまとめた要約資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "executive-summary"
+      ]
+    },
+    {
+      "id": "page-turn",
+      "term": "page turn",
+      "meaningJa": "資料を1ページずつ確認する打ち合わせ",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "placeholder",
+      "term": "placeholder",
+      "meaningJa": "仮置きの内容",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "playbook",
+      "term": "playbook",
+      "meaningJa": "進め方の手引き・定石集",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "polish",
+      "term": "polish",
+      "meaningJa": "資料を仕上げる・磨く",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "pre-read",
+      "term": "pre-read",
+      "meaningJa": "会議前に読んでおく事前資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "proposal",
+      "term": "proposal",
+      "meaningJa": "提案書",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "redline",
+      "term": "redline",
+      "meaningJa": "修正箇所を示した変更履歴付きの版",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "rfp",
+      "term": "RFP",
+      "meaningJa": "提案依頼書",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "roadmap",
+      "term": "roadmap",
+      "meaningJa": "実行計画の道筋",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "so-what",
+      "term": "so what",
+      "meaningJa": "事実やデータから導かれる示唆",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "sow",
+      "term": "SOW",
+      "meaningJa": "作業範囲記述書",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "steerco",
+      "term": "SteerCo",
+      "meaningJa": "運営委員会",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "storyboard",
+      "term": "storyboard",
+      "meaningJa": "資料の構成案（ページごとの骨子）",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "storyline",
+      "term": "storyline",
+      "meaningJa": "資料全体の論理の流れ",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "strawman",
+      "term": "strawman",
+      "meaningJa": "議論のたたき台",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "takeaway",
+      "term": "takeaway",
+      "meaningJa": "要点として持ち帰るべき結論",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "key-message",
+        "so-what"
+      ]
+    },
+    {
+      "id": "tbd",
+      "term": "TBD",
+      "meaningJa": "未定",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "teaser",
+      "term": "teaser",
+      "meaningJa": "興味を引くための短い資料",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "template",
+      "term": "template",
+      "meaningJa": "ひな形",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "track-changes",
+      "term": "track changes",
+      "meaningJa": "変更履歴を付けて編集する",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "tracker",
+      "term": "tracker",
+      "meaningJa": "進捗・課題の管理表",
+      "category": "deliverables",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "turn",
+      "term": "turn",
+      "meaningJa": "コメントを反映して素早く直す",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "waterfall-chart",
+      "term": "waterfall chart",
+      "meaningJa": "増減を積み上げて示すグラフ",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "whitepaper",
+      "term": "whitepaper",
+      "meaningJa": "調査・見解をまとめた報告書",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "wordsmith",
+      "term": "wordsmith",
+      "meaningJa": "言い回しを細かく直す",
+      "category": "deliverables",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "80-20",
+      "term": "80/20",
+      "meaningJa": "重要な少数に注力して成果の大半を得る考え方",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "as-is-to-be",
+      "term": "as-is / to-be",
+      "meaningJa": "現状の姿と目指す姿",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "benchmark",
+      "term": "benchmark",
+      "meaningJa": "比較の基準となる他社や業界の水準",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "best-practice",
+      "term": "best practice",
+      "meaningJa": "実績のある最も効果的なやり方",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "benchmark"
+      ]
+    },
+    {
+      "id": "big-bet",
+      "term": "big bet",
+      "meaningJa": "大きな賭け・重点投資",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "blue-ocean",
+      "term": "blue ocean",
+      "meaningJa": "競争のない新しい市場",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "boil-the-ocean",
+      "term": "boil the ocean",
+      "meaningJa": "範囲を広げすぎて何もかも調べようとする",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "burning-platform",
+      "term": "burning platform",
+      "meaningJa": "変革せざるを得ない危機的状況",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "buy-in",
+      "term": "buy-in",
+      "meaningJa": "関係者の納得と支持",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "competitive-advantage",
+      "term": "competitive advantage",
+      "meaningJa": "競争上の優位",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "core-competency",
+      "term": "core competency",
+      "meaningJa": "競争力の源泉となる強み",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "cost-takeout",
+      "term": "cost takeout",
+      "meaningJa": "コスト削減（額）",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "customer-journey",
+      "term": "customer journey",
+      "meaningJa": "顧客が体験する一連の流れ",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "disruption",
+      "term": "disruption",
+      "meaningJa": "既存の市場を覆す変化",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "due-diligence",
+      "term": "due diligence",
+      "meaningJa": "買収前などの詳細調査",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "economies-of-scale",
+      "term": "economies of scale",
+      "meaningJa": "規模の経済",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "first-mover-advantage",
+      "term": "first-mover advantage",
+      "meaningJa": "先行者利益",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "flywheel",
+      "term": "flywheel",
+      "meaningJa": "好循環を生む仕組み",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "go-to-market",
+      "term": "go-to-market",
+      "meaningJa": "市場投入の戦略（GTM）",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "headwinds",
+      "term": "headwinds",
+      "meaningJa": "逆風となる要因",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "hypothesis-driven",
+      "term": "hypothesis-driven",
+      "meaningJa": "仮説を立てて検証しながら進める",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "inflection-point",
+      "term": "inflection point",
+      "meaningJa": "流れが変わる転換点",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "issue-tree",
+      "term": "issue tree",
+      "meaningJa": "論点を木の形に分解した図",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "kpi",
+      "term": "KPI",
+      "meaningJa": "重要業績評価指標",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "land-and-expand",
+      "term": "land and expand",
+      "meaningJa": "小さく導入してから広げる",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "low-hanging-fruit",
+      "term": "low-hanging fruit",
+      "meaningJa": "少ない労力ですぐ成果が出る施策",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "quick-win"
+      ]
+    },
+    {
+      "id": "market-share",
+      "term": "market share",
+      "meaningJa": "市場占有率",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "mece",
+      "term": "MECE",
+      "meaningJa": "漏れなく重複なく分類すること",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "moat",
+      "term": "moat",
+      "meaningJa": "参入障壁（守りの強み）",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "move-the-needle",
+      "term": "move the needle",
+      "meaningJa": "目に見える大きな変化をもたらす",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "north-star",
+      "term": "north star",
+      "meaningJa": "組織が目指す最終的な指針",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "okr",
+      "term": "OKR",
+      "meaningJa": "目標と主要な成果",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "operating-model",
+      "term": "operating model",
+      "meaningJa": "業務の運営の仕組み",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "pain-point",
+      "term": "pain point",
+      "meaningJa": "顧客や業務が抱える困りごと",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "pivot",
+      "term": "pivot",
+      "meaningJa": "方針を大きく転換する",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "quick-win",
+      "term": "quick win",
+      "meaningJa": "短期間で出せる目に見える成果",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "roi",
+      "term": "ROI",
+      "meaningJa": "投資対効果",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "root-cause",
+      "term": "root cause",
+      "meaningJa": "問題を引き起こしている根本の原因",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "sacred-cow",
+      "term": "sacred cow",
+      "meaningJa": "誰も手を付けられない聖域",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "scale-up",
+      "term": "scale up",
+      "meaningJa": "規模を拡大する",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "secret-sauce",
+      "term": "secret sauce",
+      "meaningJa": "成功の秘訣",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "stakeholder",
+      "term": "stakeholder",
+      "meaningJa": "利害関係者",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "swot",
+      "term": "SWOT",
+      "meaningJa": "強み・弱み・機会・脅威の分析",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "synergy",
+      "term": "synergy",
+      "meaningJa": "統合による相乗効果",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "table-stakes",
+      "term": "table stakes",
+      "meaningJa": "参入するための最低条件",
+      "category": "strategy",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "tam",
+      "term": "TAM",
+      "meaningJa": "獲得可能な最大市場規模",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "top-line",
+      "term": "top line",
+      "meaningJa": "売上高",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "value-chain",
+      "term": "value chain",
+      "meaningJa": "価値を生む活動のつながり",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "value-proposition",
+      "term": "value proposition",
+      "meaningJa": "顧客に提供する独自の価値",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "white-space",
+      "term": "white space",
+      "meaningJa": "まだ誰も取っていない市場の空白",
+      "category": "strategy",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "at-risk",
+      "term": "at risk",
+      "meaningJa": "期限や目標を守れないおそれがある状態",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "backlog",
+      "term": "backlog",
+      "meaningJa": "未着手の作業の一覧",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "bandwidth",
+      "term": "bandwidth",
+      "meaningJa": "仕事を引き受ける余力",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "baseline",
+      "term": "baseline",
+      "meaningJa": "計画の基準値",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "behind-schedule",
+      "term": "behind schedule",
+      "meaningJa": "予定より遅れている",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "blocker",
+      "term": "blocker",
+      "meaningJa": "作業の進行を止めている障害",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "buffer",
+      "term": "buffer",
+      "meaningJa": "遅れに備えた余裕の期間や予算",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "burn-rate",
+      "term": "burn rate",
+      "meaningJa": "予算の消化ペース",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "change-request",
+      "term": "change request",
+      "meaningJa": "変更要求",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "cob",
+      "term": "COB",
+      "meaningJa": "終業時まで",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "eod"
+      ]
+    },
+    {
+      "id": "critical-path",
+      "term": "critical path",
+      "meaningJa": "遅れると全体が遅れる一連の作業",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "crunch-time",
+      "term": "crunch time",
+      "meaningJa": "追い込みの時期",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "deadline",
+      "term": "deadline",
+      "meaningJa": "締め切り",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "dependency",
+      "term": "dependency",
+      "meaningJa": "他の作業の完了を前提とする関係",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "descope",
+      "term": "descope",
+      "meaningJa": "範囲から外す",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "eod",
+      "term": "EOD",
+      "meaningJa": "今日中",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "eta",
+      "term": "ETA",
+      "meaningJa": "完了や到着の見込み時刻",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "fire-drill",
+      "term": "fire drill",
+      "meaningJa": "急な（しばしば不要な）緊急対応",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "gating-item",
+      "term": "gating item",
+      "meaningJa": "次に進むための前提となる作業",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "go-live",
+      "term": "go-live",
+      "meaningJa": "本番稼働",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "handoff",
+      "term": "handoff",
+      "meaningJa": "引き継ぎ",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "hypercare",
+      "term": "hypercare",
+      "meaningJa": "稼働直後の手厚い支援期間",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "kanban",
+      "term": "kanban",
+      "meaningJa": "作業の流れを見える化するボード",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "kickoff",
+      "term": "kickoff",
+      "meaningJa": "プロジェクトの開始を告げる最初の会議",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "lessons-learned",
+      "term": "lessons learned",
+      "meaningJa": "教訓",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "milestone",
+      "term": "milestone",
+      "meaningJa": "プロジェクトの重要な節目",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "on-track",
+      "term": "on track",
+      "meaningJa": "予定どおり進んでいる",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "overallocated",
+      "term": "overallocated",
+      "meaningJa": "仕事を割り当てすぎている",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "phase-gate",
+      "term": "phase gate",
+      "meaningJa": "フェーズの移行判定",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "pmo",
+      "term": "PMO",
+      "meaningJa": "プロジェクト管理の事務局",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "raci",
+      "term": "RACI",
+      "meaningJa": "役割と責任の分担を整理した表",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "rag-status",
+      "term": "RAG status",
+      "meaningJa": "赤・黄・緑での状況評価",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "raid-log",
+      "term": "RAID log",
+      "meaningJa": "リスク・前提・課題・依存の管理表",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "ramp-up",
+      "term": "ramp up",
+      "meaningJa": "体制・作業を立ち上げる",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "resource",
+      "term": "resource",
+      "meaningJa": "（人を指して）要員",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "retro",
+      "term": "retro",
+      "meaningJa": "期間の終わりに行う振り返りの会議",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "roll-off",
+      "term": "roll off",
+      "meaningJa": "プロジェクトから外れる",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "scope-creep",
+      "term": "scope creep",
+      "meaningJa": "作業範囲がなし崩しに広がること",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "slack",
+      "term": "slack",
+      "meaningJa": "（日程の）余裕",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "slip",
+      "term": "slip",
+      "meaningJa": "予定が後ろにずれる",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "sprint",
+      "term": "sprint",
+      "meaningJa": "短く区切った開発の反復期間",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "staffing",
+      "term": "staffing",
+      "meaningJa": "要員の配置",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "status-update",
+      "term": "status update",
+      "meaningJa": "進捗報告",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "swim-lane",
+      "term": "swim lane",
+      "meaningJa": "担当ごとに分けた図の行",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "timeline",
+      "term": "timeline",
+      "meaningJa": "全体のスケジュール",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "turnaround",
+      "term": "turnaround",
+      "meaningJa": "依頼から完了までの所要時間",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "velocity",
+      "term": "velocity",
+      "meaningJa": "チームの作業ペース",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "wbs",
+      "term": "WBS",
+      "meaningJa": "作業分解構成図",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "workplan",
+      "term": "workplan",
+      "meaningJa": "作業計画",
+      "category": "project-management",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "workstream",
+      "term": "workstream",
+      "meaningJa": "プロジェクト内の作業領域の単位",
+      "category": "project-management",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "agree-to-disagree",
+      "term": "agree to disagree",
+      "meaningJa": "意見の違いを認めて終える",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "air-cover",
+      "term": "air cover",
+      "meaningJa": "上位者による後ろ盾",
+      "category": "communication",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "asap",
+      "term": "ASAP",
+      "meaningJa": "できるだけ早く",
+      "category": "communication",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "blunt",
+      "term": "blunt",
+      "meaningJa": "遠慮のない・ぶっきらぼうな",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "bounce-ideas-off",
+      "term": "bounce ideas off",
+      "meaningJa": "考えをぶつけて反応をもらう",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "bump",
+      "term": "bump",
+      "meaningJa": "（メールを）再送して目立たせる",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "cc",
+      "term": "cc",
+      "meaningJa": "（メールの）写しを送る",
+      "category": "communication",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "concur",
+      "term": "concur",
+      "meaningJa": "同意する",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "consensus",
+      "term": "consensus",
+      "meaningJa": "関係者全員の合意",
+      "category": "communication",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "correct-me-if-im-wrong",
+      "term": "correct me if I'm wrong",
+      "meaningJa": "間違っていたら訂正してください",
+      "category": "communication",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "devils-advocate",
+      "term": "devil's advocate",
+      "meaningJa": "あえて反対の立場から意見を述べる役",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "diplomatic",
+      "term": "diplomatic",
+      "meaningJa": "角が立たない（言い方の）",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "disagree-and-commit",
+      "term": "disagree and commit",
+      "meaningJa": "反対でも決定には従って全力で取り組む",
+      "category": "communication",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "elevator-pitch",
+      "term": "elevator pitch",
+      "meaningJa": "短時間で伝える要約",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "escalate",
+      "term": "escalate",
+      "meaningJa": "上位者に判断や対応を仰ぐ",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "fair-point",
+      "term": "fair point",
+      "meaningJa": "もっともな指摘",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "final-say",
+      "term": "final say",
+      "meaningJa": "最終決定権",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "flag",
+      "term": "flag",
+      "meaningJa": "注意すべき点として指摘する",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "heads-up"
+      ]
+    },
+    {
+      "id": "for-visibility",
+      "term": "for visibility",
+      "meaningJa": "念のため関係者に共有しておくこと",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "fyi",
+      "term": "FYI",
+      "meaningJa": "ご参考まで",
+      "category": "communication",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "gentle-reminder",
+      "term": "gentle reminder",
+      "meaningJa": "念のためのご連絡（催促）",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "go-no-go",
+      "term": "go/no-go",
+      "meaningJa": "続行するか中止するかの判断",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "green-light",
+      "term": "green light",
+      "meaningJa": "計画の実行に許可を出すこと",
+      "category": "communication",
+      "important": false,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "go-no-go"
+      ]
+    },
+    {
+      "id": "gut-check",
+      "term": "gut check",
+      "meaningJa": "直感的に違和感がないか確かめる",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "heads-up",
+      "term": "heads-up",
+      "meaningJa": "事前の知らせや注意喚起",
+      "category": "communication",
+      "important": true,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "for-visibility"
+      ]
+    },
+    {
+      "id": "just-checking-in",
+      "term": "just checking in",
+      "meaningJa": "その後いかがですか",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "keep-me-honest",
+      "term": "keep me honest",
+      "meaningJa": "誤りや誇張があれば正してほしい",
+      "category": "communication",
+      "important": false,
+      "difficulty": "expert",
+      "distractorExclusions": [
+        "correct-me-if-im-wrong"
+      ]
+    },
+    {
+      "id": "level-with",
+      "term": "level with",
+      "meaningJa": "率直に打ち明ける",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "make-a-call",
+      "term": "make a call",
+      "meaningJa": "最終的な判断を下す",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "manage-expectations",
+      "term": "manage expectations",
+      "meaningJa": "期待値を調整する",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "noted",
+      "term": "noted",
+      "meaningJa": "承知しました",
+      "category": "communication",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "off-the-record",
+      "term": "off the record",
+      "meaningJa": "ここだけの話",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "overrule",
+      "term": "overrule",
+      "meaningJa": "（決定を）覆す",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "per-my-last-email",
+      "term": "per my last email",
+      "meaningJa": "前のメールで書いたとおり（いら立ちを含む）",
+      "category": "communication",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "point-taken",
+      "term": "point taken",
+      "meaningJa": "おっしゃることは分かりました",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "pre-wire",
+      "term": "pre-wire",
+      "meaningJa": "会議前に根回しする",
+      "category": "communication",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "push-back",
+      "term": "push back",
+      "meaningJa": "異論を唱えて押し返す",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "radio-silence",
+      "term": "radio silence",
+      "meaningJa": "連絡が途絶えている状態",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "read-the-room",
+      "term": "read the room",
+      "meaningJa": "場の空気を読む",
+      "category": "communication",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "reply-all",
+      "term": "reply all",
+      "meaningJa": "全員に返信する",
+      "category": "communication",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "run-it-by",
+      "term": "run it by",
+      "meaningJa": "意見を聞くために見せる",
+      "category": "communication",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "sanity-check",
+      "term": "sanity check",
+      "meaningJa": "大きな誤りがないか簡単に確認する",
+      "category": "communication",
+      "important": true,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "gut-check"
+      ]
+    },
+    {
+      "id": "sign-off",
+      "term": "sign off",
+      "meaningJa": "正式に承認する",
+      "category": "communication",
+      "important": true,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "green-light"
+      ]
+    },
+    {
+      "id": "talking-past-each-other",
+      "term": "talking past each other",
+      "meaningJa": "話がかみ合っていない",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "to-be-fair",
+      "term": "to be fair",
+      "meaningJa": "公平を期して言うと",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "tone-deaf",
+      "term": "tone-deaf",
+      "meaningJa": "場違いで無神経な",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "touch-on",
+      "term": "touch on",
+      "meaningJa": "（話題に）軽く触れる",
+      "category": "communication",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "veto",
+      "term": "veto",
+      "meaningJa": "拒否権（を使う）",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "weigh-in",
+      "term": "weigh in",
+      "meaningJa": "議論に意見を述べて加わる",
+      "category": "communication",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "with-all-due-respect",
+      "term": "with all due respect",
+      "meaningJa": "お言葉ですが",
+      "category": "communication",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "ai-readiness",
+      "term": "AI readiness",
+      "meaningJa": "AI活用の準備度",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "ai-washing",
+      "term": "AI washing",
+      "meaningJa": "AI活用の誇張・見せかけ",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "build-vs-buy",
+      "term": "build vs buy",
+      "meaningJa": "自社開発か購入かの判断",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "cloud-migration",
+      "term": "cloud migration",
+      "meaningJa": "クラウドへの移行",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "cloud-native",
+      "term": "cloud-native",
+      "meaningJa": "クラウド前提で設計された",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "data-driven",
+      "term": "data-driven",
+      "meaningJa": "データに基づく",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "data-governance",
+      "term": "data governance",
+      "meaningJa": "データ管理のルールと体制",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "data-lake",
+      "term": "data lake",
+      "meaningJa": "生データをためておく場所",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "data-literacy",
+      "term": "data literacy",
+      "meaningJa": "データを読み解く力",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "data-pipeline",
+      "term": "data pipeline",
+      "meaningJa": "データを集めて加工し格納する一連の処理",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "data-swamp",
+      "term": "data swamp",
+      "meaningJa": "管理されず使えなくなったデータの山",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "data-warehouse",
+      "term": "data warehouse",
+      "meaningJa": "分析用に整えたデータの保管庫",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "digital-transformation",
+      "term": "digital transformation",
+      "meaningJa": "デジタルによる事業変革（DX）",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "digital-twin",
+      "term": "digital twin",
+      "meaningJa": "現実をデジタル上に再現したもの",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "edge-case",
+      "term": "edge case",
+      "meaningJa": "想定の境界にあるまれな状況",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "explainability",
+      "term": "explainability",
+      "meaningJa": "AIの判断理由の説明可能性",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "fine-tuning",
+      "term": "fine-tuning",
+      "meaningJa": "追加学習による調整",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "garbage-in-garbage-out",
+      "term": "garbage in, garbage out",
+      "meaningJa": "入力が悪ければ結果も悪くなるという原則",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "generative-ai",
+      "term": "generative AI",
+      "meaningJa": "生成AI",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "greenfield",
+      "term": "greenfield",
+      "meaningJa": "既存の制約がない新規開発",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "ground-truth",
+      "term": "ground truth",
+      "meaningJa": "正しさの基準となる正解データ",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "guardrails",
+      "term": "guardrails",
+      "meaningJa": "誤った使い方や出力を防ぐ安全策",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "hallucination",
+      "term": "hallucination",
+      "meaningJa": "生成モデルが事実でない内容をもっともらしく出力すること",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "human-in-the-loop",
+      "term": "human in the loop",
+      "meaningJa": "処理の途中に人の判断や確認を組み込む",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "interoperability",
+      "term": "interoperability",
+      "meaningJa": "システム間の相互運用性",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "legacy-system",
+      "term": "legacy system",
+      "meaningJa": "古い基幹システム",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "lift-and-shift",
+      "term": "lift and shift",
+      "meaningJa": "システムを作り変えずにクラウドへ移す",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "llm",
+      "term": "LLM",
+      "meaningJa": "大規模言語モデル",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "low-code",
+      "term": "low-code",
+      "meaningJa": "少ないコードで開発できる手法",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "master-data",
+      "term": "master data",
+      "meaningJa": "基本となる共通データ（顧客・品目など）",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "model-drift",
+      "term": "model drift",
+      "meaningJa": "モデルの精度の経年劣化",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "modernization",
+      "term": "modernization",
+      "meaningJa": "（古いシステムの）刷新",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "mvp",
+      "term": "MVP",
+      "meaningJa": "最小限の機能で出す最初の製品",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "pii",
+      "term": "PII",
+      "meaningJa": "個人を特定できる情報",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "poc",
+      "term": "PoC",
+      "meaningJa": "実現可能性を確かめるための検証",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "mvp"
+      ]
+    },
+    {
+      "id": "productionize",
+      "term": "productionize",
+      "meaningJa": "試作を本番運用できる状態に仕上げる",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "prompt-engineering",
+      "term": "prompt engineering",
+      "meaningJa": "指示文の設計",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "rag",
+      "term": "RAG",
+      "meaningJa": "検索拡張生成",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "responsible-ai",
+      "term": "responsible AI",
+      "meaningJa": "責任あるAI（倫理・公平性への配慮）",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "rpa",
+      "term": "RPA",
+      "meaningJa": "ソフトウェアロボットによる定型作業の自動化",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "saas",
+      "term": "SaaS",
+      "meaningJa": "サービスとして提供されるソフトウェア",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "scalability",
+      "term": "scalability",
+      "meaningJa": "拡張性（規模の拡大への対応力）",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "shadow-it",
+      "term": "shadow IT",
+      "meaningJa": "情報システム部門が把握していないIT",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "single-pane-of-glass",
+      "term": "single pane of glass",
+      "meaningJa": "1つの画面で全体を見渡せる状態",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "single-source-of-truth",
+      "term": "single source of truth",
+      "meaningJa": "全員が参照する唯一の正しいデータの源",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "advanced",
+      "distractorExclusions": [
+        "ground-truth"
+      ]
+    },
+    {
+      "id": "tech-debt",
+      "term": "tech debt",
+      "meaningJa": "後回しにした設計の不備が残す負担",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "tech-stack",
+      "term": "tech stack",
+      "meaningJa": "使っている技術の組み合わせ",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "time-to-value",
+      "term": "time to value",
+      "meaningJa": "効果が出るまでの期間",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "use-case",
+      "term": "use case",
+      "meaningJa": "技術を適用する具体的な業務場面",
+      "category": "tech-data",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "vendor-lock-in",
+      "term": "vendor lock-in",
+      "meaningJa": "特定ベンダーから抜けられない状態",
+      "category": "tech-data",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "a-moving-target",
+      "term": "a moving target",
+      "meaningJa": "（要件などが）変わり続けるもの",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "a-perfect-storm",
+      "term": "a perfect storm",
+      "meaningJa": "悪条件が重なった最悪の事態",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "across-the-board",
+      "term": "across the board",
+      "meaningJa": "全面的に・一律に",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "apples-to-apples",
+      "term": "apples to apples",
+      "meaningJa": "同じ条件で比べること",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "at-the-end-of-the-day",
+      "term": "at the end of the day",
+      "meaningJa": "結局のところ",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "back-of-the-envelope",
+      "term": "back-of-the-envelope",
+      "meaningJa": "ざっくりとした（試算）",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "advanced",
+      "distractorExclusions": [
+        "ballpark"
+      ]
+    },
+    {
+      "id": "back-to-square-one",
+      "term": "back to square one",
+      "meaningJa": "振り出しに戻る",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "back-to-the-drawing-board"
+      ]
+    },
+    {
+      "id": "back-to-the-drawing-board",
+      "term": "back to the drawing board",
+      "meaningJa": "計画を白紙に戻してやり直す",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "ballpark",
+      "term": "ballpark",
+      "meaningJa": "おおよその概算",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "bite-the-bullet",
+      "term": "bite the bullet",
+      "meaningJa": "つらいことを覚悟して受け入れる",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "bottom-line",
+      "term": "bottom line",
+      "meaningJa": "最終的な結論・肝心な点",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "at-the-end-of-the-day"
+      ]
+    },
+    {
+      "id": "cant-see-the-forest-for-the-trees",
+      "term": "can't see the forest for the trees",
+      "meaningJa": "細部にとらわれて全体が見えない",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "cross-that-bridge-when-we-come-to-it",
+      "term": "cross that bridge when we come to it",
+      "meaningJa": "その時になったら考える",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "cut-corners",
+      "term": "cut corners",
+      "meaningJa": "手を抜く",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "drink-from-the-fire-hose",
+      "term": "drink from the fire hose",
+      "meaningJa": "一度に大量の情報を浴びる",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "drop-the-ball",
+      "term": "drop the ball",
+      "meaningJa": "担当していたことをやり損なう",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "elephant-in-the-room",
+      "term": "elephant in the room",
+      "meaningJa": "誰もが気づいているのに触れない問題",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "from-scratch",
+      "term": "from scratch",
+      "meaningJa": "ゼロから",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "game-changer",
+      "term": "game changer",
+      "meaningJa": "状況を根本から変えるもの",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "get-the-ball-rolling",
+      "term": "get the ball rolling",
+      "meaningJa": "物事を始める・口火を切る",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "go-the-extra-mile",
+      "term": "go the extra mile",
+      "meaningJa": "期待以上の努力をする",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "herding-cats",
+      "term": "herding cats",
+      "meaningJa": "まとまらない人たちをまとめる苦労",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "hit-the-ground-running",
+      "term": "hit the ground running",
+      "meaningJa": "着任直後からすぐに成果を出す",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "hit-the-nail-on-the-head",
+      "term": "hit the nail on the head",
+      "meaningJa": "まさに的を射ている",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "in-a-nutshell",
+      "term": "in a nutshell",
+      "meaningJa": "手短に言えば",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "in-the-weeds",
+      "term": "in the weeds",
+      "meaningJa": "細部に入り込みすぎている状態",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "jump-the-gun",
+      "term": "jump the gun",
+      "meaningJa": "早まって行動する",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "learn-the-ropes",
+      "term": "learn the ropes",
+      "meaningJa": "仕事のやり方を覚える",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "level-playing-field",
+      "term": "level playing field",
+      "meaningJa": "公平な条件",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "move-the-goalposts",
+      "term": "move the goalposts",
+      "meaningJa": "途中で目標や条件を変える",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "on-the-fence",
+      "term": "on the fence",
+      "meaningJa": "決めかねている",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "on-the-radar",
+      "term": "on the radar",
+      "meaningJa": "注意して把握している対象",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "open-a-can-of-worms",
+      "term": "open a can of worms",
+      "meaningJa": "厄介な問題を次々と引き起こす",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "par-for-the-course",
+      "term": "par for the course",
+      "meaningJa": "よくあること・想定内",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "play-it-by-ear",
+      "term": "play it by ear",
+      "meaningJa": "臨機応変にやる",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "put-on-the-back-burner",
+      "term": "put on the back burner",
+      "meaningJa": "優先度を下げて後回しにする",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "raise-the-bar",
+      "term": "raise the bar",
+      "meaningJa": "基準を引き上げる",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "reinvent-the-wheel",
+      "term": "reinvent the wheel",
+      "meaningJa": "すでにあるものを一から作り直す",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "run-it-up-the-flagpole",
+      "term": "run it up the flagpole",
+      "meaningJa": "反応を見るために案を出してみる",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "silver-bullet",
+      "term": "silver bullet",
+      "meaningJa": "一発で解決する万能策",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "skin-in-the-game",
+      "term": "skin in the game",
+      "meaningJa": "自ら負うリスク・利害",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "the-800-pound-gorilla",
+      "term": "the 800-pound gorilla",
+      "meaningJa": "圧倒的な力を持つ存在",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "the-ball-is-in-your-court",
+      "term": "the ball is in your court",
+      "meaningJa": "次はあなたが動く番",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "the-devil-is-in-the-details",
+      "term": "the devil is in the details",
+      "meaningJa": "細部にこそ落とし穴がある",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "the-long-pole-in-the-tent",
+      "term": "the long pole in the tent",
+      "meaningJa": "全体の時間を決める最大の作業",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "think-on-your-feet",
+      "term": "think on your feet",
+      "meaningJa": "その場で素早く考える",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "think-outside-the-box",
+      "term": "think outside the box",
+      "meaningJa": "既成の枠にとらわれずに考える",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "throw-under-the-bus",
+      "term": "throw under the bus",
+      "meaningJa": "人を犠牲にして責任を押し付ける",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "under-the-radar",
+      "term": "under the radar",
+      "meaningJa": "目立たずに・注目されずに",
+      "category": "idioms",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "win-win",
+      "term": "win-win",
+      "meaningJa": "双方に得がある",
+      "category": "idioms",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "action",
+      "term": "action",
+      "meaningJa": "依頼や課題に対応して処理する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "anchor",
+      "term": "anchor",
+      "meaningJa": "（議論・作業を）主導する・基準にする",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "appetite",
+      "term": "appetite",
+      "meaningJa": "取り組みやリスクを受け入れる意欲",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "ask",
+      "term": "ask",
+      "meaningJa": "相手への依頼事項",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "baked-in",
+      "term": "baked in",
+      "meaningJa": "（前提などが）織り込み済みの",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "bless",
+      "term": "bless",
+      "meaningJa": "（上位者が）承認する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "bucket",
+      "term": "bucket",
+      "meaningJa": "分類・まとまり（に分ける）",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "buy",
+      "term": "buy",
+      "meaningJa": "（説明を）納得する・信じる",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "cadence",
+      "term": "cadence",
+      "meaningJa": "会議や報告を行う一定の頻度",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "cascade",
+      "term": "cascade",
+      "meaningJa": "情報や目標を組織の上から下へ順に伝える",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "chunk",
+      "term": "chunk",
+      "meaningJa": "（作業を）小分けにする",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "color",
+      "term": "color",
+      "meaningJa": "補足の背景情報や具体的な説明",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "cover",
+      "term": "cover",
+      "meaningJa": "代わりに対応する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "crisp",
+      "term": "crisp",
+      "meaningJa": "簡潔で明確な",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "dial-up",
+      "term": "dial up",
+      "meaningJa": "強める・増やす",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "digest",
+      "term": "digest",
+      "meaningJa": "（情報を）理解・消化する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "drive",
+      "term": "drive",
+      "meaningJa": "主導して推し進める",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "float",
+      "term": "float",
+      "meaningJa": "（案を）打診してみる",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "socialize"
+      ]
+    },
+    {
+      "id": "frame",
+      "term": "frame",
+      "meaningJa": "（問題を）位置づけて示す",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "impact",
+      "term": "impact",
+      "meaningJa": "（動詞）影響を与える",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "ladder-up",
+      "term": "ladder up",
+      "meaningJa": "（上位の目標に）結び付く",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "land",
+      "term": "land",
+      "meaningJa": "意図どおりに相手に伝わる",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "lean-in",
+      "term": "lean in",
+      "meaningJa": "積極的に関わる",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "learnings",
+      "term": "learnings",
+      "meaningJa": "得られた学び",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "leverage",
+      "term": "leverage",
+      "meaningJa": "既存の資源を活用する",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "net-net",
+      "term": "net net",
+      "meaningJa": "結局のところ",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "own",
+      "term": "own",
+      "meaningJa": "責任者として最後まで受け持つ",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "park",
+      "term": "park",
+      "meaningJa": "（議題を）いったん保留する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "pencil-in",
+      "term": "pencil in",
+      "meaningJa": "仮で予定に入れる",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "ping",
+      "term": "ping",
+      "meaningJa": "短いメッセージで気軽に連絡する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "touch-base"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "term": "pipeline",
+      "meaningJa": "（案件の）見込み一覧",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "pressure-test",
+      "term": "pressure-test",
+      "meaningJa": "厳しく検証する",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "punt",
+      "term": "punt",
+      "meaningJa": "先送りする",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "reach-out",
+      "term": "reach out",
+      "meaningJa": "連絡を取る",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "ping"
+      ]
+    },
+    {
+      "id": "runway",
+      "term": "runway",
+      "meaningJa": "（資金が尽きるまでの）残り期間",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "scope",
+      "term": "scope",
+      "meaningJa": "（作業の）範囲を決める",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "shop",
+      "term": "shop",
+      "meaningJa": "（案を）関係者に持ち回って反応を見る",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert",
+      "distractorExclusions": [
+        "float",
+        "socialize"
+      ]
+    },
+    {
+      "id": "socialize",
+      "term": "socialize",
+      "meaningJa": "正式決定の前に関係者へ案を共有して意見を集める",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "expert"
+    },
+    {
+      "id": "solve-for",
+      "term": "solve for",
+      "meaningJa": "（目的に向けて）最適な答えを探す",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "spin-up",
+      "term": "spin up",
+      "meaningJa": "（体制・環境を）素早く立ち上げる",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "streamline",
+      "term": "streamline",
+      "meaningJa": "効率化する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "stretch",
+      "term": "stretch",
+      "meaningJa": "努力すれば届く高めの目標",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "sunset",
+      "term": "sunset",
+      "meaningJa": "（製品・システムを）段階的に廃止する",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "surface",
+      "term": "surface",
+      "meaningJa": "隠れていた問題や情報を表に出す",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced",
+      "distractorExclusions": [
+        "flag"
+      ]
+    },
+    {
+      "id": "syndicate",
+      "term": "syndicate",
+      "meaningJa": "（案を）関係者に広く共有して合意を得る",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "expert",
+      "distractorExclusions": [
+        "float",
+        "shop",
+        "socialize"
+      ]
+    },
+    {
+      "id": "tackle",
+      "term": "tackle",
+      "meaningJa": "（課題に）取り組む",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "tee-up",
+      "term": "tee up",
+      "meaningJa": "（議題などを）準備して整える",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "touchpoint",
+      "term": "touchpoint",
+      "meaningJa": "接点・顔合わせの機会",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "traction",
+      "term": "traction",
+      "meaningJa": "（市場での）手応え・広がり",
+      "category": "business-usage",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "unpack",
+      "term": "unpack",
+      "meaningJa": "複雑な内容を分解して詳しく説明する",
+      "category": "business-usage",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "acceptance-criteria",
+      "term": "acceptance criteria",
+      "meaningJa": "受け入れ条件",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "api",
+      "term": "API",
+      "meaningJa": "外部から機能を呼び出す窓口",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "architecture",
+      "term": "architecture",
+      "meaningJa": "システムの全体構成",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "backlog-refinement",
+      "term": "backlog refinement",
+      "meaningJa": "未着手の要件一覧の見直し・詳細化",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "backward-compatible",
+      "term": "backward compatible",
+      "meaningJa": "後方互換性がある（古い版でも動く）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "blast-radius",
+      "term": "blast radius",
+      "meaningJa": "障害・変更の影響範囲",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "blue-green-deployment",
+      "term": "blue-green deployment",
+      "meaningJa": "2つの本番環境を切り替えるリリース方式",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "boilerplate",
+      "term": "boilerplate",
+      "meaningJa": "決まりきった定型のコード・文章",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "bottleneck",
+      "term": "bottleneck",
+      "meaningJa": "全体を遅くしている箇所",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "branch",
+      "term": "branch",
+      "meaningJa": "（開発の）作業用の分岐",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "break-the-build",
+      "term": "break the build",
+      "meaningJa": "ビルドを失敗させる（変更を入れる）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "breaking-change",
+      "term": "breaking change",
+      "meaningJa": "互換性を壊す変更",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "bus-factor",
+      "term": "bus factor",
+      "meaningJa": "何人いなくなると止まるか（属人化の度合い）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "canary-release",
+      "term": "canary release",
+      "meaningJa": "一部の利用者から段階的に出すリリース",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "ci-cd",
+      "term": "CI/CD",
+      "meaningJa": "継続的インテグレーション・デリバリー",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "code-freeze",
+      "term": "code freeze",
+      "meaningJa": "リリース前のコード変更の凍結",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "code-review",
+      "term": "code review",
+      "meaningJa": "コードの相互確認",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "codebase",
+      "term": "codebase",
+      "meaningJa": "ソースコード一式",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "commit",
+      "term": "commit",
+      "meaningJa": "変更を記録する",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "cutover",
+      "term": "cutover",
+      "meaningJa": "新システムへの切り替え",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "dead-code",
+      "term": "dead code",
+      "meaningJa": "使われていないコード",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "definition-of-done",
+      "term": "definition of done",
+      "meaningJa": "完了の定義",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "dependency-hell",
+      "term": "dependency hell",
+      "meaningJa": "依存関係の解決が困難な状態",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "deploy",
+      "term": "deploy",
+      "meaningJa": "（システムを）配置して使える状態にする",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "deprecate",
+      "term": "deprecate",
+      "meaningJa": "（機能を）非推奨にする",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "design-doc",
+      "term": "design doc",
+      "meaningJa": "設計書",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "disaster-recovery",
+      "term": "disaster recovery",
+      "meaningJa": "災害時の復旧（DR）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "dogfooding",
+      "term": "dogfooding",
+      "meaningJa": "自社製品を自社で使って試す",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "downtime",
+      "term": "downtime",
+      "meaningJa": "システムの停止時間",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner",
+      "distractorExclusions": [
+        "incident"
+      ]
+    },
+    {
+      "id": "end-to-end-testing",
+      "term": "end-to-end testing",
+      "meaningJa": "端から端までの通しのテスト",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "endpoint",
+      "term": "endpoint",
+      "meaningJa": "APIの呼び出し先",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "epic",
+      "term": "epic",
+      "meaningJa": "大きな要件のまとまり",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "failover",
+      "term": "failover",
+      "meaningJa": "障害時の予備系への自動切り替え",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "feature-flag",
+      "term": "feature flag",
+      "meaningJa": "機能の有効・無効を切り替える仕組み",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "firefighting",
+      "term": "firefighting",
+      "meaningJa": "目の前の問題への場当たり的な対応",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "five-nines",
+      "term": "five nines",
+      "meaningJa": "稼働率99.999%",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "flaky-test",
+      "term": "flaky test",
+      "meaningJa": "結果が不安定なテスト",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "functional-requirements",
+      "term": "functional requirements",
+      "meaningJa": "機能要件",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "happy-path",
+      "term": "happy path",
+      "meaningJa": "（例外のない）正常系の流れ",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "hardcode",
+      "term": "hardcode",
+      "meaningJa": "値をコードに直接書く",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "horizontal-scaling",
+      "term": "horizontal scaling",
+      "meaningJa": "台数を増やして処理能力を上げる",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "hotfix",
+      "term": "hotfix",
+      "meaningJa": "緊急の修正",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "incident",
+      "term": "incident",
+      "meaningJa": "（システムの）障害事象",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "integration-testing",
+      "term": "integration testing",
+      "meaningJa": "結合テスト",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "it-works-on-my-machine",
+      "term": "it works on my machine",
+      "meaningJa": "自分の環境では動く（言い逃れ）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "latency",
+      "term": "latency",
+      "meaningJa": "応答の遅れ（遅延）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "legacy-code",
+      "term": "legacy code",
+      "meaningJa": "古く手を入れにくいコード",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "linting",
+      "term": "linting",
+      "meaningJa": "コードの書き方の自動チェック",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "load-testing",
+      "term": "load testing",
+      "meaningJa": "負荷テスト",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "magic-number",
+      "term": "magic number",
+      "meaningJa": "意味の説明がない数値の直書き",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "merge-conflict",
+      "term": "merge conflict",
+      "meaningJa": "変更どうしの衝突",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "microservices",
+      "term": "microservices",
+      "meaningJa": "小さなサービスに分けた構成",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "mock",
+      "term": "mock",
+      "meaningJa": "テスト用の偽物の部品",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "monolith",
+      "term": "monolith",
+      "meaningJa": "1つにまとまった大きなシステム",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "non-functional-requirements",
+      "term": "non-functional requirements",
+      "meaningJa": "非機能要件（性能・可用性など）",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "observability",
+      "term": "observability",
+      "meaningJa": "内部状態を外から把握できる度合い",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "on-call",
+      "term": "on-call",
+      "meaningJa": "障害対応の待機当番",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "open-source",
+      "term": "open source",
+      "meaningJa": "ソースコードが公開されたソフトウェア",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "outage",
+      "term": "outage",
+      "meaningJa": "（サービスの）障害による停止",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate",
+      "distractorExclusions": [
+        "downtime",
+        "incident"
+      ]
+    },
+    {
+      "id": "pair-programming",
+      "term": "pair programming",
+      "meaningJa": "2人1組での開発",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "patch",
+      "term": "patch",
+      "meaningJa": "修正プログラム",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "post-mortem",
+      "term": "post-mortem",
+      "meaningJa": "障害後の振り返り",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "production",
+      "term": "production",
+      "meaningJa": "本番環境",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "pull-request",
+      "term": "pull request",
+      "meaningJa": "変更の取り込み依頼",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "qa",
+      "term": "QA",
+      "meaningJa": "品質保証",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "quick-and-dirty",
+      "term": "quick and dirty",
+      "meaningJa": "雑でも素早く仕上げた",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "refactor",
+      "term": "refactor",
+      "meaningJa": "動作を変えずにコードを整理する",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "regression",
+      "term": "regression",
+      "meaningJa": "デグレ（修正による既存機能の不具合）",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "release-candidate",
+      "term": "release candidate",
+      "meaningJa": "リリース候補版",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "release-notes",
+      "term": "release notes",
+      "meaningJa": "リリースの変更点の説明",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "repro",
+      "term": "repro",
+      "meaningJa": "（不具合の）再現（手順）",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "requirements-definition",
+      "term": "requirements definition",
+      "meaningJa": "要件定義",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "rollback",
+      "term": "rollback",
+      "meaningJa": "元の版に戻す",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "rubber-duck-debugging",
+      "term": "rubber duck debugging",
+      "meaningJa": "人に説明して原因に気づくデバッグ法",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "runbook",
+      "term": "runbook",
+      "meaningJa": "運用手順書",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "sandbox",
+      "term": "sandbox",
+      "meaningJa": "自由に試せる隔離された環境",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "schema",
+      "term": "schema",
+      "meaningJa": "データの構造の定義",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "sequence-diagram",
+      "term": "sequence diagram",
+      "meaningJa": "シーケンス図（処理の順序の図）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "shift-left",
+      "term": "shift left",
+      "meaningJa": "テストなどを工程の早い段階に移す",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "ship",
+      "term": "ship",
+      "meaningJa": "（製品・機能を）出す・リリースする",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "single-point-of-failure",
+      "term": "single point of failure",
+      "meaningJa": "そこが止まると全体が止まる箇所",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "sla",
+      "term": "SLA",
+      "meaningJa": "サービス品質の合意（水準）",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "smoke-test",
+      "term": "smoke test",
+      "meaningJa": "最低限動くかの簡単な確認",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "spaghetti-code",
+      "term": "spaghetti code",
+      "meaningJa": "絡み合って読めないコード",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "spec",
+      "term": "spec",
+      "meaningJa": "仕様（書）",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "spike",
+      "term": "spike",
+      "meaningJa": "技術的な調査のための短い作業",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "staging-environment",
+      "term": "staging environment",
+      "meaningJa": "本番前の検証環境",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "story-points",
+      "term": "story points",
+      "meaningJa": "作業量の相対的な見積もり",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "test-case",
+      "term": "test case",
+      "meaningJa": "テストの項目",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "test-coverage",
+      "term": "test coverage",
+      "meaningJa": "テストで確認できている範囲の割合",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "throughput",
+      "term": "throughput",
+      "meaningJa": "単位時間あたりの処理量",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "tightly-coupled",
+      "term": "tightly coupled",
+      "meaningJa": "（部品どうしが）密に依存し合った",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "advanced"
+    },
+    {
+      "id": "toil",
+      "term": "toil",
+      "meaningJa": "手作業の繰り返し運用作業",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    },
+    {
+      "id": "uat",
+      "term": "UAT",
+      "meaningJa": "ユーザー受け入れテスト",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "unit-testing",
+      "term": "unit testing",
+      "meaningJa": "単体テスト（部品ごとの動作確認）",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "uptime",
+      "term": "uptime",
+      "meaningJa": "稼働時間（稼働率）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "beginner"
+    },
+    {
+      "id": "user-story",
+      "term": "user story",
+      "meaningJa": "利用者の視点で書いた要件",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "wireframe",
+      "term": "wireframe",
+      "meaningJa": "画面の骨組み（配置の設計図）",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "workaround",
+      "term": "workaround",
+      "meaningJa": "回避策",
+      "category": "system-dev",
+      "important": true,
+      "difficulty": "intermediate"
+    },
+    {
+      "id": "yak-shaving",
+      "term": "yak shaving",
+      "meaningJa": "本題の前の延々と続く準備作業",
+      "category": "system-dev",
+      "important": false,
+      "difficulty": "expert"
+    }
+  ]
+}

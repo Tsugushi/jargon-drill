@@ -36,6 +36,8 @@ test("5問をキーボードだけで完走し、結果と振り返りが表示�
 test("R-1: クイズ中はサーバーと通信しない", async ({ page }) => {
   await page.goto("/quiz?src=all&n=5");
   await expect(page.getByText("1 / 5")).toBeVisible();
+  // 解説は最初の問題の表示後に読み込む（ADR 0007 の改訂）。その完了後から数える
+  await expect(page.locator("html")).toHaveAttribute("data-term-details", "ready");
   await page.waitForLoadState("networkidle");
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
@@ -168,4 +170,58 @@ test("出題・解説中はサイトのヘッダーとナビを出さず、結�
   await page.getByRole("button", { name: /スタート/ }).click();
   await expect(page.getByText(/^1 \/ \d+$/)).toBeVisible();
   await expect(nav).toBeHidden();
+});
+
+// ST-L08（ADR 0007 の改訂、screens.md S-3「解説の読み込み」）：解説は最初の問題を出した後に別の JS で届く
+const NUANCE_MARKER = termsFile.terms[0].nuanceJa.slice(0, 12);
+
+test("解説が届く前に回答しても正誤と意味がすぐ出て、届いたら解説が出る", async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((r) => (release = r));
+  let requested = false;
+  await page.route("**/_next/static/chunks/**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.text();
+    if (body.includes(NUANCE_MARKER)) {
+      requested = true;
+      await gate;
+    }
+    await route.fulfill({ response: res, body });
+  });
+  await page.goto("/quiz?src=all&n=5");
+  await expect(page.getByText("1 / 5", { exact: true })).toBeVisible();
+  await expect.poll(() => requested).toBe(true);
+
+  await answer(page, false);
+  const panel = page.getByRole("region", { name: "解説" });
+  await expect(panel.getByText("× 不正解")).toBeVisible();
+  await expect(panel.getByText("意味", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("status")).toHaveText("解説を読み込んでいます…");
+  await expect(panel.getByText("ニュアンス")).toHaveCount(0);
+
+  release();
+  await expect(panel.getByText("ニュアンス")).toBeVisible();
+  await expect(panel.getByText("例文", { exact: true })).toBeVisible();
+  await expect(panel.getByRole("status")).toHaveCount(0);
+});
+
+test("解説を読み込めないときは案内が出てクイズを続けられ、次の回答で読み込み直す", async ({ page }) => {
+  let fail = true;
+  await page.route("**/_next/static/chunks/**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.text();
+    if (fail && body.includes(NUANCE_MARKER)) return route.abort();
+    await route.fulfill({ response: res, body });
+  });
+  await page.goto("/quiz?src=all&n=5");
+  await expect(page.getByText("1 / 5", { exact: true })).toBeVisible();
+  await answer(page, true);
+  const panel = page.getByRole("region", { name: "解説" });
+  await expect(panel.getByRole("status")).toHaveText("解説を読み込めませんでした（通信を確認してください）");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("2 / 5", { exact: true })).toBeVisible();
+
+  fail = false;
+  await answer(page, true);
+  await expect(panel.getByText("ニュアンス")).toBeVisible();
 });

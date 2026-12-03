@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-import { getCategory, TERMS, type Term } from "@/data";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { getCategory } from "@/data/categories";
+import { loadTermDetails, QUIZ_TERMS, type TermDetails } from "@/data/quiz-terms";
+import { joinTerm } from "@/data/term-split";
+import type { QuizTerm, Term } from "@/data/types";
 import { progressStore } from "@/features/progress/store";
 import { useProgress } from "@/features/progress/useProgress";
 import type { ReviewChange } from "@/features/progress/review";
@@ -18,6 +21,7 @@ import { StarIcon } from "@/components/ui/StarIcon";
 
 const noopSubscribe = () => () => {};
 const RESULT_ENTER_GUARD_MS = 500;
+const DETAILS_DELAY_MS = 300;
 
 /**
  * /quiz の本体。URLクエリの条件でセットを作り、出題→解説→結果を1ページ内で切り替える。
@@ -53,8 +57,8 @@ function createSet(setup: QuizSetup, onlyIds?: string[]): QuizSet {
   if (onlyIds) {
     const ids = new Set(onlyIds);
     return buildQuestions(
-      TERMS.filter((t) => ids.has(t.id)),
-      TERMS,
+      QUIZ_TERMS.filter((t) => ids.has(t.id)),
+      QUIZ_TERMS,
       onlyIds.length,
       Math.random,
     );
@@ -62,11 +66,50 @@ function createSet(setup: QuizSetup, onlyIds?: string[]): QuizSet {
   // セット作成時点の学習履歴で出題元を決める（回答で履歴が変わってもセットは作り直さない）
   const p = progressStore.getSnapshot();
   return buildQuizSet(
-    TERMS,
+    QUIZ_TERMS,
     setup,
     { reviewIds: Object.keys(p.review), bookmarkIds: Object.keys(p.bookmarks) },
     Math.random,
   );
+}
+
+/**
+ * 解説（ADR 0007 の改訂、data-model.md 2.7）。最初の問題を描画した直後に読み込み始める。
+ * 届く前に回答したときは、正誤と意味だけを先に出す（screens.md S-3「解説の読み込み」）
+ */
+function useTermDetails() {
+  const [state, setState] = useState<{ details: TermDetails | null; error: boolean }>({ details: null, error: false });
+  const load = useCallback(() => {
+    loadTermDetails().then(
+      (details) => {
+        // 読み込みが終わったことを E2E・ST が確かめる目印（ST-R01 はこの後の通信を数える）
+        document.documentElement.dataset.termDetails = "ready";
+        setState({ details, error: false });
+      },
+      () => setState((s) => ({ ...s, error: true })),
+    );
+  }, []);
+  // 最初の問題が画面に出てから読み込みを始める（出題の見出しの描画＝LCP と回線を取り合わない）。
+  // 描画の確定（presentation）は次のフレームの処理より後になるため、少し待つ。利用者が問題を読む時間より十分短い
+  useEffect(() => {
+    let timer = 0;
+    const frame = requestAnimationFrame(() => {
+      timer = window.setTimeout(load, DETAILS_DELAY_MS);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [load]);
+  const withDetail = (t: QuizTerm): Term | QuizTerm => {
+    const d = state.details?.[t.id];
+    return d ? joinTerm(t, d) : t;
+  };
+  // 読み込めなかったときは、次に回答したときにやり直す
+  const retry = () => {
+    if (state.error) load();
+  };
+  return { withDetail, error: state.error, retry };
 }
 
 type Phase = "question" | "answered" | "result";
@@ -92,6 +135,7 @@ function QuizSession({
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [resultAt, setResultAt] = useState(0);
   const { answer: record } = useProgress();
+  const details = useTermDetails();
 
   const nextRef = useRef<HTMLButtonElement>(null);
   const questionHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -104,6 +148,7 @@ function QuizSession({
     if (phase !== "question" || !q) return;
     const correct = i === q.correctIndex;
     const change = record(q.term.id, correct); // 同期で保存（通信なし）
+    details.retry();
     setAnswers((a) => [...a, { chosen: i, correct, change }]);
     setPhase("answered");
   };
@@ -174,6 +219,7 @@ function QuizSession({
       <ResultView
         quiz={quiz}
         answers={answers}
+        details={details}
         headingRef={resultHeadingRef}
         onRetryAll={() => onRestart()}
         onRetryWrong={(ids) => onRestart(ids)}
@@ -274,7 +320,7 @@ function QuizSession({
             </p>
             <BookmarkToggle termId={q.term.id} term={q.term.term} />
           </div>
-          <TermExplanation term={q.term} />
+          <TermExplanation term={details.withDetail(q.term)} detailError={details.error} />
           <button
             ref={nextRef}
             type="button"
@@ -314,12 +360,14 @@ function EmptyQuiz({ setup }: { setup: QuizSetup }) {
 function ResultView({
   quiz,
   answers,
+  details,
   headingRef,
   onRetryAll,
   onRetryWrong,
 }: {
   quiz: QuizSet;
   answers: Answer[];
+  details: ReturnType<typeof useTermDetails>;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   onRetryAll: () => void;
   onRetryWrong: (ids: string[]) => void;
@@ -370,7 +418,7 @@ function ResultView({
         <h2 className="text-[13px] font-bold text-muted">振り返り</h2>
         <ul>
           {quiz.questions.map((q, i) => (
-            <ResultRow key={q.term.id} term={q.term} correct={Boolean(answers[i]?.correct)} />
+            <ResultRow key={q.term.id} term={details.withDetail(q.term)} detailError={details.error} correct={Boolean(answers[i]?.correct)} />
           ))}
         </ul>
       </section>
@@ -384,10 +432,11 @@ function ResultView({
   );
 }
 
-function ResultRow({ term, correct }: { term: Term; correct: boolean }) {
+function ResultRow({ term, correct, detailError }: { term: Term | QuizTerm; correct: boolean; detailError: boolean }) {
   return (
     <TermRow
       term={term}
+      detailError={detailError}
       defaultOpen={!correct}
       prefix={
         <span

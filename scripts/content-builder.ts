@@ -1,7 +1,8 @@
 // 用語・ストーリー・類義語をまとめて組み立て、検証する（ADR 0006）。副作用のない関数だけを置く。
 // 1件でもエラーがあれば、どのファイルも書き出さない（files = null）。
 import { deriveSynonymPairs } from "../src/data/exclusions";
-import type { StoriesFile, Story, SynonymExclusionsFile, SynonymGroup, SynonymsFile, TermsFile } from "../src/data/types";
+import { splitTerms } from "../src/data/term-split";
+import type { StoriesFile, Story, QuizTermsFile, SynonymExclusionsFile, SynonymGroup, SynonymsFile, TermDetailsFile, TermsFile } from "../src/data/types";
 import { validateStories, validateSynonyms, type ContentOptions } from "../src/data/validate-content";
 import { buildTermsFile, mapPagesToTerms, type NotionPage } from "./notion-mapper";
 import { mapStoryPages, type StoryPage } from "./story-mapper";
@@ -26,6 +27,9 @@ export type ContentFiles = {
   stories: StoriesFile;
   synonyms: SynonymsFile;
   exclusions: SynonymExclusionsFile;
+  /** terms.json から作る出題用の索引と解説（data-model.md 2.7） */
+  quizTerms: QuizTermsFile;
+  termDetails: TermDetailsFile;
 };
 
 export type ContentResult = {
@@ -100,6 +104,7 @@ export function buildContent(
     return { files: null, changed, counts, errors: uniqueErrors, warnings: [...new Set(warnings)] };
   }
 
+  const split = splitTerms(termsResult.file.terms);
   // 内容が前回と同じなら generatedAt を維持し、無駄な差分を出さない
   const files: ContentFiles = {
     terms: termsResult.file,
@@ -114,6 +119,8 @@ export function buildContent(
       groups,
     },
     exclusions: { schemaVersion: 1, pairs },
+    quizTerms: split.quiz,
+    termDetails: split.details,
   };
   return { files, changed, counts, errors: [], warnings: [...new Set(warnings)] };
 }

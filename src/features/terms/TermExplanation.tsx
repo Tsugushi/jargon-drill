@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Term } from "@/data";
+import type { QuizTerm, Term } from "@/data/types";
 import { DifficultyLabel } from "@/components/ui/DifficultyLabel";
 import { SpeakButton } from "@/features/speech/SpeakButton";
 import { BookmarkToggle } from "./BookmarkToggle";
@@ -31,12 +31,17 @@ export function TermExplanation({
   term,
   showHeader = false,
   synonymLinks,
+  detailError = false,
 }: {
-  term: Term;
+  /** 解説の項目がない（QuizTerm）ときは、意味だけを出して残りは読み込み中と示す（クイズ画面。ADR 0007 の改訂） */
+  term: Term | QuizTerm;
   showHeader?: boolean;
   /** 用語一覧だけで渡す。クイズの解説には出さない（features/synonyms.md 3章） */
   synonymLinks?: SynonymLink[];
+  /** 解説を読み込めなかった（term が QuizTerm のときだけ意味がある） */
+  detailError?: boolean;
 }) {
+  const detail = "nuanceJa" in term ? term : null;
   return (
     <div className="space-y-3 text-[15px] leading-relaxed">
       {showHeader ? (
@@ -52,10 +57,10 @@ export function TermExplanation({
       ) : null}
 
       <dl className="grid grid-cols-1 min-[400px]:grid-cols-[5.5rem_1fr] min-[400px]:gap-x-3 min-[400px]:gap-y-2">
-        {term.generalMeaningJa ? (
+        {detail?.generalMeaningJa ? (
           <>
             <dt className={dt}>一般的には</dt>
-            <dd className={dd}>{term.generalMeaningJa}</dd>
+            <dd className={dd}>{detail.generalMeaningJa}</dd>
             <dt className={dt}>ビジネスでは</dt>
             <dd className={`${dd} font-bold`}>{term.meaningJa}</dd>
           </>
@@ -65,38 +70,49 @@ export function TermExplanation({
             <dd className={`${dd} font-bold`}>{term.meaningJa}</dd>
           </>
         )}
-        <dt className={dt}>ニュアンス</dt>
-        <dd className={dd}>{term.nuanceJa}</dd>
-        {term.regionalNoteJa ? (
+        {detail ? (
           <>
-            <dt className={dt}>地域差</dt>
-            <dd className={dd}>{term.regionalNoteJa}</dd>
-          </>
-        ) : null}
-        {term.related?.length ? (
-          <>
-            <dt className={dt}>関連</dt>
-            <dd className={dd} lang="en">
-              {term.related.join(", ")}
-            </dd>
+            <dt className={dt}>ニュアンス</dt>
+            <dd className={dd}>{detail.nuanceJa}</dd>
+            {detail.regionalNoteJa ? (
+              <>
+                <dt className={dt}>地域差</dt>
+                <dd className={dd}>{detail.regionalNoteJa}</dd>
+              </>
+            ) : null}
+            {detail.related?.length ? (
+              <>
+                <dt className={dt}>関連</dt>
+                <dd className={dd} lang="en">
+                  {detail.related.join(", ")}
+                </dd>
+              </>
+            ) : null}
           </>
         ) : null}
       </dl>
 
-      {/* 例文：淡い背景の中に英文 → 和訳、右に再生ボタン（visual-design.md 7.5） */}
-      <div className="flex items-start gap-2 rounded-xl bg-bg p-3">
-        <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-xs font-bold text-muted">例文</p>
-          <p lang="en" className="font-medium">
-            {highlight(term.exampleEn, term.term)}
-          </p>
-          <p className="text-sm text-muted">
-            <span className="mr-1.5 text-xs font-bold">和訳</span>
-            {term.exampleJa}
-          </p>
+      {detail ? (
+        // 例文：淡い背景の中に英文 → 和訳、右に再生ボタン（visual-design.md 7.5）
+        <div className="flex items-start gap-2 rounded-xl bg-bg p-3">
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="text-xs font-bold text-muted">例文</p>
+            <p lang="en" className="font-medium">
+              {highlight(detail.exampleEn, detail.term)}
+            </p>
+            <p className="text-sm text-muted">
+              <span className="mr-1.5 text-xs font-bold">和訳</span>
+              {detail.exampleJa}
+            </p>
+          </div>
+          <SpeakButton text={detail.exampleEn} label="例文" size="sm" />
         </div>
-        <SpeakButton text={term.exampleEn} label="例文" size="sm" />
-      </div>
+      ) : (
+        // 解説が届く前に回答したとき（screens.md S-3「解説の読み込み」）
+        <p role="status" className="rounded-xl bg-bg p-3 text-sm text-muted">
+          {detailError ? "解説を読み込めませんでした（通信を確認してください）" : "解説を読み込んでいます…"}
+        </p>
+      )}
 
       {synonymLinks?.length ? (
         // 用語一覧の行（li）の中に入るため、箇条書きにせず並べる

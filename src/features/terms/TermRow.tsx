@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Term } from "@/data";
+import type { QuizTerm, Term } from "@/data/types";
 import { DifficultyLabel } from "@/components/ui/DifficultyLabel";
 import { TermExplanation, type SynonymLink } from "./TermExplanation";
 
@@ -14,8 +14,11 @@ export function TermRow({
   anchor = false,
   synonymLinks,
   showDifficulty = false,
+  detailError,
 }: {
-  term: Term;
+  /** QuizTerm のときは解説が読み込み中（クイズの振り返り。ADR 0007 の改訂） */
+  term: Term | QuizTerm;
+  detailError?: boolean;
   defaultOpen?: boolean;
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
@@ -48,7 +51,7 @@ export function TermRow({
       </button>
       {open ? (
         <div id={panelId} className="pb-4">
-          <TermExplanation term={term} showHeader synonymLinks={synonymLinks} />
+          <TermExplanation term={term} showHeader synonymLinks={synonymLinks} detailError={detailError} />
         </div>
       ) : null}
     </li>

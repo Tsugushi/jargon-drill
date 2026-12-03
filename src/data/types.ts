@@ -21,6 +21,15 @@ export type Term = {
 /** 用語の索引（data-model.md 2.5）。ホームはこれだけを読み、全用語は読まない（ADR 0007） */
 export type TermFacet = Pick<Term, "id" | "category" | "important" | "difficulty">;
 
+/** 出題用の索引（data-model.md 2.7）。クイズ画面は初回にこれだけを読む（ADR 0007 の改訂） */
+export type QuizTerm = Pick<Term, "id" | "term" | "meaningJa" | "category" | "important" | "difficulty" | "distractorExclusions">;
+
+/** 解説（data-model.md 2.7）。クイズ画面は最初の問題を表示した直後に読む */
+export type TermDetail = Pick<Term, "nuanceJa" | "exampleEn" | "exampleJa" | "generalMeaningJa" | "regionalNoteJa" | "related">;
+
+export type QuizTermsFile = { terms: QuizTerm[] };
+export type TermDetailsFile = { details: Record<string, TermDetail> };
+
 export type TermsFile = {
   schemaVersion: 1;
   generatedAt: string;

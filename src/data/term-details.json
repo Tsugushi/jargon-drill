@@ -1,0 +1,2618 @@
+{
+  "details": {
+    "30000-foot-view": {
+      "nuanceJa": "飛行機から見下ろすような高い視点での全体像。細部に入る前の概観を求めるときに使う。",
+      "exampleEn": "Before we get into details, can you give us the 30,000-foot view?",
+      "exampleJa": "詳細に入る前に、全体像を説明してもらえますか。"
+    },
+    "action-item": {
+      "nuanceJa": "担当者と期限をセットで決めるのが基本。会議の最後に確認することが多い。",
+      "exampleEn": "Let's review the action items and owners before we wrap up.",
+      "exampleJa": "終わる前に、宿題と担当者を確認しましょう。",
+      "related": [
+        "next steps",
+        "to-do"
+      ]
+    },
+    "align": {
+      "nuanceJa": "「〜と認識を合わせる（align with）」の形でよく使う。名詞は alignment。",
+      "exampleEn": "We need to align with the client on the success metrics first.",
+      "exampleJa": "まず、成功指標についてクライアントと認識をそろえる必要があります。"
+    },
+    "all-hands": {
+      "nuanceJa": "経営陣が全社員に方針や業績を共有する場。all-hands meeting とも言う。",
+      "exampleEn": "The CEO will announce the new structure at Friday's all-hands.",
+      "exampleJa": "社長が金曜日の全社会議で新しい組織体制を発表します。"
+    },
+    "aob": {
+      "nuanceJa": "any other business の略。議事次第の最後に置き、予定外の連絡や相談を扱う枠。",
+      "exampleEn": "We have ten minutes left, so let's move on to AOB.",
+      "exampleJa": "残り10分なので、その他の議題に移りましょう。"
+    },
+    "bikeshedding": {
+      "nuanceJa": "重要な議題より、誰でも口を出せる細かい点（自転車置き場の色など）に時間を使ってしまう現象。開発の現場発祥。",
+      "exampleEn": "We spent an hour bikeshedding over the slide colors instead of the pricing.",
+      "exampleJa": "価格の話ではなく、スライドの色という些末な議論に1時間も使ってしまった。"
+    },
+    "brainstorm": {
+      "nuanceJa": "批判せずに量を出すのが前提。名詞（a brainstorm）としても使う。",
+      "exampleEn": "Let's brainstorm a few names for the new service before Friday.",
+      "exampleJa": "金曜日までに、新サービスの名前の案をいくつか出し合いましょう。"
+    },
+    "breakout-session": {
+      "nuanceJa": "ワークショップや研修で、全体会の途中に少人数に分かれて議論する時間。Web会議のブレイクアウトルームも同じ発想。",
+      "exampleEn": "After the opening remarks, we'll split into three breakout sessions.",
+      "exampleJa": "冒頭の挨拶の後、3つのグループに分かれて議論します。"
+    },
+    "bubble-up": {
+      "nuanceJa": "現場の課題や意見が自然に上層部へ伝わってくる様子。泡が浮かんでくるイメージ。",
+      "exampleEn": "Several customer complaints have bubbled up from the regional sales teams.",
+      "exampleJa": "地方の営業チームから、顧客の苦情がいくつも上がってきています。"
+    },
+    "build-on": {
+      "nuanceJa": "相手の考えを土台にさらに良くする前向きな表現。反対意見を柔らかく出すときにも使える。",
+      "exampleEn": "I'd like to build on your idea and add a pilot phase first.",
+      "exampleJa": "あなたのアイデアを発展させて、最初に試行段階を加えたいと思います。"
+    },
+    "circle-back": {
+      "nuanceJa": "その場で結論を出さず、後で話を戻すときに使う。先送りの婉曲表現としても使われる。",
+      "exampleEn": "Let's circle back on this after the client call.",
+      "exampleJa": "この件はクライアントとの電話の後で改めて話しましょう。",
+      "related": [
+        "follow up",
+        "revisit"
+      ]
+    },
+    "debrief": {
+      "nuanceJa": "商談やプレゼンが終わった直後に、関係者で何が起きたかを共有し振り返ること。",
+      "exampleEn": "Let's debrief right after the pitch while everything is still fresh.",
+      "exampleJa": "記憶が新しいうちに、提案の直後に振り返りをしましょう。"
+    },
+    "deep-dive": {
+      "nuanceJa": "特定のテーマに時間をかけて検討するときに使う。名詞（a deep dive）としてもよく使う。",
+      "exampleEn": "Let's do a deep dive into the churn data next week.",
+      "exampleJa": "来週、解約データを詳しく掘り下げて分析しましょう。",
+      "related": [
+        "drill down",
+        "double-click"
+      ]
+    },
+    "dial-in": {
+      "nuanceJa": "元は電話番号をダイヤルして参加すること。今はリモート参加全般に使う。",
+      "exampleEn": "I'm traveling tomorrow, but I'll dial in to the weekly review.",
+      "exampleJa": "明日は出張中ですが、週次レビューにはリモートで参加します。"
+    },
+    "double-click": {
+      "nuanceJa": "クリックして中身を開く動作から来た比喩。「その点をもう少し詳しく」と促すときに使う。",
+      "exampleEn": "Can we double-click on the cost assumptions in slide five?",
+      "exampleJa": "5枚目のコストの前提を、もう少し詳しく見られますか。"
+    },
+    "double-down": {
+      "nuanceJa": "元はギャンブルで賭け金を倍にすること。うまくいっている、または批判された方針にあえて一層注力する。",
+      "exampleEn": "Given the strong results, we plan to double down on the online channel.",
+      "exampleJa": "好調な結果を受けて、オンライン販路にさらに力を入れる予定です。"
+    },
+    "drop-off": {
+      "nuanceJa": "Web会議で先に退出すること。\"I need to drop off\" と一言断ってから抜けるのが礼儀。",
+      "exampleEn": "I have another call at three, so I'll need to drop off early.",
+      "exampleJa": "3時に別の電話があるので、早めに抜けます。"
+    },
+    "go-around-the-room": {
+      "nuanceJa": "司会が一人ずつ意見や自己紹介を求めるときの表現。オンライン会議でも使う。",
+      "exampleEn": "Let's go around the room and hear everyone's view on the proposal.",
+      "exampleJa": "順番に、提案について皆さんの意見を聞かせてください。"
+    },
+    "hard-stop": {
+      "nuanceJa": "次の予定があり、その時刻で必ず退出することを事前に伝えるときに使う。",
+      "exampleEn": "Just so you know, I have a hard stop at 3 p.m. today.",
+      "exampleJa": "念のためお伝えすると、今日は15時に必ず抜けなければなりません。"
+    },
+    "hold-that-thought": {
+      "nuanceJa": "相手の話を一旦止め、後で戻ると伝える丁寧な表現。発言を退ける意図はない。",
+      "exampleEn": "Hold that thought; let's finish the budget item first and come back to it.",
+      "exampleJa": "その話は少し待ってください。先に予算の議題を終えてから戻りましょう。"
+    },
+    "hop-on-a-call": {
+      "nuanceJa": "「ちょっと話しましょう」という気軽な誘い。メールより口頭で早く解決したいときに使う。",
+      "exampleEn": "This is getting complicated; can we hop on a call for ten minutes?",
+      "exampleJa": "話が複雑になってきたので、10分ほど電話で話せますか。"
+    },
+    "huddle": {
+      "nuanceJa": "元はアメフトの作戦会議。急ぎの相談のため、関係者が数分だけ集まるイメージ。動詞でも使う。",
+      "exampleEn": "Let's huddle for five minutes before the client call starts.",
+      "exampleJa": "クライアントとの電話が始まる前に、5分だけ集まりましょう。"
+    },
+    "jump-in": {
+      "nuanceJa": "会話に途中から加わること。\"Feel free to jump in\" は「遠慮なく口を挟んで」と促す言い方。",
+      "exampleEn": "Feel free to jump in if you have any questions during the demo.",
+      "exampleJa": "デモの途中でも、質問があれば遠慮なく割って入ってください。"
+    },
+    "level-set": {
+      "nuanceJa": "会議の冒頭で、参加者の知識や状況の理解を同じ水準にするときに使う。名詞（a quick level set）でも使う。",
+      "exampleEn": "Before we start, let me level set on what we agreed last week.",
+      "exampleJa": "始める前に、先週合意した内容を確認して前提をそろえさせてください。"
+    },
+    "loop-in": {
+      "nuanceJa": "メールのCCに加えたり会議に呼んだりして、ある人を当事者にするときに使う。",
+      "exampleEn": "I'll loop in our data architect since this affects the schema.",
+      "exampleJa": "スキーマに影響するので、データアーキテクトもこの件に加えます。",
+      "related": [
+        "keep posted"
+      ]
+    },
+    "noodle-on": {
+      "nuanceJa": "くだけた口語。その場で結論を出さず「少し考えさせて」と持ち帰るときに使う。",
+      "exampleEn": "Let me noodle on this over the weekend and get back to you.",
+      "exampleJa": "週末にじっくり考えて、また連絡します。"
+    },
+    "offsite": {
+      "nuanceJa": "普段のオフィスを離れ、戦略や計画をじっくり議論するための場。",
+      "exampleEn": "The leadership team will discuss next year's priorities at the offsite.",
+      "exampleJa": "経営陣は社外での合宿で、来年の優先事項を議論します。"
+    },
+    "on-the-same-page": {
+      "nuanceJa": "確認の問いかけ（Are we on the same page?）として使うことが多い。",
+      "exampleEn": "Before we send it, let's make sure we're all on the same page.",
+      "exampleJa": "送る前に、全員の認識が一致しているか確認しましょう。"
+    },
+    "one-on-one": {
+      "nuanceJa": "上司と部下が定期的に行う個別面談を指すことが多い。1:1 と書くこともある。",
+      "exampleEn": "I have a one-on-one with my manager every other Thursday.",
+      "exampleJa": "隔週の木曜日に上司と1対1の面談があります。"
+    },
+    "open-the-floor": {
+      "nuanceJa": "発表の後に「ここから質問・意見をどうぞ」と場を開く表現。open it up とも言う。",
+      "exampleEn": "That's the end of my update, so I'll open the floor to questions.",
+      "exampleJa": "私からの報告は以上ですので、ご質問をお受けします。"
+    },
+    "parking-lot": {
+      "nuanceJa": "議題から外れた話題を記録して後回しにするときに使う。ホワイトボードの一角を指すことも多い。",
+      "exampleEn": "Good point, but let's put it in the parking lot for now.",
+      "exampleJa": "良い指摘ですが、いったん保留リストに入れておきましょう。"
+    },
+    "piggyback-on": {
+      "nuanceJa": "直前の人の意見に便乗して付け加えるときの前置き。相手の意見を肯定した上で話す含みがある。",
+      "exampleEn": "Just to piggyback on that point, the budget also needs another review.",
+      "exampleJa": "今の点に付け加えると、予算ももう一度見直す必要があります。"
+    },
+    "quick-sync": {
+      "nuanceJa": "15分程度で状況をすり合わせる気軽な打ち合わせ。正式な会議ほど準備はいらない語感。",
+      "exampleEn": "Can we have a quick sync after lunch about the client feedback?",
+      "exampleJa": "昼食後に、クライアントのフィードバックについて少し打ち合わせできますか。"
+    },
+    "rabbit-hole": {
+      "nuanceJa": "『不思議の国のアリス』由来。go down a rabbit hole で、脇道の議論に入り込んで抜け出せない状態を指す。",
+      "exampleEn": "Let's not go down that rabbit hole; we only have twenty minutes.",
+      "exampleJa": "その脇道に入り込むのはやめましょう。20分しかありません。"
+    },
+    "readout": {
+      "nuanceJa": "会議・調査・ワークショップの結果を、参加しなかった人に共有すること。報告の場そのものも指す。",
+      "exampleEn": "I'll send a readout from the client workshop to the wider team tomorrow.",
+      "exampleJa": "クライアントとのワークショップの結果報告を、明日チーム全体に送ります。"
+    },
+    "recap": {
+      "nuanceJa": "会議の冒頭や終わりに、前回や今回の議論の要点を短く振り返るときに使う。名詞・動詞の両方で使う。",
+      "exampleEn": "Let me give a quick recap of what we agreed last week.",
+      "exampleJa": "先週合意した内容を手短におさらいさせてください。"
+    },
+    "run-long": {
+      "nuanceJa": "「時間が押している」の意味。遅刻の謝罪や次の予定の調整でよく使う。",
+      "exampleEn": "Sorry, my previous meeting is running long, so I'll join in ten minutes.",
+      "exampleJa": "すみません、前の会議が長引いているので、10分後に参加します。"
+    },
+    "skip-level": {
+      "nuanceJa": "直属の上司を飛ばして、その上の管理職と話す面談。現場の声を上層部が直接聞くために行う。",
+      "exampleEn": "I'm meeting the director for a skip-level next week to share team feedback.",
+      "exampleJa": "来週、チームの意見を伝えるために、上司の上司にあたる部長と面談します。"
+    },
+    "stand-up": {
+      "nuanceJa": "立ったまま短時間で済ませることから。昨日やったこと・今日やること・困りごとを順に共有する。",
+      "exampleEn": "I'll raise the access issue in tomorrow morning's stand-up with the team.",
+      "exampleJa": "アクセスの問題は、明日の朝のチームの定例会議で取り上げます。"
+    },
+    "sync-up": {
+      "nuanceJa": "チーム内で進捗や情報を共有する短い打ち合わせを指す。名詞（a quick sync）でもよく使う。",
+      "exampleEn": "Can we sync up for 15 minutes before the steering committee?",
+      "exampleJa": "運営委員会の前に、15分ほど打ち合わせて情報を共有できますか。"
+    },
+    "table": {
+      "nuanceJa": "米国式の用法。英国では逆に「議題に載せる」の意味になるため、相手によって誤解されやすい。",
+      "exampleEn": "Let's table this discussion until we have the budget numbers.",
+      "exampleJa": "予算の数字が出るまで、この議論は保留にしましょう。",
+      "regionalNoteJa": "米国では「保留にする」、英国では「議題に載せる」と逆の意味になる"
+    },
+    "take-a-step-back": {
+      "nuanceJa": "細部の議論が行き詰まったとき、目的や前提に立ち返ろうと提案する表現。",
+      "exampleEn": "Let's take a step back and ask what problem we're really solving.",
+      "exampleJa": "一歩引いて、本当に解決すべき課題は何かを考え直しましょう。"
+    },
+    "take-it-offline": {
+      "nuanceJa": "一部の人にしか関係しない話題や長引きそうな議論を、会議の外に移すときに使う。議論を打ち切る婉曲表現にもなる。",
+      "exampleEn": "This is getting detailed, so let's take it offline after the meeting.",
+      "exampleJa": "細かい話になってきたので、会議の後で別途話しましょう。"
+    },
+    "talking-points": {
+      "nuanceJa": "会議やプレゼンで押さえるべき主張を箇条書きにしたもの。上司や広報が「この線で話して」と渡すことも多い。",
+      "exampleEn": "Please send me your talking points before the steering committee meeting.",
+      "exampleJa": "運営委員会の前に、話す要点を送ってください。"
+    },
+    "timebox": {
+      "nuanceJa": "議題や作業にあらかじめ上限時間を決め、時間が来たら打ち切る進め方。",
+      "exampleEn": "Let's timebox this discussion to fifteen minutes and decide by then.",
+      "exampleJa": "この議論は15分に区切って、それまでに決めましょう。"
+    },
+    "touch-base": {
+      "nuanceJa": "短い打ち合わせや連絡で近況を確かめるときの軽い表現。正式な会議には使わない。",
+      "exampleEn": "Let's touch base on Friday to see where the data migration stands.",
+      "exampleJa": "金曜に、データ移行の進み具合を軽く確認しましょう。",
+      "related": [
+        "check in",
+        "catch up"
+      ]
+    },
+    "walk-through": {
+      "nuanceJa": "資料や手順を一つずつ説明するときに使う。walk someone through の形が多い。",
+      "exampleEn": "Could you walk us through the architecture diagram?",
+      "exampleJa": "アーキテクチャ図を順を追って説明してもらえますか。"
+    },
+    "whiteboard": {
+      "nuanceJa": "本来は名詞だが、ビジネスでは「ホワイトボードを使って考えを整理する」という動詞でよく使う。",
+      "exampleEn": "Let's whiteboard the process flow together before we write anything down.",
+      "exampleJa": "文書にする前に、業務の流れを一緒に図に描いて整理しましょう。"
+    },
+    "wrap-up": {
+      "nuanceJa": "会議や作業を終わらせ、まとめること。\"Let's wrap up\" は会議の終わりの定番表現。",
+      "exampleEn": "We're almost out of time, so let's wrap up with next steps.",
+      "exampleJa": "そろそろ時間なので、次のアクションを確認して締めくくりましょう。"
+    },
+    "youre-on-mute": {
+      "nuanceJa": "Web会議で相手の声が聞こえないときの定番の一言。気まずくならないよう軽い口調で伝える。",
+      "exampleEn": "Sorry to interrupt, but I think you're on mute right now.",
+      "exampleJa": "話の途中ですみませんが、今ミュートになっていると思います。"
+    },
+    "2x2-matrix": {
+      "nuanceJa": "2つの評価軸で選択肢を4つに分類する、コンサル資料の定番の図。右上が最も良い領域になるよう作ることが多い。",
+      "exampleEn": "Let's plot the initiatives on a 2x2 matrix of impact and effort.",
+      "exampleJa": "施策を、効果と労力の2軸で4象限の図に配置しましょう。"
+    },
+    "action-title": {
+      "nuanceJa": "「売上推移」のような題名ではなく、「売上は3年で2倍に伸びた」のように主張を書いたタイトル。headline とほぼ同じ意味で使う。",
+      "exampleEn": "Rewrite the action title so it states the insight, not just the topic.",
+      "exampleJa": "テーマだけでなく示唆が分かるように、タイトルを書き直してください。"
+    },
+    "appendix": {
+      "nuanceJa": "詳細データや前提条件をまとめる部分。プレゼンでは通常説明しない。",
+      "exampleEn": "The full survey results are included in the appendix.",
+      "exampleJa": "調査結果の全体は、参考資料に載せています。"
+    },
+    "backup-slides": {
+      "nuanceJa": "質問が出たときに見せるため、本編の後ろに置いておく詳細なスライド。",
+      "exampleEn": "Move the detailed calculations to the backup slides.",
+      "exampleJa": "詳細な計算は、予備のスライドに移してください。"
+    },
+    "brief": {
+      "nuanceJa": "関係者に状況や依頼内容を伝えるための簡潔な資料。動詞の brief は「事前に説明する」。",
+      "exampleEn": "Please read the client brief before tomorrow's kickoff meeting.",
+      "exampleJa": "明日のキックオフの前に、クライアントの依頼内容をまとめた資料を読んでください。"
+    },
+    "business-case": {
+      "nuanceJa": "費用と効果を比べて、その投資や施策を行うべき理由を示す資料・論拠。承認を得るために作る。",
+      "exampleEn": "We need a stronger business case before asking the board for funding.",
+      "exampleJa": "取締役会に資金を求める前に、投資の妥当性をもっと説得力のある形で示す必要があります。"
+    },
+    "callout": {
+      "nuanceJa": "グラフや図の中で注目点を示すための吹き出しや囲み。読み手の目を要点に向ける。",
+      "exampleEn": "Add a callout to highlight the spike in returns during March.",
+      "exampleJa": "3月の返品の急増を強調するために、吹き出しを付けてください。"
+    },
+    "case-study": {
+      "nuanceJa": "過去の支援事例や導入事例を、課題・取り組み・成果の流れでまとめたもの。提案書によく添える。",
+      "exampleEn": "Please include a case study from a similar retail client in the pitch.",
+      "exampleJa": "提案には、似た小売業のクライアントの事例紹介を入れてください。"
+    },
+    "dashboard": {
+      "nuanceJa": "主要な数値をグラフなどで一目で見られるようにしたもの。経営層への定期報告によく使う。",
+      "exampleEn": "The sales dashboard is updated every morning with the previous day's figures.",
+      "exampleJa": "営業の指標画面は、毎朝前日の数字で更新されます。"
+    },
+    "deck": {
+      "nuanceJa": "会議やクライアント向けのスライド一式を指す。slides とほぼ同じ意味で、資料全体を言うときに使う。",
+      "exampleEn": "Please send me the latest version of the deck by noon.",
+      "exampleJa": "正午までに、最新版のスライド資料を送ってください。"
+    },
+    "deliverable": {
+      "nuanceJa": "プロジェクトで提出を約束した報告書や資料、システムなどを指す。",
+      "exampleEn": "The final deliverable is due to the client at the end of March.",
+      "exampleJa": "最終成果物は、3月末にクライアントへ提出する予定です。"
+    },
+    "executive-summary": {
+      "nuanceJa": "忙しい意思決定者が最初の1枚だけ読んでも分かるように書く。資料の最初に置く。",
+      "exampleEn": "Keep the executive summary to one slide with three key points.",
+      "exampleJa": "エグゼクティブサマリーは、要点3つで1枚にまとめてください。"
+    },
+    "exhibit": {
+      "nuanceJa": "報告書やスライドの中の図・表を指す言い方。Exhibit 3 のように番号を付けて参照する。",
+      "exampleEn": "As shown in the next exhibit, costs rose faster than revenue.",
+      "exampleJa": "次の図表にあるとおり、コストは売上より速く増えました。"
+    },
+    "footnote": {
+      "nuanceJa": "ページ下部に書く出典や補足。数値の出典を示さない資料は信頼されにくい。",
+      "exampleEn": "Add a footnote with the data source and the date of the survey.",
+      "exampleJa": "データの出典と調査日を脚注に入れてください。"
+    },
+    "framework": {
+      "nuanceJa": "問題を整理・分析するための型。3C や SWOT などの分析手法を指すことも多い。",
+      "exampleEn": "We used a simple framework to compare the three market entry options.",
+      "exampleJa": "3つの市場参入案を比較するために、シンプルな枠組みを使いました。"
+    },
+    "gantt-chart": {
+      "nuanceJa": "作業を横棒で並べ、期間と順序を示す工程表。プロジェクト計画の基本資料。",
+      "exampleEn": "The Gantt chart shows that testing overlaps with the training period.",
+      "exampleJa": "線表を見ると、テストが研修期間と重なっていることが分かります。"
+    },
+    "ghost-deck": {
+      "nuanceJa": "スライドのタイトルと構成だけを先に作り、データは後から入れる。",
+      "exampleEn": "Let's build a ghost deck first and fill in the data later.",
+      "exampleJa": "まず骨組みだけの資料を作り、データは後で入れましょう。"
+    },
+    "headline": {
+      "nuanceJa": "コンサルの資料では、ページ上部に置く「そのページで言いたいこと」の一文。単なる題名ではない。",
+      "exampleEn": "The headline should tell the reader what to conclude from this chart.",
+      "exampleJa": "見出しには、このグラフから何を読み取るべきかを書くべきです。"
+    },
+    "key-message": {
+      "nuanceJa": "各スライドのタイトルに書く一文の主張を指すことも多い。",
+      "exampleEn": "Each slide title should state the key message, not just the topic.",
+      "exampleJa": "各スライドのタイトルには、テーマだけでなく主張を書いてください。"
+    },
+    "landscape": {
+      "nuanceJa": "ある分野の主要なプレーヤーや動向を俯瞰した整理。competitive landscape（競争環境）の形でよく使う。",
+      "exampleEn": "The first section maps the competitive landscape in the region.",
+      "exampleJa": "最初の章では、その地域の競争環境の全体像を整理しています。"
+    },
+    "leave-behind": {
+      "nuanceJa": "商談やプレゼンの後、相手が読み返せるように渡す資料。説明用スライドより文字を多めにすることが多い。",
+      "exampleEn": "Prepare a two-page leave-behind for the client after the presentation.",
+      "exampleJa": "プレゼン後にクライアントに渡す2ページの資料を準備してください。"
+    },
+    "markup": {
+      "nuanceJa": "印刷した資料やPDFに手書き・注釈で入れた修正指示。動詞の mark up も使う。",
+      "exampleEn": "I left my markup on the printed draft on your desk.",
+      "exampleJa": "印刷した草案に修正を書き込んで、あなたの机に置いておきました。"
+    },
+    "memo": {
+      "nuanceJa": "連絡や提案を簡潔にまとめた文書。メールより正式で、報告書より短い。",
+      "exampleEn": "I'll write a short memo summarizing the options for the leadership team.",
+      "exampleJa": "経営陣向けに、選択肢をまとめた短い文書を書きます。"
+    },
+    "mock-up": {
+      "nuanceJa": "実物を作る前に、見た目や構成を確認するための簡単な試作を指す。",
+      "exampleEn": "We'll share a mock-up of the dashboard before development starts.",
+      "exampleJa": "開発を始める前に、ダッシュボードの完成イメージを共有します。"
+    },
+    "one-pager": {
+      "nuanceJa": "要点だけを1ページに収めた資料。事前共有や配布用に使う。",
+      "exampleEn": "Can you put together a one-pager on the pilot results?",
+      "exampleJa": "パイロットの結果を1枚にまとめてもらえますか。"
+    },
+    "page-turn": {
+      "nuanceJa": "関係者で資料を最初から順にめくりながら、内容や流れを確認する打ち合わせ。",
+      "exampleEn": "Let's do a page turn of the final report with the partner at four.",
+      "exampleJa": "4時にパートナーと、最終報告書を1ページずつ確認しましょう。"
+    },
+    "placeholder": {
+      "nuanceJa": "後で正式な内容に差し替える前提で置く仮の文言や数字。確定値と誤解されないよう印を付けておく。",
+      "exampleEn": "These numbers are placeholders until finance sends the final figures.",
+      "exampleJa": "経理から最終の数字が届くまで、これらは仮置きの値です。"
+    },
+    "playbook": {
+      "nuanceJa": "元はアメフトの作戦集。同じ種類の仕事を誰でも再現できるよう、手順や定石をまとめたもの。",
+      "exampleEn": "We created a playbook so new teams can run the workshop on their own.",
+      "exampleJa": "新しいチームが自分たちでワークショップを実施できるよう、手引きを作りました。"
+    },
+    "polish": {
+      "nuanceJa": "内容がほぼ固まった資料の体裁や表現を整える、最終段階の作業。",
+      "exampleEn": "The content is final, so I just need to polish the deck tonight.",
+      "exampleJa": "内容は確定しているので、今夜は資料を仕上げるだけです。"
+    },
+    "pre-read": {
+      "nuanceJa": "会議の時間を議論に使うため、事前に配る資料を指す。",
+      "exampleEn": "I've shared the pre-read so we can focus on decisions tomorrow.",
+      "exampleJa": "明日は決定事項に集中できるよう、事前資料を共有しました。"
+    },
+    "proposal": {
+      "nuanceJa": "課題・進め方・体制・費用などをまとめて顧客に示す文書。提案依頼書への回答として出すことが多い。",
+      "exampleEn": "We submitted our proposal yesterday and expect a decision next week.",
+      "exampleJa": "昨日提案書を提出し、来週に結果が出る見込みです。"
+    },
+    "redline": {
+      "nuanceJa": "契約書や文書の修正案を、変更履歴付きで示すときに使う。動詞としても使う。",
+      "exampleEn": "Legal sent back a redline of the statement of work.",
+      "exampleJa": "法務から、作業範囲記述書の変更履歴付きの版が戻ってきました。"
+    },
+    "rfp": {
+      "nuanceJa": "request for proposal の略。発注者が要件を示し、複数の会社に提案を求める文書。",
+      "exampleEn": "The client issued an RFP, and responses are due in three weeks.",
+      "exampleJa": "クライアントが提案依頼書を出し、回答の締め切りは3週間後です。"
+    },
+    "roadmap": {
+      "nuanceJa": "目標に向けて、いつ何をするかを時系列で示した計画。製品や変革の中長期計画によく使う。",
+      "exampleEn": "The roadmap shows three phases over the next eighteen months.",
+      "exampleJa": "その実行計画では、今後18か月を3つの段階に分けています。"
+    },
+    "so-what": {
+      "nuanceJa": "「だから何が言えるのか」を問う表現。分析結果を並べるだけでなく、示唆を求めるときに使う。",
+      "exampleEn": "The charts are clear, but what's the so what for the client?",
+      "exampleJa": "グラフは分かりやすいですが、クライアントにとっての示唆は何ですか。"
+    },
+    "sow": {
+      "nuanceJa": "statement of work の略。契約で何をどこまで行うかを定める文書。範囲外の依頼を断る根拠になる。",
+      "exampleEn": "That request is outside the SOW, so we'll need a change order.",
+      "exampleJa": "その依頼は作業範囲記述書の範囲外なので、追加の発注が必要です。"
+    },
+    "steerco": {
+      "nuanceJa": "steering committee の略。プロジェクトの方向性や重要事項を決める、経営層を含む会議体。そこへの報告資料を指して使うことも多い。",
+      "exampleEn": "We need the SteerCo to approve the budget increase next month.",
+      "exampleJa": "来月、運営委員会に予算の増額を承認してもらう必要があります。"
+    },
+    "storyboard": {
+      "nuanceJa": "各ページの主張と図の案を手書きなどで並べたもの。資料を作り込む前に流れを固めるために使う。",
+      "exampleEn": "Let's agree on the storyboard before anyone starts building slides.",
+      "exampleJa": "誰かがスライドを作り始める前に、資料の構成案について合意しましょう。"
+    },
+    "storyline": {
+      "nuanceJa": "スライドを作る前に、結論と根拠の流れを先に決めるときに使う。",
+      "exampleEn": "Let's agree on the storyline before anyone starts building slides.",
+      "exampleJa": "スライドを作り始める前に、全体の論理の流れを合意しましょう。"
+    },
+    "strawman": {
+      "nuanceJa": "完成度よりも、議論を始めるための案であることを強調する。批判や修正を受ける前提の案。",
+      "exampleEn": "Here's a strawman of the target operating model to get us started.",
+      "exampleJa": "議論の出発点として、目標オペレーティングモデルのたたき台を用意しました。",
+      "related": [
+        "straw man proposal",
+        "first cut"
+      ]
+    },
+    "takeaway": {
+      "nuanceJa": "資料や会議から得られる主なメッセージを指す。key takeaways の形でよく使う。",
+      "exampleEn": "The key takeaway is that data quality is the main bottleneck.",
+      "exampleJa": "最大の要点は、データ品質が主なボトルネックだということです。"
+    },
+    "tbd": {
+      "nuanceJa": "to be determined の略。日程や担当などがまだ決まっていないことを、資料や表に書くときに使う。",
+      "exampleEn": "The venue is still TBD, but the date is fixed for March.",
+      "exampleJa": "会場はまだ未定ですが、日程は3月で確定しています。"
+    },
+    "teaser": {
+      "nuanceJa": "詳細を明かさずに概要だけ示し、相手の関心を確かめる資料。M&Aでは匿名の案件概要を指す。",
+      "exampleEn": "We sent a short teaser to potential buyers before sharing the details.",
+      "exampleJa": "詳細を共有する前に、買い手候補に短い概要資料を送りました。"
+    },
+    "template": {
+      "nuanceJa": "資料や文書の決まった型。社内の標準フォーマットを指すことが多い。",
+      "exampleEn": "Please use the standard template for all client-facing slides from now on.",
+      "exampleJa": "今後、顧客向けのスライドはすべて標準のひな形を使ってください。"
+    },
+    "track-changes": {
+      "nuanceJa": "文書作成ソフトの変更履歴機能のこと。誰がどこを直したかを相手が確認できるようにする。",
+      "exampleEn": "Please edit the contract with track changes turned on.",
+      "exampleJa": "変更履歴を有効にした状態で、契約書を編集してください。"
+    },
+    "tracker": {
+      "nuanceJa": "タスクや課題、依頼事項を一覧で追いかけるための表。スプレッドシートで作ることが多い。",
+      "exampleEn": "I've added the new risks to the tracker and assigned owners to each.",
+      "exampleJa": "新しいリスクを管理表に追加し、それぞれに担当者を割り当てました。"
+    },
+    "turn": {
+      "nuanceJa": "コンサル特有の言い方。turn the deck で、受けたコメントを反映した修正版を短時間で作ること。",
+      "exampleEn": "Can you turn the comments and send me a new version by noon?",
+      "exampleJa": "コメントを反映して、正午までに新しい版を送ってもらえますか。"
+    },
+    "waterfall-chart": {
+      "nuanceJa": "開始値から各要因の増減を滝のように並べ、最終値に至る内訳を示す。利益の変動要因の説明によく使う。",
+      "exampleEn": "The waterfall chart shows which factors drove the drop in profit.",
+      "exampleJa": "その増減のグラフで、どの要因が利益の減少をもたらしたかが分かります。"
+    },
+    "whitepaper": {
+      "nuanceJa": "企業や研究機関が特定のテーマの調査結果や見解を公開する文書。見込み客の獲得にも使われる。",
+      "exampleEn": "Our team published a whitepaper on supply chain risks last month.",
+      "exampleJa": "私たちのチームは先月、サプライチェーンのリスクに関する報告書を公開しました。"
+    },
+    "wordsmith": {
+      "nuanceJa": "内容ではなく表現や語句を磨くこと。会議中にやると時間がかかるため「後でやろう」と言われがち。",
+      "exampleEn": "Let's agree on the message now and wordsmith the slide later.",
+      "exampleJa": "メッセージを今決めて、言い回しは後で直しましょう。"
+    },
+    "80-20": {
+      "nuanceJa": "パレートの法則に基づく。完璧を求めず、効果の大きい部分を優先するときに使う。",
+      "exampleEn": "Let's apply the 80/20 rule and fix the top five defects first.",
+      "exampleJa": "重要な少数に絞る考え方で、まず上位5つの不具合を直しましょう。",
+      "related": [
+        "Pareto principle"
+      ]
+    },
+    "as-is-to-be": {
+      "nuanceJa": "現状と理想を並べて、その差（ギャップ）を明らかにするときに使う。業務改革で頻出。",
+      "exampleEn": "Let's map the as-is and to-be processes to identify the gaps.",
+      "exampleJa": "現状と目指す姿の業務プロセスを整理して、差を明らかにしましょう。"
+    },
+    "benchmark": {
+      "nuanceJa": "名詞でも動詞でも使う。自社の位置を客観的に示すために使う。",
+      "exampleEn": "We'll benchmark their IT spend against similar companies.",
+      "exampleJa": "同規模の企業と比べて、IT支出の水準を比較します。"
+    },
+    "best-practice": {
+      "nuanceJa": "業界や他社で成果が出ている手法を指す。そのまま当てはまるとは限らない点に注意。",
+      "exampleEn": "We compared our process against industry best practices.",
+      "exampleJa": "当社の業務プロセスを、業界で実績のあるやり方と比較しました。"
+    },
+    "big-bet": {
+      "nuanceJa": "失敗のリスクを承知で、将来の成長のために大きく資源を投じる施策。",
+      "exampleEn": "The company is making a big bet on electric vehicles this decade.",
+      "exampleJa": "その会社はこの10年、電気自動車に大きく賭けています。"
+    },
+    "blue-ocean": {
+      "nuanceJa": "競合がひしめく red ocean の対義語。新しい価値によって競争そのものを無意味にする市場を指す。",
+      "exampleEn": "Instead of fighting on price, we should look for a blue ocean.",
+      "exampleJa": "価格で戦うのではなく、競争のない新しい市場を探すべきです。"
+    },
+    "boil-the-ocean": {
+      "nuanceJa": "非現実的な作業量になることへの戒めとして、否定形（Don't boil the ocean.）で使う。",
+      "exampleEn": "We don't have time to boil the ocean, so let's focus on three markets.",
+      "exampleJa": "何もかも調べる時間はないので、3つの市場に絞りましょう。"
+    },
+    "burning-platform": {
+      "nuanceJa": "燃える石油掘削台から海に飛び込むしかない状況のたとえ。変革の必要性を訴えるときに使う。",
+      "exampleEn": "Falling sales created a burning platform that finally forced the company to change.",
+      "exampleJa": "売上の減少が危機的な状況を生み、会社はついに変わらざるを得なくなった。"
+    },
+    "buy-in": {
+      "nuanceJa": "単なる承認ではなく、当事者として協力してもらえる状態を指す。get buy-in from の形で使う。",
+      "exampleEn": "We need buy-in from the regional heads before the rollout.",
+      "exampleJa": "展開の前に、地域責任者の納得と支持を得る必要があります。"
+    },
+    "competitive-advantage": {
+      "nuanceJa": "競合より有利に戦える要因。コスト・品質・ブランドなど、何が優位なのかを具体的に示すのが前提。",
+      "exampleEn": "Our local network gives us a clear competitive advantage in rural areas.",
+      "exampleJa": "地域のネットワークが、地方で当社に明確な競争上の優位をもたらしています。"
+    },
+    "core-competency": {
+      "nuanceJa": "他社がまねしにくく、複数の事業に生かせる中核的な能力。単なる「得意なこと」より重い言葉。",
+      "exampleEn": "Logistics is our core competency, so we should not outsource it.",
+      "exampleJa": "物流は当社の中核的な強みなので、外部に委託すべきではありません。"
+    },
+    "cost-takeout": {
+      "nuanceJa": "コンサルでよく使う言い方で、具体的な削減額を「取り出す」イメージ。cost reduction より踏み込んだ響き。",
+      "exampleEn": "The program targets a cost takeout of ten percent within two years.",
+      "exampleJa": "この施策は、2年以内に10%のコスト削減を目標にしています。"
+    },
+    "customer-journey": {
+      "nuanceJa": "認知・検討・購入・利用・継続まで、顧客がたどる過程と各接点での体験。改善点の発見に使う。",
+      "exampleEn": "We mapped the customer journey and found the biggest drop-off at checkout.",
+      "exampleJa": "顧客の体験の流れを整理したところ、最も離脱が多いのは決済の段階でした。"
+    },
+    "disruption": {
+      "nuanceJa": "新技術や新しい事業モデルが、業界の構造や勝者を入れ替えること。動詞の disrupt も多用される。",
+      "exampleEn": "Traditional banks are facing disruption from mobile payment apps.",
+      "exampleJa": "従来の銀行は、モバイル決済アプリによる破壊的な変化に直面しています。"
+    },
+    "due-diligence": {
+      "nuanceJa": "投資や買収の前に、対象の財務・法務・事業の実態を詳しく調べること。DD と略す。",
+      "exampleEn": "The deal is on hold until the due diligence is complete.",
+      "exampleJa": "詳細調査が終わるまで、その取引は保留になっています。"
+    },
+    "economies-of-scale": {
+      "nuanceJa": "生産量が増えるほど1単位あたりのコストが下がる効果。大企業の強みの説明によく使う。",
+      "exampleEn": "Larger players benefit from economies of scale when buying raw materials.",
+      "exampleJa": "大手は原材料の購買で、規模の経済の恩恵を受けています。"
+    },
+    "first-mover-advantage": {
+      "nuanceJa": "最初に市場に参入することで得られる優位。ただし後発が先行者の失敗から学んで勝つ例も多い。",
+      "exampleEn": "Launching early gives us a first-mover advantage in the regional market.",
+      "exampleJa": "早く発売すれば、地域市場で先行者利益を得られます。"
+    },
+    "flywheel": {
+      "nuanceJa": "一度回り始めると勢いが増すはずみ車のたとえ。顧客増→データ増→品質向上→顧客増のような循環を指す。",
+      "exampleEn": "More users bring more data, which improves the service and keeps the flywheel turning.",
+      "exampleJa": "利用者が増えるとデータが増え、サービスが良くなって好循環が回り続けます。"
+    },
+    "go-to-market": {
+      "nuanceJa": "誰に・どの販路で・どんな価格と訴求で売るかをまとめた計画。GTM と略す。",
+      "exampleEn": "We need a clear go-to-market plan before the product launch in April.",
+      "exampleJa": "4月の製品発売の前に、明確な市場投入の計画が必要です。"
+    },
+    "headwinds": {
+      "nuanceJa": "業績の足を引っ張る外部環境の要因。反対は tailwinds（追い風）。決算説明でよく聞く。",
+      "exampleEn": "Rising interest rates and weak demand are major headwinds for the industry.",
+      "exampleJa": "金利の上昇と需要の弱さが、業界にとって大きな逆風になっています。"
+    },
+    "hypothesis-driven": {
+      "nuanceJa": "網羅的に調べるのではなく、先に答えの仮説を置いて必要な分析に絞る進め方。",
+      "exampleEn": "We take a hypothesis-driven approach to avoid unnecessary analysis.",
+      "exampleJa": "不要な分析を避けるため、仮説を立てて検証する進め方を取ります。"
+    },
+    "inflection-point": {
+      "nuanceJa": "数学の変曲点から。成長や市場の流れが大きく変わる時点を指す。",
+      "exampleEn": "Many analysts believe the industry reached an inflection point this year.",
+      "exampleJa": "多くのアナリストは、業界が今年転換点を迎えたと考えています。"
+    },
+    "issue-tree": {
+      "nuanceJa": "大きな問いを、漏れなくダブりなく小さな論点に分けて整理したもの。仮説検証の出発点になる。",
+      "exampleEn": "Start with an issue tree before you collect any data.",
+      "exampleJa": "データを集める前に、まず論点を木の形に分解してください。"
+    },
+    "kpi": {
+      "nuanceJa": "key performance indicator の略。目標の達成度を測る数値。測りやすさより、目的に合っているかが重要。",
+      "exampleEn": "Customer retention is the main KPI for the new loyalty program.",
+      "exampleJa": "顧客の継続率が、新しい会員制度の主な評価指標です。"
+    },
+    "land-and-expand": {
+      "nuanceJa": "まず一部門に小さく導入し、成果を見せて全社へ拡大する営業戦略。SaaS企業でよく使う。",
+      "exampleEn": "Our sales team follows a land and expand approach with large enterprises.",
+      "exampleJa": "当社の営業チームは、大企業に対して小さく導入してから広げる手法をとっています。"
+    },
+    "low-hanging-fruit": {
+      "nuanceJa": "手の届く低い枝の果実のように、簡単に取れる成果を指す。最初に着手する対象として使う。",
+      "exampleEn": "Automating the monthly report is clearly low-hanging fruit.",
+      "exampleJa": "月次レポートの自動化は、明らかにすぐ成果が出る施策です。"
+    },
+    "market-share": {
+      "nuanceJa": "市場全体の売上や数量に占める自社の割合。シェアを伸ばすことと利益を伸ばすことは別の問題。",
+      "exampleEn": "We gained two points of market share despite the price increase.",
+      "exampleJa": "値上げにもかかわらず、市場占有率を2ポイント伸ばしました。"
+    },
+    "mece": {
+      "nuanceJa": "論点や選択肢を整理するときの基本原則。発音は「ミーシー」。",
+      "exampleEn": "Please make sure the options on this slide are MECE.",
+      "exampleJa": "このスライドの選択肢が、漏れなく重複なく整理されているか確認してください。"
+    },
+    "moat": {
+      "nuanceJa": "城を囲む堀のたとえ。競合が簡単に追いつけない持続的な強みを指す。投資家がよく使う。",
+      "exampleEn": "Their customer data is a moat that new entrants cannot easily cross.",
+      "exampleJa": "彼らの顧客データは、新規参入者が簡単には越えられない参入障壁です。"
+    },
+    "move-the-needle": {
+      "nuanceJa": "小さな改善ではなく、指標を動かすほどの影響があるかを問うときに使う。否定形でもよく使う。",
+      "exampleEn": "These small tweaks won't move the needle on customer retention.",
+      "exampleJa": "こうした小さな調整では、顧客の定着率は大きく変わりません。"
+    },
+    "north-star": {
+      "nuanceJa": "北極星のように方向を示す長期目標や最重要指標を指す。north star metric の形でも使う。",
+      "exampleEn": "Customer lifetime value is the north star for this program.",
+      "exampleJa": "このプログラムの最終的な指針は、顧客生涯価値です。"
+    },
+    "okr": {
+      "nuanceJa": "objectives and key results の略。野心的な目標と、その達成を測る数個の成果指標をセットで決める管理手法。",
+      "exampleEn": "Each team sets its OKRs at the start of every quarter.",
+      "exampleJa": "各チームは、四半期の初めに目標と主要な成果を設定します。"
+    },
+    "operating-model": {
+      "nuanceJa": "組織・プロセス・人材・システムが、戦略を実行するためにどう組み合わさるかの全体像。",
+      "exampleEn": "The new strategy requires a different operating model for regional offices.",
+      "exampleJa": "新しい戦略には、地域拠点のこれまでと異なる運営の仕組みが必要です。"
+    },
+    "pain-point": {
+      "nuanceJa": "解決すべき具体的な不満や課題を指す。提案や要件定義の出発点としてよく使う。",
+      "exampleEn": "Manual reconciliation is the biggest pain point for the finance team.",
+      "exampleJa": "手作業の照合が、財務チームにとって最大の困りごとです。"
+    },
+    "pivot": {
+      "nuanceJa": "バスケットボールの軸足から。強みは軸として残しつつ、対象顧客や事業モデルを切り替えること。",
+      "exampleEn": "After weak sales, the startup decided to pivot to corporate customers.",
+      "exampleJa": "販売が不振だったため、その新興企業は法人顧客へと方針を転換しました。"
+    },
+    "quick-win": {
+      "nuanceJa": "変革の初期に信頼を得るため、早く実現できる成果を示すときに使う。",
+      "exampleEn": "Let's start with a few quick wins to build momentum.",
+      "exampleJa": "勢いをつけるため、まずは早く出せる成果から始めましょう。"
+    },
+    "roi": {
+      "nuanceJa": "return on investment の略。投資額に対してどれだけの利益が得られたかの比率。施策の説得に欠かせない。",
+      "exampleEn": "The project paid for itself quickly, with an ROI of over 200 percent.",
+      "exampleJa": "そのプロジェクトはすぐに元が取れ、投資対効果は200%を超えました。"
+    },
+    "root-cause": {
+      "nuanceJa": "表面的な症状ではなく、元にある原因を指す。root cause analysis の形でよく使う。",
+      "exampleEn": "We need to find the root cause before proposing any fixes.",
+      "exampleJa": "対策を提案する前に、根本原因を突き止める必要があります。"
+    },
+    "sacred-cow": {
+      "nuanceJa": "神聖な牛のたとえ。批判や見直しが許されない制度・慣習を指し、改革の場面で使う。",
+      "exampleEn": "The founder's flagship product has become a sacred cow nobody dares to question.",
+      "exampleJa": "創業者の看板商品は、誰も疑問を口にできない聖域になっています。"
+    },
+    "scale-up": {
+      "nuanceJa": "試行で成功した取り組みを全社や他地域に広げること。scale と単独でも使う。",
+      "exampleEn": "If the pilot succeeds, we will scale up the program to all stores.",
+      "exampleJa": "試行がうまくいけば、取り組みを全店舗に広げます。"
+    },
+    "secret-sauce": {
+      "nuanceJa": "店の秘伝のソースのたとえ。他社がまねできない独自のやり方やノウハウを、くだけて言う表現。",
+      "exampleEn": "Their secret sauce is how quickly they turn customer feedback into features.",
+      "exampleJa": "彼らの成功の秘訣は、顧客の声をすばやく機能に反映するところにあります。"
+    },
+    "stakeholder": {
+      "nuanceJa": "プロジェクトや意思決定に影響を与える、または受ける人や組織。社内の関係部署を指すことも多い。",
+      "exampleEn": "Let's interview each key stakeholder before we finalize the plan.",
+      "exampleJa": "計画を確定する前に、主要な利害関係者に一人ずつ話を聞きましょう。"
+    },
+    "swot": {
+      "nuanceJa": "strengths, weaknesses, opportunities, threats の頭文字。基本的な手法だが、そこから打ち手を導かないと意味が薄い。",
+      "exampleEn": "We ran a SWOT analysis to prepare for the strategy workshop.",
+      "exampleJa": "戦略ワークショップの準備として、強み・弱み・機会・脅威の分析を行いました。"
+    },
+    "synergy": {
+      "nuanceJa": "合併や連携で、単独の合計以上の効果が出ること。M&Aで多用されるが、過大に見積もられがちなので注意。",
+      "exampleEn": "The merger is expected to create cost synergies in procurement and logistics.",
+      "exampleJa": "この合併により、調達と物流でコスト面の相乗効果が見込まれています。"
+    },
+    "table-stakes": {
+      "nuanceJa": "ポーカーで卓に着くのに必要な賭け金から。それがあっても差別化にはならない、という含みがある。",
+      "exampleEn": "Fast delivery is table stakes now; it no longer sets us apart.",
+      "exampleJa": "速い配送は今や最低条件で、もはや差別化にはなりません。"
+    },
+    "tam": {
+      "nuanceJa": "total addressable market の略。理論上狙える市場の総額で、投資家への説明に使う。SAM・SOM と段階的に絞り込む。",
+      "exampleEn": "The TAM looks large, but our realistic target is much smaller.",
+      "exampleJa": "最大の市場規模は大きく見えますが、現実的な目標はずっと小さいです。"
+    },
+    "top-line": {
+      "nuanceJa": "損益計算書の一番上の行から。利益を指す bottom line と対で使う。",
+      "exampleEn": "The new pricing helped the top line, but margins are still under pressure.",
+      "exampleJa": "新しい価格設定で売上は伸びましたが、利益率はまだ厳しい状況です。"
+    },
+    "value-chain": {
+      "nuanceJa": "調達から製造・販売・サービスまでの一連の活動。どこで利益や強みが生まれているかの分析に使う。",
+      "exampleEn": "We should map the value chain to see where most costs occur.",
+      "exampleJa": "価値を生む活動のつながりを整理して、コストの大半がどこで発生しているかを確認すべきです。"
+    },
+    "value-proposition": {
+      "nuanceJa": "なぜ顧客が他ではなくそれを選ぶのかを、一言で表すもの。",
+      "exampleEn": "Our value proposition is faster insights at a lower cost.",
+      "exampleJa": "私たちの提供価値は、より低いコストで速く示唆を得られることです。"
+    },
+    "white-space": {
+      "nuanceJa": "既存の製品やサービスが満たしていない需要の領域。新規事業の検討でよく使う。",
+      "exampleEn": "The analysis revealed white space in services for small clinics.",
+      "exampleJa": "分析により、小規模な診療所向けのサービスに市場の空白があることが分かりました。"
+    },
+    "at-risk": {
+      "nuanceJa": "状況報告で、順調（on track）と遅延の間の注意信号として使う。",
+      "exampleEn": "I'm reporting the data migration as at risk for the March deadline.",
+      "exampleJa": "データ移行は、3月の期限に間に合わないおそれがあると報告します。"
+    },
+    "backlog": {
+      "nuanceJa": "やるべきだがまだ手を付けていない作業や要望のたまり。アジャイル開発では優先順位付きの一覧を指す。",
+      "exampleEn": "We have a long backlog of requests from the sales team.",
+      "exampleJa": "営業チームからの依頼が、未着手のまま大量にたまっています。"
+    },
+    "bandwidth": {
+      "nuanceJa": "本来は通信の帯域幅の意味。人の作業キャパシティを指すときに使う。",
+      "exampleEn": "I don't have the bandwidth to take on another workstream this month.",
+      "exampleJa": "今月は、もう一つ作業領域を引き受ける余力がありません。",
+      "related": [
+        "capacity"
+      ]
+    },
+    "baseline": {
+      "nuanceJa": "進捗や効果を測るための、当初の計画や現状の数値。変更するには正式な承認が必要なことが多い。",
+      "exampleEn": "We are three weeks behind the baseline plan approved in January.",
+      "exampleJa": "1月に承認された当初の計画から3週間遅れています。"
+    },
+    "behind-schedule": {
+      "nuanceJa": "進捗が計画に対して遅れている状態。どれだけ遅れているかと挽回策を添えて報告するのが基本。",
+      "exampleEn": "Testing is two weeks behind schedule because of the late data delivery.",
+      "exampleJa": "データの受け渡しが遅れたため、テストは予定より2週間遅れています。"
+    },
+    "blocker": {
+      "nuanceJa": "自力では解消できず、誰かの対応が必要な問題を指す。朝会で報告することが多い。",
+      "exampleEn": "The missing API access is a blocker for the integration team.",
+      "exampleJa": "APIのアクセス権がないことが、連携チームの作業を止めています。",
+      "related": [
+        "impediment"
+      ]
+    },
+    "buffer": {
+      "nuanceJa": "計画に意図的に持たせる余白を指す。",
+      "exampleEn": "Let's build a one-week buffer into the testing phase.",
+      "exampleJa": "テスト工程に、1週間の余裕を持たせましょう。"
+    },
+    "burn-rate": {
+      "nuanceJa": "予算や資金が減っていく速さ。スタートアップでは毎月の資金の流出額を指す。",
+      "exampleEn": "At the current burn rate, we will exceed the budget by May.",
+      "exampleJa": "今の予算の消化ペースだと、5月には予算を超えてしまいます。"
+    },
+    "change-request": {
+      "nuanceJa": "合意済みの範囲・スケジュール・費用を変えるための正式な依頼。影響を評価してから承認する。",
+      "exampleEn": "Please submit a change request if the client wants the new feature.",
+      "exampleJa": "クライアントが新機能を望むなら、変更要求を出してください。"
+    },
+    "cob": {
+      "nuanceJa": "close of business の略。EOD とほぼ同じだが、より正式で金融業界などでよく使う。",
+      "exampleEn": "Please confirm whether you can attend the workshop by COB Thursday.",
+      "exampleJa": "ワークショップに参加できるかどうか、木曜日の終業時までにご連絡ください。"
+    },
+    "critical-path": {
+      "nuanceJa": "余裕のない作業の連なりを指す。ここが遅れると全体の期限に直結する。",
+      "exampleEn": "Vendor selection is on the critical path for the go-live date.",
+      "exampleJa": "ベンダー選定は、本番開始日を左右する工程に入っています。"
+    },
+    "crunch-time": {
+      "nuanceJa": "締め切り直前で作業が集中し、忙しさが最も高まる時期。",
+      "exampleEn": "It's crunch time, so please keep meetings to a minimum this week.",
+      "exampleJa": "追い込みの時期なので、今週は会議を最小限にしてください。"
+    },
+    "deadline": {
+      "nuanceJa": "守るべき期限。hard deadline（動かせない期限）と soft deadline（目安）を区別して使うこともある。",
+      "exampleEn": "The deadline for the final report is next Friday at noon.",
+      "exampleJa": "最終報告書の締め切りは、来週金曜日の正午です。"
+    },
+    "dependency": {
+      "nuanceJa": "ある作業が、別の作業や他チームの成果を待つ必要がある状態を指す。",
+      "exampleEn": "The reporting module has a dependency on the new data model.",
+      "exampleJa": "レポート機能は、新しいデータモデルの完成が前提になっています。"
+    },
+    "descope": {
+      "nuanceJa": "期限や予算を守るため、予定していた機能や作業を対象外にすること。関係者の合意が必要。",
+      "exampleEn": "We may need to descope the reporting module to meet the deadline.",
+      "exampleJa": "締め切りを守るため、レポート機能を範囲から外す必要があるかもしれません。"
+    },
+    "eod": {
+      "nuanceJa": "end of day の略。その日の業務終了時までという意味で、期限を伝えるときに使う。相手のタイムゾーンに注意。",
+      "exampleEn": "Can you send me the updated numbers by EOD?",
+      "exampleJa": "今日中に、更新した数字を送ってもらえますか。"
+    },
+    "eta": {
+      "nuanceJa": "元は到着予定時刻の略。作業の完了見込みを聞くときに気軽に使う。",
+      "exampleEn": "What's the ETA on the revised revenue forecast?",
+      "exampleJa": "修正版の売上予測は、いつごろできそうですか。"
+    },
+    "fire-drill": {
+      "nuanceJa": "本来は避難訓練。突然の依頼で全員が慌てて対応する事態を指し、「本当は急ぐ必要がなかった」という不満を含むことが多い。",
+      "exampleEn": "The last-minute board request turned into another fire drill for the team.",
+      "exampleJa": "直前になって取締役会から依頼が来て、チームはまた急な対応に追われた。"
+    },
+    "gating-item": {
+      "nuanceJa": "それが終わらないと次の工程に進めない作業や条件。優先して片付ける必要がある。",
+      "exampleEn": "Security approval is the gating item for the production launch.",
+      "exampleJa": "セキュリティの承認が、本番公開に進むための前提条件です。"
+    },
+    "go-live": {
+      "nuanceJa": "新しいシステムや業務が実際に使われ始めること。名詞は go-live、動詞は go live と書く。",
+      "exampleEn": "The go-live date has been moved to the first week of July.",
+      "exampleJa": "本番稼働の日は、7月の第1週に変更されました。"
+    },
+    "handoff": {
+      "nuanceJa": "担当や作業を次の人・チームに渡すこと。handover とも言う。漏れが起きやすい場面。",
+      "exampleEn": "Let's schedule a handoff session before you go on leave.",
+      "exampleJa": "休暇に入る前に、引き継ぎの時間を設けましょう。"
+    },
+    "hypercare": {
+      "nuanceJa": "システムの本番稼働直後、問題に素早く対応するため通常より手厚い体制を敷く期間。",
+      "exampleEn": "The project team will provide hypercare for four weeks after launch.",
+      "exampleJa": "プロジェクトチームは稼働後4週間、手厚い支援を行います。"
+    },
+    "kanban": {
+      "nuanceJa": "日本語の「看板」由来。未着手・作業中・完了などの列にカードを並べて進捗を見える化する手法。",
+      "exampleEn": "We track every task on a kanban board with three columns.",
+      "exampleJa": "すべての作業を、3つの列に分けた進捗ボードで管理しています。"
+    },
+    "kickoff": {
+      "nuanceJa": "目的、体制、進め方を関係者全員で確認する場。kickoff meeting とも言う。",
+      "exampleEn": "The kickoff with the client is scheduled for next Monday.",
+      "exampleJa": "クライアントとの立ち上げ会議は、来週月曜の予定です。"
+    },
+    "lessons-learned": {
+      "nuanceJa": "プロジェクトの終了時などに、良かった点・反省点を次に生かすためにまとめたもの。",
+      "exampleEn": "Let's document the lessons learned before the team moves on.",
+      "exampleJa": "チームが次の仕事に移る前に、教訓を文書にまとめましょう。"
+    },
+    "milestone": {
+      "nuanceJa": "進捗を確認する区切りとなる時点や成果を指す。",
+      "exampleEn": "We hit our first milestone when the prototype was approved.",
+      "exampleJa": "試作品が承認され、最初の節目を達成しました。"
+    },
+    "on-track": {
+      "nuanceJa": "計画どおり順調であること。進捗報告の定番表現で、反対は off track。",
+      "exampleEn": "All major tasks are on track for the March release.",
+      "exampleJa": "主要な作業はすべて、3月のリリースに向けて予定どおり進んでいます。"
+    },
+    "overallocated": {
+      "nuanceJa": "担当者に処理能力を超える量の仕事が割り当てられている状態。計画ツールで警告が出る用語でもある。",
+      "exampleEn": "Our lead designer is overallocated across three projects this month.",
+      "exampleJa": "主任デザイナーは今月、3つのプロジェクトで仕事を抱えすぎています。"
+    },
+    "phase-gate": {
+      "nuanceJa": "次の段階に進んでよいかを、決められた基準で審査する関門。stage gate とも言う。",
+      "exampleEn": "The project must pass the phase gate review before design can start.",
+      "exampleJa": "設計を始める前に、フェーズの移行判定を通過する必要があります。"
+    },
+    "pmo": {
+      "nuanceJa": "project management office の略。進捗や課題の取りまとめ、報告資料の作成などでプロジェクトを支える役割。",
+      "exampleEn": "The PMO collects weekly updates from each team lead.",
+      "exampleJa": "プロジェクト管理の事務局が、各チームのリーダーから毎週報告を集めます。"
+    },
+    "raci": {
+      "nuanceJa": "実行責任・説明責任・相談先・報告先の4つで、誰が何を担うかを整理する。",
+      "exampleEn": "Let's draft a RACI so everyone knows who approves what.",
+      "exampleJa": "誰が何を承認するか分かるように、責任分担表を作りましょう。"
+    },
+    "rag-status": {
+      "nuanceJa": "red, amber, green の頭文字で、信号の色で進捗の健全性を示す。黄（amber）は「注意」を意味する。",
+      "exampleEn": "Two workstreams moved from green to amber in this week's RAG status.",
+      "exampleJa": "今週の信号の色による評価で、2つの作業領域が緑から黄に変わりました。"
+    },
+    "raid-log": {
+      "nuanceJa": "risks, assumptions, issues, dependencies の頭文字。プロジェクトの懸念事項をまとめて管理する表。",
+      "exampleEn": "Please add the vendor delay to the RAID log as a new issue.",
+      "exampleJa": "ベンダーの遅れを、新しい課題として管理表に追加してください。"
+    },
+    "ramp-up": {
+      "nuanceJa": "人員や作業量を徐々に増やして本格稼働に近づけること。新メンバーが仕事に慣れる意味でも使う。",
+      "exampleEn": "We will ramp up the team to ten people by next month.",
+      "exampleJa": "来月までにチームを10人体制に増やします。"
+    },
+    "resource": {
+      "nuanceJa": "プロジェクトに割り当てる人員を指す言い方。人をモノのように扱う響きがあるため、本人の前では避けることもある。",
+      "exampleEn": "We need one more resource with data migration experience for testing.",
+      "exampleJa": "テストに、データ移行の経験がある要員がもう1人必要です。"
+    },
+    "retro": {
+      "nuanceJa": "retrospective の略。良かった点と改善点を話し合う。",
+      "exampleEn": "Let's discuss the deployment delays in Friday's retro.",
+      "exampleJa": "デプロイの遅れについては、金曜の振り返り会で話しましょう。"
+    },
+    "roll-off": {
+      "nuanceJa": "担当期間を終えてプロジェクトを離れること。コンサル業界でよく使い、反対は roll on。",
+      "exampleEn": "Two consultants will roll off the project after the design phase.",
+      "exampleJa": "設計工程の後、コンサルタント2人がプロジェクトから外れます。"
+    },
+    "scope-creep": {
+      "nuanceJa": "小さな追加要望が積み重なり、予算や期限を圧迫する状態を指す。否定的な意味で使う。",
+      "exampleEn": "We need a change request process to prevent scope creep.",
+      "exampleJa": "作業範囲がなし崩しに広がるのを防ぐため、変更依頼の手続きが必要です。"
+    },
+    "slack": {
+      "nuanceJa": "その作業を遅らせても全体の完了日に影響しない余裕期間。float とも言う。",
+      "exampleEn": "This task has two days of slack, so it is not on the critical path.",
+      "exampleJa": "この作業には2日の余裕があるので、全体の日程を左右する経路には入っていません。"
+    },
+    "slip": {
+      "nuanceJa": "期限や工程が遅れることを控えめに言う表現。The date slipped. のように使う。",
+      "exampleEn": "The launch could slip by two weeks if testing runs long.",
+      "exampleJa": "テストが長引けば、リリースが2週間ずれる可能性があります。"
+    },
+    "sprint": {
+      "nuanceJa": "アジャイル開発で、1〜4週間ごとに計画・実装・振り返りを行う期間を指す。",
+      "exampleEn": "We'll tackle the login issues in the next sprint.",
+      "exampleJa": "ログインの問題は、次の開発期間で対応します。"
+    },
+    "staffing": {
+      "nuanceJa": "どの人をどの作業や案件に充てるかの計画・調整。コンサル会社では案件へのアサインを指す。",
+      "exampleEn": "Staffing for the new project will be confirmed by the end of the week.",
+      "exampleJa": "新しいプロジェクトの要員配置は、今週末までに確定します。"
+    },
+    "status-update": {
+      "nuanceJa": "関係者に現状・課題・次の予定を共有する定期的な報告。週次で行うことが多い。",
+      "exampleEn": "Please send a short status update to the client every Friday.",
+      "exampleJa": "毎週金曜日に、クライアントへ短い進捗報告を送ってください。"
+    },
+    "swim-lane": {
+      "nuanceJa": "業務フロー図で、部署や担当者ごとに区切った帯。誰がどの作業をするかが一目で分かる。",
+      "exampleEn": "Add a separate swim lane for the finance team in the process map.",
+      "exampleJa": "業務フロー図に、経理チーム用の行を別に追加してください。"
+    },
+    "timeline": {
+      "nuanceJa": "作業や成果物の時間軸での計画。\"What's the timeline?\" は「いつまでに？」を聞く定番表現。",
+      "exampleEn": "The client asked us to shorten the timeline by two weeks.",
+      "exampleJa": "クライアントから、スケジュールを2週間短縮するよう求められました。"
+    },
+    "turnaround": {
+      "nuanceJa": "turnaround time とも言う。quick turnaround は「急ぎの対応」の意味でよく使う。",
+      "exampleEn": "Sorry for the quick turnaround, but could you review this by tomorrow?",
+      "exampleJa": "急ぎで申し訳ないのですが、明日までに確認してもらえますか。"
+    },
+    "velocity": {
+      "nuanceJa": "アジャイル開発で、1回のスプリントにチームがこなせる作業量。計画の目安に使い、他チームとの比較には使わない。",
+      "exampleEn": "Our velocity dropped this sprint because two members were on leave.",
+      "exampleJa": "2人が休暇中だったため、今回のスプリントではチームの作業ペースが落ちました。"
+    },
+    "wbs": {
+      "nuanceJa": "work breakdown structure の略。成果物を作るための作業を、階層的に細かく分けて一覧にしたもの。",
+      "exampleEn": "Break the testing phase down further in the WBS so we can estimate it.",
+      "exampleJa": "見積もりができるよう、作業分解構成図でテスト工程をさらに細かく分けてください。"
+    },
+    "workplan": {
+      "nuanceJa": "誰が・いつまでに・何をするかを具体的にまとめた計画。プロジェクト開始時に作成する。",
+      "exampleEn": "I'll share a draft workplan with tasks and owners by Monday.",
+      "exampleJa": "月曜日までに、作業と担当者を記した作業計画の案を共有します。"
+    },
+    "workstream": {
+      "nuanceJa": "大きなプロジェクトをテーマごとに分けた作業のまとまりを指す。担当チームが付くことが多い。",
+      "exampleEn": "She leads the data migration workstream for the program.",
+      "exampleJa": "彼女は、このプログラムのデータ移行の作業領域を率いています。"
+    },
+    "agree-to-disagree": {
+      "nuanceJa": "これ以上議論しても一致しないと認め、対立を避けて話を終える表現。",
+      "exampleEn": "We couldn't reach a conclusion, so we agreed to disagree on pricing.",
+      "exampleJa": "結論が出なかったので、価格については意見の違いを認めて話を終えました。"
+    },
+    "air-cover": {
+      "nuanceJa": "元は軍事用語で上空からの援護。上司や役員が反発や批判から守ってくれることを指す。",
+      "exampleEn": "We need air cover from the CEO to push through these changes.",
+      "exampleJa": "これらの変更を押し通すには、社長の後ろ盾が必要です。"
+    },
+    "asap": {
+      "nuanceJa": "as soon as possible の略。多用すると高圧的に響くため、具体的な期限を示す方が親切。",
+      "exampleEn": "Could you send me the signed contract ASAP?",
+      "exampleJa": "署名済みの契約書を、できるだけ早く送ってもらえますか。"
+    },
+    "blunt": {
+      "nuanceJa": "言葉を飾らずはっきり言う様子。率直さとして評価されることも、失礼と受け取られることもある。",
+      "exampleEn": "To put it bluntly, the current proposal will not get approved.",
+      "exampleJa": "遠慮なく言うと、今の提案では承認されないでしょう。"
+    },
+    "bounce-ideas-off": {
+      "nuanceJa": "考えを整理するために、相手に気軽に意見を聞くこと。壁打ちのイメージ。",
+      "exampleEn": "Do you have a minute? I'd like to bounce some ideas off you.",
+      "exampleJa": "少しお時間ありますか。いくつか考えをぶつけて、意見をもらいたいのですが。"
+    },
+    "bump": {
+      "nuanceJa": "返事のないメールに短く返信し、相手の受信箱の上に再び表示させること。「Bumping this up」の形でも使う。",
+      "exampleEn": "I'll bump the thread tomorrow if I still haven't heard back.",
+      "exampleJa": "明日になっても返事がなければ、そのメールをもう一度送って目立たせます。"
+    },
+    "cc": {
+      "nuanceJa": "carbon copy の略。動詞としても使い、\"I'll cc you\" は「あなたも宛先に入れておく」。直接の対応者ではないことも示す。",
+      "exampleEn": "Please cc my manager when you reply to the client.",
+      "exampleJa": "クライアントに返信するときは、私の上司にも写しを送ってください。"
+    },
+    "concur": {
+      "nuanceJa": "agree より改まった言い方。会議や文書で正式に賛成を示すときに使う。",
+      "exampleEn": "I concur with the recommendation to delay the launch by one month.",
+      "exampleJa": "発売を1か月延期するという提言に同意します。"
+    },
+    "consensus": {
+      "nuanceJa": "多数決ではなく、全員が受け入れられる結論を指す。build consensus の形でよく使う。",
+      "exampleEn": "It took two workshops to build consensus on the data definitions.",
+      "exampleJa": "データ定義について全員の合意を得るのに、2回のワークショップがかかりました。"
+    },
+    "correct-me-if-im-wrong": {
+      "nuanceJa": "自分の理解を確認するときの謙虚な前置き。断定を避けつつ意見や疑問を言える。",
+      "exampleEn": "Correct me if I'm wrong, but wasn't the launch planned for June?",
+      "exampleJa": "間違っていたら訂正してほしいのですが、発売は6月の予定ではありませんでしたか。"
+    },
+    "devils-advocate": {
+      "nuanceJa": "議論を深めるため、わざと反論役を引き受けるときに使う（play devil's advocate）。",
+      "exampleEn": "Let me play devil's advocate: what if adoption is slower than expected?",
+      "exampleJa": "あえて反対の立場から言うと、利用が想定より遅れたらどうしますか。"
+    },
+    "diplomatic": {
+      "nuanceJa": "相手の気持ちに配慮して、対立を避ける言い方や振る舞い。blunt と対照的。",
+      "exampleEn": "The manager gave a diplomatic answer that kept both departments satisfied.",
+      "exampleJa": "その部長は、両部門の顔を立てる角の立たない答え方をした。"
+    },
+    "disagree-and-commit": {
+      "nuanceJa": "議論を尽くした後は、自分の意見と違っても決定を実行するという考え方。",
+      "exampleEn": "I had concerns, but I'll disagree and commit to the team's decision.",
+      "exampleJa": "懸念はありましたが、チームの決定に従って全力で取り組みます。"
+    },
+    "elevator-pitch": {
+      "nuanceJa": "エレベーターに乗っている30秒ほどで、相手に要点を伝えられるようにまとめた説明。",
+      "exampleEn": "Every consultant should have an elevator pitch for their current project.",
+      "exampleJa": "コンサルタントは誰でも、担当プロジェクトを短時間で説明できるようにしておくべきです。"
+    },
+    "escalate": {
+      "nuanceJa": "自分たちで解決できない問題を、上の役職者に上げること。必要な手順として前向きに使う。",
+      "exampleEn": "If we can't resolve this by Friday, we'll escalate it to the sponsor.",
+      "exampleJa": "金曜までに解決できなければ、スポンサーに判断を仰ぎます。"
+    },
+    "fair-point": {
+      "nuanceJa": "相手の意見の正しさを認める表現。\"That's a fair point, but...\" と反論の前置きにもよく使う。",
+      "exampleEn": "That's a fair point, but we still need to meet the deadline.",
+      "exampleJa": "もっともな指摘ですが、それでも締め切りは守る必要があります。"
+    },
+    "final-say": {
+      "nuanceJa": "意見が割れたときに最終的に決める権限。have the final say の形で使う。",
+      "exampleEn": "The product owner has the final say on which features ship first.",
+      "exampleJa": "どの機能を先に出すかは、プロダクトオーナーに最終決定権があります。"
+    },
+    "flag": {
+      "nuanceJa": "問題やリスクを関係者に知らせるときに使う。Thanks for flagging. は定番の返し。",
+      "exampleEn": "I want to flag a potential privacy issue with this approach.",
+      "exampleJa": "このやり方には個人情報保護の問題がありそうだと、指摘しておきます。"
+    },
+    "for-visibility": {
+      "nuanceJa": "対応は求めず、状況を知っておいてほしいときに使う。メールの冒頭でよく使う。",
+      "exampleEn": "I'm adding the delivery lead to this thread for visibility.",
+      "exampleJa": "共有のため、デリバリーリードをこのメールに加えます。"
+    },
+    "fyi": {
+      "nuanceJa": "for your information の略。返信や対応は不要で、情報共有だけが目的であることを示す。",
+      "exampleEn": "FYI, the client meeting has been moved to Thursday afternoon.",
+      "exampleJa": "ご参考まで、クライアントとの会議は木曜日の午後に変更になりました。"
+    },
+    "gentle-reminder": {
+      "nuanceJa": "角を立てずに期限や返信を催促するときの前置き。メールの件名にもよく使う。",
+      "exampleEn": "Just a gentle reminder that your timesheet is due today.",
+      "exampleJa": "念のため、本日が勤務表の提出期限ですのでお知らせします。"
+    },
+    "go-no-go": {
+      "nuanceJa": "本番移行などの節目で、進めるかどうかを決める会議や判断基準を指す。",
+      "exampleEn": "The go/no-go meeting for the cutover is on Thursday.",
+      "exampleJa": "本番切り替えを進めるか判断する会議は、木曜です。"
+    },
+    "green-light": {
+      "nuanceJa": "信号の青から来た表現。get the green light（許可が出る）の形でよく使う。",
+      "exampleEn": "Leadership gave us the green light to start the pilot.",
+      "exampleJa": "経営陣から、パイロット開始の許可が出ました。"
+    },
+    "gut-check": {
+      "nuanceJa": "データより感覚に基づく確認を指す。「直感的にどう思う？」と意見を求めるときに使う。",
+      "exampleEn": "Can I get a quick gut check on this pricing before the meeting?",
+      "exampleJa": "会議の前に、この価格設定が直感的にどうか意見をもらえますか。"
+    },
+    "heads-up": {
+      "nuanceJa": "前もって軽く知らせておくときに使う。Just a heads-up, ... の形が定番。",
+      "exampleEn": "Thanks for the heads-up about the schema change.",
+      "exampleJa": "スキーマ変更について、事前に知らせてくれてありがとうございます。"
+    },
+    "just-checking-in": {
+      "nuanceJa": "返事が来ない相手への柔らかい催促。進捗を確かめる軽い連絡にも使う。",
+      "exampleEn": "Just checking in to see if you had a chance to review the draft.",
+      "exampleJa": "その後いかがでしょうか。草案をご確認いただけたかと思いご連絡しました。"
+    },
+    "keep-me-honest": {
+      "nuanceJa": "自分の説明に誤りや誇張があれば遠慮なく正してほしいと、周りに頼む表現。当事者が同席する場でよく使う。",
+      "exampleEn": "I'll summarize the history, and you keep me honest if I miss anything.",
+      "exampleJa": "経緯をまとめますので、抜けや誤りがあれば指摘してください。"
+    },
+    "level-with": {
+      "nuanceJa": "隠し事をせず本音を話すこと。\"Let me level with you\" は悪い知らせの前置きによく使う。",
+      "exampleEn": "Let me level with you: the project is unlikely to finish on time.",
+      "exampleJa": "率直に言いますが、このプロジェクトは期限内に終わりそうにありません。"
+    },
+    "make-a-call": {
+      "nuanceJa": "情報が十分でなくても決めるべきときに使う。「電話をかける」の意味と混同しやすい。",
+      "exampleEn": "We can't wait for more data; we need to make a call today.",
+      "exampleJa": "これ以上データを待てないので、今日判断を下す必要があります。"
+    },
+    "manage-expectations": {
+      "nuanceJa": "相手が過大な期待を持たないよう、できること・できないことを事前に伝えておくこと。",
+      "exampleEn": "We need to manage expectations about what the pilot can deliver.",
+      "exampleJa": "試行で何が実現できるかについて、期待値を調整しておく必要があります。"
+    },
+    "noted": {
+      "nuanceJa": "内容を受け取ったという短い返事。そっけなく聞こえることもあるので、丁寧にするなら \"Noted, thank you.\" などとする。",
+      "exampleEn": "Noted, thanks for the heads-up; I'll update the schedule accordingly.",
+      "exampleJa": "承知しました。事前に教えていただきありがとうございます。スケジュールをそれに合わせて更新します。"
+    },
+    "off-the-record": {
+      "nuanceJa": "公式な発言や記録に残さない前提で話すこと。メールなど記録に残る場では使わない方がよい。",
+      "exampleEn": "Off the record, the client is not happy with the other vendor.",
+      "exampleJa": "ここだけの話、クライアントはもう一社のベンダーに不満を持っています。"
+    },
+    "overrule": {
+      "nuanceJa": "上位の立場の人が、下の人の判断や異議を退けること。",
+      "exampleEn": "The director overruled the team and approved the original design.",
+      "exampleJa": "部長はチームの判断を覆し、当初の設計を承認しました。"
+    },
+    "per-my-last-email": {
+      "nuanceJa": "表面上は丁寧だが、「前にも書きましたよね」といういら立ちを含む定番表現。使うときは相手との関係に注意。",
+      "exampleEn": "Per my last email, the report is due on Friday, not Monday.",
+      "exampleJa": "前のメールでお伝えしたとおり、報告書の期限は月曜ではなく金曜です。"
+    },
+    "point-taken": {
+      "nuanceJa": "相手の指摘を受け入れたことを示す短い返し。全面的な同意ではない場合もある。",
+      "exampleEn": "Point taken; we'll add more detail on the risks in the next draft.",
+      "exampleJa": "おっしゃることは分かりました。次の版でリスクについて詳しく書き足します。"
+    },
+    "pre-wire": {
+      "nuanceJa": "重要な会議の前に、主要な参加者に個別に内容を説明して支持を取り付けておくこと。コンサルでよく使う。",
+      "exampleEn": "Let's pre-wire the proposal with the CFO before the board meeting.",
+      "exampleJa": "取締役会の前に、財務責任者にその提案を根回ししておきましょう。"
+    },
+    "push-back": {
+      "nuanceJa": "相手の提案や依頼に反対意見を示すこと。必ずしも敵対的ではなく、建設的な反論にも使う。",
+      "exampleEn": "The client pushed back on the timeline, so we need a new plan.",
+      "exampleJa": "クライアントがスケジュールに異論を唱えたので、新しい計画が必要です。"
+    },
+    "radio-silence": {
+      "nuanceJa": "無線の交信停止から。相手から何の反応もない状態を、やや皮肉を込めて言う。",
+      "exampleEn": "We sent the proposal two weeks ago, but it's been radio silence since.",
+      "exampleJa": "2週間前に提案を送りましたが、それ以来連絡が途絶えています。"
+    },
+    "read-the-room": {
+      "nuanceJa": "参加者の反応や雰囲気を察して、話し方や内容を変えること。",
+      "exampleEn": "Read the room before you bring up the budget cuts.",
+      "exampleJa": "予算削減の話を出す前に、場の空気を読んでください。"
+    },
+    "reply-all": {
+      "nuanceJa": "受信者全員に返信すること。不要な人まで巻き込むと迷惑がられるので、使いどころに注意。",
+      "exampleEn": "Please don't reply all; just send your answer to me.",
+      "exampleJa": "全員に返信せず、私にだけ回答を送ってください。"
+    },
+    "run-it-by": {
+      "nuanceJa": "決める前に相手の意見や了承を得るため、案を見せたり説明したりすること。",
+      "exampleEn": "Let me run it by my manager before we commit to the date.",
+      "exampleJa": "日程を確約する前に、上司に見せて意見を聞かせてください。"
+    },
+    "sanity-check": {
+      "nuanceJa": "細かい検証ではなく、常識的に見ておかしくないかを確かめる。依頼するときに気軽に使う。",
+      "exampleEn": "Could you sanity check these numbers before I send them?",
+      "exampleJa": "送る前に、この数字がおかしくないか確認してもらえますか。"
+    },
+    "sign-off": {
+      "nuanceJa": "次の工程に進むための最終的な承認を指す。名詞（get sign-off）でも使う。",
+      "exampleEn": "We need the CFO to sign off on the budget before kickoff.",
+      "exampleJa": "キックオフの前に、CFOに予算を正式承認してもらう必要があります。"
+    },
+    "talking-past-each-other": {
+      "nuanceJa": "互いに別のことを前提に話していて、議論が平行線になっている状態。",
+      "exampleEn": "I think we're talking past each other; let's define the problem first.",
+      "exampleJa": "話がかみ合っていないようです。まず問題を定義しましょう。"
+    },
+    "to-be-fair": {
+      "nuanceJa": "批判の後に相手側の事情を補うときの前置き。一方的にならないよう配慮を示す。",
+      "exampleEn": "To be fair, the team had very little time to prepare.",
+      "exampleJa": "公平を期して言うと、チームには準備の時間がほとんどありませんでした。"
+    },
+    "tone-deaf": {
+      "nuanceJa": "音痴の意味から転じて、相手の状況や感情を理解していない発言や対応を批判する言葉。",
+      "exampleEn": "Announcing bonuses right after the layoffs felt tone-deaf to many employees.",
+      "exampleJa": "人員削減の直後に賞与を発表したことは、多くの社員に無神経だと受け取られた。"
+    },
+    "touch-on": {
+      "nuanceJa": "話題を詳しく扱わず、簡単に言及すること。\"I'll briefly touch on...\" はプレゼンの定番表現。",
+      "exampleEn": "I'll briefly touch on the budget before we move to the timeline.",
+      "exampleJa": "スケジュールの話に移る前に、予算について軽く触れておきます。"
+    },
+    "veto": {
+      "nuanceJa": "提案や決定を一人で却下できる権利。動詞としても使う。",
+      "exampleEn": "The CFO vetoed the plan because the payback period was too long.",
+      "exampleJa": "回収期間が長すぎるため、財務責任者はその計画を却下しました。"
+    },
+    "weigh-in": {
+      "nuanceJa": "専門的な立場から意見を出すよう求めるときに使う（weigh in on）。",
+      "exampleEn": "I'd like the security team to weigh in on this design.",
+      "exampleJa": "この設計について、セキュリティチームにも意見をもらいたいです。"
+    },
+    "with-all-due-respect": {
+      "nuanceJa": "丁寧な前置きだが、続けて強く反対することがほとんど。目上に使うと角が立つこともある。",
+      "exampleEn": "With all due respect, I don't think the data supports that conclusion.",
+      "exampleJa": "お言葉ですが、そのデータからその結論は導けないと思います。"
+    },
+    "ai-readiness": {
+      "nuanceJa": "データ・人材・ルール・システムなど、組織がAIを導入して成果を出す準備がどれだけ整っているか。",
+      "exampleEn": "We assessed the client's AI readiness before recommending any tools.",
+      "exampleJa": "ツールを提案する前に、クライアントのAI活用の準備度を評価しました。"
+    },
+    "ai-washing": {
+      "nuanceJa": "実際にはほとんど使っていないのに、AIを活用しているかのように宣伝すること。「グリーンウォッシュ」をもじった言葉。",
+      "exampleEn": "Investors are becoming more skeptical of AI washing in startup pitches.",
+      "exampleJa": "投資家は、新興企業の売り込みにおけるAI活用の誇張に、より懐疑的になっています。"
+    },
+    "build-vs-buy": {
+      "nuanceJa": "システムを自社で作るか、既製品を買うかの意思決定。費用だけでなく、差別化や保守の観点で比べる。",
+      "exampleEn": "We need a build vs buy analysis before choosing the CRM approach.",
+      "exampleJa": "顧客管理の進め方を決める前に、自社開発か購入かを比較検討する必要があります。"
+    },
+    "cloud-migration": {
+      "nuanceJa": "自社のサーバーで動かしているシステムやデータをクラウドに移すこと。移し方によって費用や効果が大きく変わる。",
+      "exampleEn": "The cloud migration will be completed in three waves over the next year.",
+      "exampleJa": "クラウドへの移行は、来年にかけて3回に分けて完了する予定です。"
+    },
+    "cloud-native": {
+      "nuanceJa": "最初からクラウドの特性（拡張性や自動化）を生かす前提で作られたシステムやアプリ。",
+      "exampleEn": "The new platform is cloud-native, so it scales automatically with demand.",
+      "exampleJa": "新しい基盤はクラウド前提で作られているので、需要に応じて自動的に拡張されます。"
+    },
+    "data-driven": {
+      "nuanceJa": "勘や経験ではなく、データの分析結果をもとに判断する様子。",
+      "exampleEn": "We want to move toward more data-driven decisions in marketing.",
+      "exampleJa": "マーケティングでは、もっとデータに基づいて判断するようにしたいと考えています。"
+    },
+    "data-governance": {
+      "nuanceJa": "データの品質・権限・責任者などを定め、組織として正しく扱うための仕組み。",
+      "exampleEn": "Without data governance, each department defines customers differently.",
+      "exampleJa": "データ管理のルールがないと、部署ごとに顧客の定義がばらばらになります。"
+    },
+    "data-lake": {
+      "nuanceJa": "加工前の様々な形式のデータを、そのまま大量に保存しておく仕組み。管理しないと使えなくなる。",
+      "exampleEn": "All sensor logs are stored in the data lake before any processing.",
+      "exampleJa": "センサーのログは、加工する前にすべて生データの保管場所に保存されます。"
+    },
+    "data-literacy": {
+      "nuanceJa": "データを正しく理解し、判断に生かす能力。専門家だけでなく全社員に求められるようになっている。",
+      "exampleEn": "We are running training to improve data literacy across the company.",
+      "exampleJa": "全社のデータを読み解く力を高めるため、研修を実施しています。"
+    },
+    "data-pipeline": {
+      "nuanceJa": "データを元のシステムから分析基盤まで、自動で流す仕組みを指す。",
+      "exampleEn": "The dashboard is empty because the data pipeline failed overnight.",
+      "exampleJa": "夜間にデータ処理の流れが止まったため、ダッシュボードが空になっています。",
+      "related": [
+        "ETL"
+      ]
+    },
+    "data-swamp": {
+      "nuanceJa": "data lake が整理されないまま放置され、何がどこにあるか分からなくなった状態を皮肉った言葉。",
+      "exampleEn": "Without clear ownership, our data lake turned into a data swamp.",
+      "exampleJa": "責任者が決まっていなかったため、データの保管場所は使えないデータの山になってしまった。"
+    },
+    "data-warehouse": {
+      "nuanceJa": "分析や報告に使えるよう、整理・統合したデータを保存する仕組み。data lake より構造化されている。",
+      "exampleEn": "Sales reports are generated from the data warehouse every night.",
+      "exampleJa": "売上報告は、毎晩分析用データの保管庫から作成されます。"
+    },
+    "digital-transformation": {
+      "nuanceJa": "DX と略す。単なるIT化ではなく、デジタル技術で事業や業務のあり方そのものを変えること。",
+      "exampleEn": "Our digital transformation program covers sales, finance, and logistics.",
+      "exampleJa": "当社のデジタル変革の取り組みは、営業・経理・物流に及びます。"
+    },
+    "digital-twin": {
+      "nuanceJa": "工場や設備などの状態をデータで仮想空間に再現し、シミュレーションや監視に使う。",
+      "exampleEn": "The plant uses a digital twin to test changes before applying them.",
+      "exampleJa": "その工場では、変更を実施する前に仮想空間上の再現モデルで試しています。"
+    },
+    "edge-case": {
+      "nuanceJa": "テストや設計で見落とされやすい、特殊な条件を指す。",
+      "exampleEn": "The model fails on edge cases like refunds after 30 days.",
+      "exampleJa": "このモデルは、30日を過ぎた返金のようなまれなケースで誤ります。",
+      "related": [
+        "corner case"
+      ]
+    },
+    "explainability": {
+      "nuanceJa": "AIがなぜその結果を出したのかを人が理解できる度合い。金融や医療など説明責任が重い分野で特に重視される。",
+      "exampleEn": "Regulators expect explainability for any model used in credit decisions.",
+      "exampleJa": "規制当局は、与信判断に使うモデルについて、判断理由を説明できることを求めています。"
+    },
+    "fine-tuning": {
+      "nuanceJa": "既存のAIモデルを自社のデータで追加学習させ、特定の用途に合わせること。費用と手間がかかる。",
+      "exampleEn": "Fine-tuning the model on our support tickets improved its accuracy.",
+      "exampleJa": "問い合わせの履歴でモデルを追加学習させたところ、精度が上がりました。"
+    },
+    "garbage-in-garbage-out": {
+      "nuanceJa": "データ品質の大切さを説くときの決まり文句。略して GIGO。",
+      "exampleEn": "Remember, garbage in, garbage out, so we must clean the data first.",
+      "exampleJa": "入力が悪ければ結果も悪くなるので、まずデータを整えましょう。",
+      "related": [
+        "GIGO"
+      ]
+    },
+    "generative-ai": {
+      "nuanceJa": "文章・画像・コードなどを新たに作り出すAI。業務効率化への期待が大きい一方、誤りや権利の問題にも注意が必要。",
+      "exampleEn": "We are testing generative AI to draft first versions of client reports.",
+      "exampleJa": "顧客向け報告書の初稿作成に、生成AIを試しています。"
+    },
+    "greenfield": {
+      "nuanceJa": "未開発の土地から来た表現。既存システムを引き継ぐ brownfield と対比して使う。",
+      "exampleEn": "This is a greenfield project, so we can choose the architecture freely.",
+      "exampleJa": "これは新規開発なので、アーキテクチャを自由に選べます。"
+    },
+    "ground-truth": {
+      "nuanceJa": "機械学習の評価で、予測と比べる実際の正解を指す。",
+      "exampleEn": "We need labeled ground truth to measure the model's accuracy.",
+      "exampleJa": "モデルの精度を測るには、ラベル付きの正解データが必要です。"
+    },
+    "guardrails": {
+      "nuanceJa": "AIの不適切な出力を防ぐ仕組みや、業務の逸脱を防ぐルールを指す。",
+      "exampleEn": "We added guardrails to stop the chatbot from giving legal advice.",
+      "exampleJa": "チャットボットが法的な助言をしないよう、安全策を加えました。"
+    },
+    "hallucination": {
+      "nuanceJa": "生成AIの代表的なリスク。出典の確認や仕組みでの対策が必要になる。",
+      "exampleEn": "We need a review step because hallucinations are still common.",
+      "exampleJa": "事実と異なる出力がまだよく起きるので、確認の工程が必要です。"
+    },
+    "human-in-the-loop": {
+      "nuanceJa": "AIの出力をそのまま使わず、人が確認・修正する仕組みを指す。リスクの高い業務で重視される。",
+      "exampleEn": "We kept a human in the loop for all credit decisions.",
+      "exampleJa": "与信判断にはすべて、人による確認を組み込みました。",
+      "related": [
+        "HITL"
+      ]
+    },
+    "interoperability": {
+      "nuanceJa": "異なるシステムや製品どうしが、データをやり取りして連携できる度合い。",
+      "exampleEn": "Interoperability between hospital systems is still a major challenge.",
+      "exampleJa": "病院のシステム間の連携は、依然として大きな課題です。"
+    },
+    "legacy-system": {
+      "nuanceJa": "長年使われてきた古いシステム。業務を支えている一方、改修が難しく変革の足かせになりがち。",
+      "exampleEn": "The legacy system cannot connect to the new mobile app.",
+      "exampleJa": "古い基幹システムは、新しいモバイルアプリと連携できません。"
+    },
+    "lift-and-shift": {
+      "nuanceJa": "移行は速いが、クラウドの利点を十分に生かせないことがある。作り直し（refactor）と対比して使う。",
+      "exampleEn": "We'll start with a lift and shift, then modernize the apps later.",
+      "exampleJa": "まず作り変えずにクラウドへ移し、後でアプリを刷新します。",
+      "related": [
+        "rehost"
+      ]
+    },
+    "llm": {
+      "nuanceJa": "large language model の略。大量の文章で学習し、自然な文章を理解・生成できるAIの中核技術。",
+      "exampleEn": "The chatbot uses an LLM to answer questions about internal policies.",
+      "exampleJa": "そのチャットボットは、大規模言語モデルを使って社内規程に関する質問に答えます。"
+    },
+    "low-code": {
+      "nuanceJa": "画面操作を中心に、プログラムをほとんど書かずにアプリを作れる開発手法。現場主導の開発に向く。",
+      "exampleEn": "The operations team built the app themselves on a low-code platform.",
+      "exampleJa": "業務チームは、少ないコードで開発できる基盤を使って自らアプリを作りました。"
+    },
+    "master-data": {
+      "nuanceJa": "顧客・品目・取引先など、複数の業務やシステムで共通して使う基礎情報。不整合が多くの問題の原因になる。",
+      "exampleEn": "Duplicate customer records in the master data caused billing errors.",
+      "exampleJa": "基本データに顧客の重複があったことが、請求の誤りの原因でした。"
+    },
+    "model-drift": {
+      "nuanceJa": "環境やデータの傾向が変わり、AIモデルの予測が当たらなくなっていく現象。定期的な監視と再学習が必要。",
+      "exampleEn": "We retrain the forecast every month to prevent model drift.",
+      "exampleJa": "精度の劣化を防ぐため、毎月予測モデルを再学習させています。"
+    },
+    "modernization": {
+      "nuanceJa": "古いシステムを新しい技術や構成に作り替えること。全面的な作り直しから段階的な置き換えまで幅がある。",
+      "exampleEn": "The modernization of the billing system will take about two years.",
+      "exampleJa": "請求システムの刷新には、約2年かかる見込みです。"
+    },
+    "mvp": {
+      "nuanceJa": "minimum viable product の略。早く出して、利用者の反応から学ぶために使う。",
+      "exampleEn": "Let's ship an MVP to one business unit and learn from it.",
+      "exampleJa": "まず最小限の機能で1つの事業部に出し、反応から学びましょう。"
+    },
+    "pii": {
+      "nuanceJa": "personally identifiable information の略。氏名・住所・メールアドレスなど。生成AIに入力する前に取り除くなどの配慮が必要。",
+      "exampleEn": "Remove all PII from the dataset before sharing it with the vendor.",
+      "exampleJa": "ベンダーに共有する前に、データから個人を特定できる情報をすべて削除してください。"
+    },
+    "poc": {
+      "nuanceJa": "proof of concept の略。本格導入の前に、小さな規模で技術や効果を確かめる。",
+      "exampleEn": "The PoC showed a 20 percent reduction in processing time.",
+      "exampleJa": "概念実証では、処理時間が20%短くなることが分かりました。",
+      "related": [
+        "proof of concept",
+        "pilot"
+      ]
+    },
+    "productionize": {
+      "nuanceJa": "PoCやモデルを、安定性や監視を備えた本番システムにすること。データ・AI領域で頻出。",
+      "exampleEn": "The model works in the notebook, but we still need to productionize it.",
+      "exampleJa": "モデルは試作環境では動きますが、本番運用できる形に仕上げる必要があります。",
+      "related": [
+        "operationalize"
+      ]
+    },
+    "prompt-engineering": {
+      "nuanceJa": "生成AIから望む結果を得るために、指示の書き方や与える情報を工夫すること。",
+      "exampleEn": "Better prompt engineering cut the error rate of our summaries in half.",
+      "exampleJa": "指示文の設計を工夫したことで、要約の誤りが半分に減りました。"
+    },
+    "rag": {
+      "nuanceJa": "retrieval-augmented generation の略。社内文書などを検索し、その内容を根拠に生成AIが回答する仕組み。誤った回答を減らす目的で使う。",
+      "exampleEn": "We built a RAG system so answers can cite our internal manuals.",
+      "exampleJa": "社内マニュアルを根拠に回答できるよう、検索拡張生成の仕組みを作りました。"
+    },
+    "responsible-ai": {
+      "nuanceJa": "公平性・透明性・プライバシー・安全性などに配慮してAIを開発・利用する考え方。",
+      "exampleEn": "Our responsible AI guidelines require human review of sensitive outputs.",
+      "exampleJa": "当社の責任あるAIの指針では、慎重な扱いが必要な出力を人が確認することを求めています。"
+    },
+    "rpa": {
+      "nuanceJa": "robotic process automation の略。人が画面で行う繰り返し作業を、ソフトウェアに代行させる。",
+      "exampleEn": "We used RPA to automate invoice entry in the finance team.",
+      "exampleJa": "経理チームの請求書入力を、ソフトウェアロボットで自動化しました。"
+    },
+    "saas": {
+      "nuanceJa": "software as a service の略。インターネット経由で利用し、月額などで料金を払う形態のソフトウェア。",
+      "exampleEn": "Most of our back-office tools are now SaaS products.",
+      "exampleJa": "当社の管理部門のツールは、今ではほとんどがインターネット経由で提供される製品です。"
+    },
+    "scalability": {
+      "nuanceJa": "利用者やデータ量が増えても、性能を保ったまま対応できる度合い。",
+      "exampleEn": "Scalability became a concern when traffic tripled during the campaign.",
+      "exampleJa": "キャンペーン中にアクセスが3倍になり、拡張性が懸念されるようになりました。"
+    },
+    "shadow-it": {
+      "nuanceJa": "部署や社員が会社の承認なしに使っているツールやサービス。情報漏えいのリスクになる。",
+      "exampleEn": "The audit found dozens of shadow IT tools used by the marketing team.",
+      "exampleJa": "監査で、マーケティングチームが無断で使っているツールが数十個見つかりました。"
+    },
+    "single-pane-of-glass": {
+      "nuanceJa": "複数のシステムの情報を1つの画面にまとめて表示すること。IT業界の宣伝文句として多用される。",
+      "exampleEn": "The new console gives operators a single pane of glass for all alerts.",
+      "exampleJa": "新しい管理画面で、運用担当者はすべての警告を1つの画面で見渡せます。"
+    },
+    "single-source-of-truth": {
+      "nuanceJa": "部署ごとにデータがばらばらな状態を解消する目標として使う。略して SSOT。",
+      "exampleEn": "The new data platform will be our single source of truth for sales.",
+      "exampleJa": "新しいデータ基盤を、売上データの唯一の正しい参照元にします。",
+      "related": [
+        "SSOT"
+      ]
+    },
+    "tech-debt": {
+      "nuanceJa": "短期の都合で妥協した実装が、将来の改修コストとして積み上がることを指す。",
+      "exampleEn": "Years of quick fixes have left us with a lot of tech debt.",
+      "exampleJa": "長年の場当たり的な修正で、技術的負債が大きく積み上がっています。",
+      "related": [
+        "technical debt"
+      ]
+    },
+    "tech-stack": {
+      "nuanceJa": "システムを作るのに使っている言語・フレームワーク・データベースなどの一式。",
+      "exampleEn": "Our tech stack is simple, which makes hiring engineers easier.",
+      "exampleJa": "使っている技術の組み合わせが単純なので、エンジニアを採用しやすいです。"
+    },
+    "time-to-value": {
+      "nuanceJa": "導入や投資を始めてから、実際に成果を感じられるまでの時間。クラウド製品の売り込みでよく使う。",
+      "exampleEn": "The vendor promises a short time to value of about six weeks.",
+      "exampleJa": "そのベンダーは、効果が出るまでの期間が約6週間と短いことを売りにしています。"
+    },
+    "use-case": {
+      "nuanceJa": "AIやデータ活用で「どの業務で何に使うか」を示すときに使う。",
+      "exampleEn": "Let's prioritize the use cases with the clearest business value.",
+      "exampleJa": "事業上の価値が最も明確な活用場面から、優先しましょう。"
+    },
+    "vendor-lock-in": {
+      "nuanceJa": "独自の技術や契約のせいで、他社製品への乗り換えが難しくなる状態。費用交渉で不利になる。",
+      "exampleEn": "Using open standards helps us avoid vendor lock-in with any single provider.",
+      "exampleJa": "標準規格を使うことで、特定の事業者から抜けられなくなる事態を避けられます。"
+    },
+    "a-moving-target": {
+      "nuanceJa": "目標や条件が次々に変わり、狙いが定まらない状態を嘆くときに使う。",
+      "exampleEn": "The requirements are a moving target, so estimates keep changing.",
+      "exampleJa": "要件が変わり続けているので、見積もりも変わり続けています。"
+    },
+    "a-perfect-storm": {
+      "nuanceJa": "複数の悪い要因が同時に起き、事態が極端に悪化する状況。",
+      "exampleEn": "Rising costs and weak demand created a perfect storm for retailers.",
+      "exampleJa": "コスト上昇と需要の低迷が重なり、小売業者にとって最悪の事態となりました。"
+    },
+    "across-the-board": {
+      "nuanceJa": "例外なくすべてに当てはまる様子。値上げや削減の話でよく使う。",
+      "exampleEn": "Costs went up across the board, not just in logistics.",
+      "exampleJa": "物流だけでなく、全面的にコストが上がりました。"
+    },
+    "apples-to-apples": {
+      "nuanceJa": "条件の違うものを比べていないか確認するときに使う（an apples-to-apples comparison）。",
+      "exampleEn": "Adjust for inflation so it's an apples-to-apples comparison.",
+      "exampleJa": "同じ条件で比べられるよう、インフレ分を調整してください。"
+    },
+    "at-the-end-of-the-day": {
+      "nuanceJa": "議論の最後に、最も大事な点をまとめるときに使う。使いすぎると決まり文句に聞こえる。",
+      "exampleEn": "At the end of the day, the client cares about results, not methods.",
+      "exampleJa": "結局のところ、クライアントが気にするのは手法ではなく結果です。"
+    },
+    "back-of-the-envelope": {
+      "nuanceJa": "封筒の裏にメモする程度の簡単な計算。calculation や estimate と組み合わせて使う。",
+      "exampleEn": "A back-of-the-envelope calculation shows the plan could save two million dollars.",
+      "exampleJa": "ざっくり試算すると、この計画で200万ドルを節約できる可能性があります。"
+    },
+    "back-to-square-one": {
+      "nuanceJa": "進めてきたことが無になり、最初からやり直す状況。落胆の気持ちを含む。",
+      "exampleEn": "If the client rejects this design, we are back to square one.",
+      "exampleJa": "クライアントがこのデザインを却下したら、振り出しに戻ります。"
+    },
+    "back-to-the-drawing-board": {
+      "nuanceJa": "案がうまくいかず、最初から考え直すときに使う。",
+      "exampleEn": "The client rejected the concept, so it's back to the drawing board.",
+      "exampleJa": "クライアントにコンセプトを却下されたので、白紙からやり直しです。"
+    },
+    "ballpark": {
+      "nuanceJa": "ballpark figure / ballpark estimate の形で、正確でなくてよい数字を求めるときに使う。",
+      "exampleEn": "Can you give me a ballpark figure for the implementation cost?",
+      "exampleJa": "導入費用のおおよその金額を教えてもらえますか。",
+      "related": [
+        "rough estimate"
+      ]
+    },
+    "bite-the-bullet": {
+      "nuanceJa": "避けられない嫌なことを、腹をくくって実行する。",
+      "exampleEn": "We decided to bite the bullet and replace the old system this year.",
+      "exampleJa": "覚悟を決めて、今年古いシステムを入れ替えることにしました。"
+    },
+    "bottom-line": {
+      "nuanceJa": "The bottom line is ... の形で結論を切り出す。損益計算書の最終行（純利益）の意味もある。",
+      "exampleEn": "The bottom line is that we cannot launch without more testing.",
+      "exampleJa": "要するに、もっとテストしなければ発売はできないということです。"
+    },
+    "cant-see-the-forest-for-the-trees": {
+      "nuanceJa": "木を見て森を見ず。イギリス英語では wood を使う。",
+      "exampleEn": "We argue about fonts but can't see the forest for the trees.",
+      "exampleJa": "私たちはフォントの議論ばかりで、細部にとらわれて全体が見えていません。"
+    },
+    "cross-that-bridge-when-we-come-to-it": {
+      "nuanceJa": "まだ起きていない問題を今心配しても仕方ない、という意味で使う。",
+      "exampleEn": "If the budget is cut, we'll cross that bridge when we come to it.",
+      "exampleJa": "予算が削られたら、その時になって考えましょう。"
+    },
+    "cut-corners": {
+      "nuanceJa": "時間や費用を節約するために、必要な手順を省く。品質や安全面で否定的に使う。",
+      "exampleEn": "Please don't cut corners on security just to meet the deadline.",
+      "exampleJa": "締め切りに間に合わせるためだけに、セキュリティで手を抜かないでください。"
+    },
+    "drink-from-the-fire-hose": {
+      "nuanceJa": "消防ホースから水を飲むように、処理しきれない量の情報を受け取る状況。入社直後によく使う。",
+      "exampleEn": "My first week here was like drinking from the fire hose.",
+      "exampleJa": "ここでの最初の1週間は、一度に大量の情報を浴びるようでした。"
+    },
+    "drop-the-ball": {
+      "nuanceJa": "ボールを落とす様子から、任された仕事を忘れたり失敗したりすることを指す。",
+      "exampleEn": "Sorry, I dropped the ball on sending the meeting notes.",
+      "exampleJa": "すみません、議事録を送るのをうっかり忘れていました。"
+    },
+    "elephant-in-the-room": {
+      "nuanceJa": "気まずくて話題にされない重要な問題を、あえて取り上げるときに使う。",
+      "exampleEn": "Let's address the elephant in the room: the budget is too small.",
+      "exampleJa": "皆が避けている問題に触れましょう。予算が少なすぎます。"
+    },
+    "from-scratch": {
+      "nuanceJa": "既存のものを使わず、最初から作ること。start from scratch の形でよく使う。",
+      "exampleEn": "We rebuilt the onboarding process from scratch last year.",
+      "exampleJa": "昨年、受け入れ手続きをゼロから作り直しました。"
+    },
+    "game-changer": {
+      "nuanceJa": "新技術や施策の影響の大きさを強調するときに使う。誇張に聞こえることもある。",
+      "exampleEn": "Real-time data could be a game changer for our supply chain.",
+      "exampleJa": "リアルタイムデータは、サプライチェーンを根本から変える可能性があります。"
+    },
+    "get-the-ball-rolling": {
+      "nuanceJa": "止まっている物事を動かし始めるときに使う。会議の冒頭でもよく聞く。",
+      "exampleEn": "Let me get the ball rolling with a quick update on sales.",
+      "exampleJa": "まず私から、売上について簡単に報告して始めます。"
+    },
+    "go-the-extra-mile": {
+      "nuanceJa": "求められた以上のことをする前向きな表現。人をほめるときによく使う。",
+      "exampleEn": "She always goes the extra mile for her clients.",
+      "exampleJa": "彼女はいつも、クライアントのために期待以上の努力をします。"
+    },
+    "herding-cats": {
+      "nuanceJa": "自由に動く人たちを統率するのがいかに難しいかを、ユーモアを込めて表す。",
+      "exampleEn": "Coordinating ten independent experts felt like herding cats.",
+      "exampleJa": "10人の独立した専門家の調整は、まとまらない人たちをまとめるような苦労でした。"
+    },
+    "hit-the-ground-running": {
+      "nuanceJa": "準備期間なしで、即戦力として動き出すことを指す。",
+      "exampleEn": "We need someone who can hit the ground running on this project.",
+      "exampleJa": "このプロジェクトには、着任してすぐ動ける人が必要です。"
+    },
+    "hit-the-nail-on-the-head": {
+      "nuanceJa": "相手の指摘が核心を突いているときに、賛同を込めて使う。",
+      "exampleEn": "You hit the nail on the head; pricing is the real problem.",
+      "exampleJa": "まさにその通りです。本当の問題は価格設定です。"
+    },
+    "in-a-nutshell": {
+      "nuanceJa": "長い話を一言でまとめるときの前置き。",
+      "exampleEn": "In a nutshell, the project is on time but over budget.",
+      "exampleJa": "手短に言えば、プロジェクトは予定通りですが予算超過です。"
+    },
+    "in-the-weeds": {
+      "nuanceJa": "全体像を見失うほど細かい話になっていることを指す。get into the weeds の形でも使う。",
+      "exampleEn": "We're getting into the weeds, so let's step back to the main question.",
+      "exampleJa": "細かい話に入り込みすぎているので、本題に戻りましょう。"
+    },
+    "jump-the-gun": {
+      "nuanceJa": "徒競走のフライングから。準備や確認が整う前に動いてしまうこと。",
+      "exampleEn": "Let's not jump the gun before the contract is signed.",
+      "exampleJa": "契約が締結される前に、早まって動くのはやめましょう。"
+    },
+    "learn-the-ropes": {
+      "nuanceJa": "新しい職場や役割で、基本的な進め方を身につける段階を指す。",
+      "exampleEn": "New hires spend the first month learning the ropes.",
+      "exampleJa": "新入社員は最初の1か月で仕事のやり方を覚えます。"
+    },
+    "level-playing-field": {
+      "nuanceJa": "全員が同じ条件で競える状態。規制や入札の文脈でよく使う。",
+      "exampleEn": "The new rules create a level playing field for small suppliers.",
+      "exampleJa": "新しいルールによって、小規模な供給業者にも公平な条件が整います。"
+    },
+    "move-the-goalposts": {
+      "nuanceJa": "相手が後から基準を変えることへの不満として使う。否定的な含みがある。",
+      "exampleEn": "They keep moving the goalposts on what counts as success.",
+      "exampleJa": "何をもって成功とするかを、先方が途中で何度も変えてきます。"
+    },
+    "on-the-fence": {
+      "nuanceJa": "賛成とも反対とも決めていない中立の状態。",
+      "exampleEn": "The director is still on the fence about the new office.",
+      "exampleJa": "部長は、新しいオフィスについてまだ決めかねています。"
+    },
+    "on-the-radar": {
+      "nuanceJa": "すぐ対応はしないが、気にかけている状態を指す。否定形（not on my radar）は「把握していない」。",
+      "exampleEn": "Cloud cost optimization is on our radar for next quarter.",
+      "exampleJa": "クラウド費用の最適化は、来四半期に向けて気にかけています。"
+    },
+    "open-a-can-of-worms": {
+      "nuanceJa": "一つの話題に手を付けると、面倒な問題が噴き出すことへの警告として使う。",
+      "exampleEn": "Changing the org chart now would open a can of worms.",
+      "exampleJa": "今組織図を変えると、厄介な問題が次々と出てきます。"
+    },
+    "par-for-the-course": {
+      "nuanceJa": "ゴルフの規定打数から。好ましくないことが「いつも通り」だと言うときによく使う。",
+      "exampleEn": "Delays like this are par for the course in large projects.",
+      "exampleJa": "このような遅れは、大規模プロジェクトではよくあることです。"
+    },
+    "play-it-by-ear": {
+      "nuanceJa": "事前に細かく決めず、その場の状況に合わせて対応する。",
+      "exampleEn": "We don't have an agenda yet, so let's play it by ear.",
+      "exampleJa": "まだ議題がないので、その場の状況に合わせて進めましょう。"
+    },
+    "put-on-the-back-burner": {
+      "nuanceJa": "コンロの奥で弱火にしておく様子から。中止ではなく保留である点がポイント。",
+      "exampleEn": "We've put the mobile app on the back burner until next year.",
+      "exampleJa": "モバイルアプリは、来年まで後回しにしています。"
+    },
+    "raise-the-bar": {
+      "nuanceJa": "求める水準を高くする。他社や他者の成果が業界の水準を上げた場合にも使う。",
+      "exampleEn": "The new design really raises the bar for our competitors.",
+      "exampleJa": "新しいデザインは、競合にとっての基準を大きく引き上げました。"
+    },
+    "reinvent-the-wheel": {
+      "nuanceJa": "既存の仕組みで済むのに無駄に作り直すことへの戒めとして、否定形で使う。",
+      "exampleEn": "There's an existing template, so let's not reinvent the wheel.",
+      "exampleJa": "既存のテンプレートがあるので、一から作り直すのはやめましょう。"
+    },
+    "run-it-up-the-flagpole": {
+      "nuanceJa": "正式決定の前に、周囲の反応を探る目的で案を示す。やや古風な言い回し。",
+      "exampleEn": "Let's run it up the flagpole and see how the board reacts.",
+      "exampleJa": "試しに案を出してみて、取締役会の反応を見ましょう。"
+    },
+    "silver-bullet": {
+      "nuanceJa": "There is no silver bullet.（万能の解決策はない）のように否定形で使うことが多い。",
+      "exampleEn": "AI is useful, but it is not a silver bullet for every problem.",
+      "exampleJa": "AIは便利ですが、あらゆる問題を一発で解決する万能策ではありません。"
+    },
+    "skin-in-the-game": {
+      "nuanceJa": "自分も損失を負う立場にあること。当事者意識や本気度を示す文脈で使う。",
+      "exampleEn": "The founders have skin in the game because they invested their own money.",
+      "exampleJa": "創業者たちは自己資金を投じているので、自らリスクを負っています。"
+    },
+    "the-800-pound-gorilla": {
+      "nuanceJa": "市場を支配し、好きなように振る舞える巨大企業などを指す。",
+      "exampleEn": "In this market, the largest platform is the 800-pound gorilla.",
+      "exampleJa": "この市場では、最大手のプラットフォームが圧倒的な力を持っています。"
+    },
+    "the-ball-is-in-your-court": {
+      "nuanceJa": "こちらはやるべきことを済ませたので、判断や対応は相手次第だと伝える。",
+      "exampleEn": "We sent our final offer, so the ball is in your court now.",
+      "exampleJa": "最終提案を送りましたので、次はそちらが判断する番です。"
+    },
+    "the-devil-is-in-the-details": {
+      "nuanceJa": "大枠は良くても、細かい点で問題が起きやすいと注意するときに使う。",
+      "exampleEn": "The plan looks solid, but the devil is in the details.",
+      "exampleJa": "計画は堅実に見えますが、細部にこそ落とし穴があります。"
+    },
+    "the-long-pole-in-the-tent": {
+      "nuanceJa": "いちばん時間がかかり、全体の完了時期を左右する作業。PMで使う比喩。",
+      "exampleEn": "Data migration is the long pole in the tent for this release.",
+      "exampleJa": "今回のリリースでは、データ移行が全体の日程を左右する最大の作業です。"
+    },
+    "think-on-your-feet": {
+      "nuanceJa": "準備のない状況でも、とっさに的確な判断や受け答えができる能力をほめるときに使う。",
+      "exampleEn": "Good consultants can think on their feet when clients ask tough questions.",
+      "exampleJa": "優れたコンサルタントは、クライアントに難しい質問をされてもその場で素早く考えられます。"
+    },
+    "think-outside-the-box": {
+      "nuanceJa": "発想の転換を促すときの定番表現。使い古された決まり文句と受け取られることもある。",
+      "exampleEn": "We need to think outside the box to reach younger customers.",
+      "exampleJa": "若い顧客層に届くには、既成の枠にとらわれずに考える必要があります。"
+    },
+    "throw-under-the-bus": {
+      "nuanceJa": "自分を守るために仲間を見捨てたり、責任を転嫁したりする。強く非難する表現。",
+      "exampleEn": "He threw his own team under the bus when the project failed.",
+      "exampleJa": "プロジェクトが失敗したとき、彼は自分のチームに責任を押し付けました。"
+    },
+    "under-the-radar": {
+      "nuanceJa": "人に気づかれないまま進む様子。意図的に目立たせない場合にも、見落とされた場合にも使う。",
+      "exampleEn": "The pilot ran under the radar until it showed strong results.",
+      "exampleJa": "その試行は、良い結果が出るまで目立たずに進められました。"
+    },
+    "win-win": {
+      "nuanceJa": "交渉や提携で、両者ともに利益を得られる状態を指す。",
+      "exampleEn": "Sharing the warehouse is a win-win for both companies.",
+      "exampleJa": "倉庫の共有は、両社にとって得になります。"
+    },
+    "action": {
+      "nuanceJa": "名詞の action を動詞として使う業界用語。I'll action that. のように使う。",
+      "exampleEn": "I'll action your comments and send a revised draft today.",
+      "exampleJa": "いただいたコメントに対応して、今日修正版を送ります。",
+      "generalMeaningJa": "行動（名詞）"
+    },
+    "anchor": {
+      "nuanceJa": "作業の中心となって取りまとめる意味と、議論の拠り所にする意味がある。",
+      "exampleEn": "Mia will anchor the analysis while I handle the client meetings.",
+      "exampleJa": "私がクライアントとの会議を担当する間、ミアが分析を取りまとめます。",
+      "generalMeaningJa": "いかり"
+    },
+    "appetite": {
+      "nuanceJa": "新しい施策や投資を受け入れる意思があるかを測るときに使う（appetite for risk）。",
+      "exampleEn": "Is there any appetite for a bigger AI investment this year?",
+      "exampleJa": "今年、より大きなAI投資をする意欲はありますか。",
+      "generalMeaningJa": "食欲"
+    },
+    "ask": {
+      "nuanceJa": "名詞として使う。What's the ask? は「結局何をしてほしいのか」を確認する定番表現。",
+      "exampleEn": "Before the call, let's be clear on our ask for the sponsor.",
+      "exampleJa": "電話の前に、スポンサーへの依頼事項をはっきりさせておきましょう。",
+      "generalMeaningJa": "尋ねる（動詞）"
+    },
+    "baked-in": {
+      "nuanceJa": "計画や価格、仕組みの中に最初から組み込まれている状態。後から変えにくいという含みもある。",
+      "exampleEn": "The price increase is already baked in, so the forecast still holds.",
+      "exampleJa": "値上げはすでに織り込み済みなので、予測は変わりません。",
+      "generalMeaningJa": "焼き込まれた"
+    },
+    "bless": {
+      "nuanceJa": "上司や責任者がお墨付きを与えるという、くだけた言い方。",
+      "exampleEn": "Once the director blesses the budget, we can start hiring.",
+      "exampleJa": "部長が予算を承認したら、採用を始められます。",
+      "generalMeaningJa": "祝福する"
+    },
+    "bucket": {
+      "nuanceJa": "名詞でも動詞でも使う。意見や課題をいくつかのグループに整理するときに便利。",
+      "exampleEn": "The feedback falls into three buckets: price, speed, and support.",
+      "exampleJa": "フィードバックは、価格・スピード・サポートの3つに分類されます。",
+      "generalMeaningJa": "バケツ"
+    },
+    "buy": {
+      "nuanceJa": "I don't buy it.（それは信じられない）のように、主に否定や疑問で使う口語。",
+      "exampleEn": "I don't buy the argument that customers will pay more.",
+      "exampleJa": "顧客がもっと払ってくれるという主張には納得できません。",
+      "generalMeaningJa": "買う"
+    },
+    "cadence": {
+      "nuanceJa": "定例の頻度や周期を指す。weekly cadence のように使う。",
+      "exampleEn": "Let's move the status meeting to a biweekly cadence.",
+      "exampleJa": "進捗会議は、隔週の頻度に変えましょう。",
+      "generalMeaningJa": "抑揚・リズム"
+    },
+    "cascade": {
+      "nuanceJa": "経営方針などを、階層ごとに展開するときに使う。",
+      "exampleEn": "Please cascade the new priorities to your teams by Friday.",
+      "exampleJa": "金曜までに、新しい優先事項を各チームに展開してください。",
+      "generalMeaningJa": "小さな滝"
+    },
+    "chunk": {
+      "nuanceJa": "大きな作業を扱いやすい単位に分ける。chunk up の形もある。",
+      "exampleEn": "Let's chunk the work into smaller tasks for each sprint.",
+      "exampleJa": "作業をスプリントごとの小さなタスクに分けましょう。",
+      "generalMeaningJa": "塊"
+    },
+    "color": {
+      "nuanceJa": "Can you add some color? は「もう少し詳しい背景を教えて」という意味。",
+      "exampleEn": "Can you add some color on why the forecast changed?",
+      "exampleJa": "予測が変わった理由について、もう少し背景を教えてもらえますか。",
+      "generalMeaningJa": "色"
+    },
+    "cover": {
+      "nuanceJa": "cover for 人 の形で、不在の人の仕事を引き受ける。",
+      "exampleEn": "Can you cover for me at the client call while I'm on leave?",
+      "exampleJa": "休暇中、クライアントとの電話会議を代わりに担当してもらえますか。",
+      "generalMeaningJa": "覆う"
+    },
+    "crisp": {
+      "nuanceJa": "説明や資料に無駄がなく、要点がはっきりしている様子をほめる言葉。",
+      "exampleEn": "Can you make the summary slide a bit more crisp?",
+      "exampleJa": "要約のスライドを、もう少し簡潔で明確にしてもらえますか。",
+      "generalMeaningJa": "パリッとした"
+    },
+    "dial-up": {
+      "nuanceJa": "つまみを回して音量を上げるイメージ。反対は dial down（弱める）。",
+      "exampleEn": "We should dial up our marketing before the holiday season.",
+      "exampleJa": "年末商戦の前に、マーケティングを強化すべきです。",
+      "generalMeaningJa": "電話をかける"
+    },
+    "digest": {
+      "nuanceJa": "受け取った情報をよく読み、理解して自分のものにする。少し時間をもらいたいときに使う。",
+      "exampleEn": "Let me digest the report and get back to you tomorrow.",
+      "exampleJa": "報告書をよく読み込んでから、明日お返事します。",
+      "generalMeaningJa": "消化する"
+    },
+    "drive": {
+      "nuanceJa": "取り組みを自ら引っ張る主体性を表す。drive results や drive the agenda などの形で使う。",
+      "exampleEn": "She will drive the cloud migration across all regions.",
+      "exampleJa": "彼女が、全地域のクラウド移行を主導します。",
+      "generalMeaningJa": "運転する"
+    },
+    "float": {
+      "nuanceJa": "正式な提案ではなく、反応を見るために軽く案を出す。float an idea の形でよく使う。",
+      "exampleEn": "I floated the idea of a shorter meeting, and people liked it.",
+      "exampleJa": "会議を短くする案を打診してみたところ、好評でした。",
+      "generalMeaningJa": "浮かぶ"
+    },
+    "frame": {
+      "nuanceJa": "どの観点から問題を捉えるかを決めて提示する。捉え方次第で議論の方向が変わる。",
+      "exampleEn": "Let's frame this as a growth opportunity, not a cost problem.",
+      "exampleJa": "これをコストの問題ではなく、成長の機会として位置づけましょう。",
+      "generalMeaningJa": "枠"
+    },
+    "impact": {
+      "nuanceJa": "ビジネスでは affect の代わりに動詞として多用される。悪影響を指すことが多い。",
+      "exampleEn": "The system outage impacted about two thousand customers.",
+      "exampleJa": "システム障害は、約2000人の顧客に影響を与えました。",
+      "generalMeaningJa": "衝撃"
+    },
+    "ladder-up": {
+      "nuanceJa": "ladder up to の形で、個々の施策がより大きな目標につながっていることを示す。",
+      "exampleEn": "Every team goal should ladder up to the company strategy.",
+      "exampleJa": "各チームの目標は、すべて会社の戦略に結び付いているべきです。",
+      "generalMeaningJa": "はしごを上る"
+    },
+    "land": {
+      "nuanceJa": "説明や提案が相手に響いたかを確かめるときに使う（Did the message land?）。案件を獲得する（land a deal）の意味もある。",
+      "exampleEn": "I'm not sure the main message landed with the executives.",
+      "exampleJa": "主要なメッセージが経営陣にきちんと伝わったか、自信がありません。",
+      "generalMeaningJa": "着陸する"
+    },
+    "lean-in": {
+      "nuanceJa": "ためらわず、より深く関与したり力を入れたりする。lean into（〜に注力する）の形もある。",
+      "exampleEn": "Leadership wants us to lean in on the partnership with retailers.",
+      "exampleJa": "経営陣は、小売業者との提携に積極的に関わるよう求めています。",
+      "generalMeaningJa": "身を乗り出す"
+    },
+    "learnings": {
+      "nuanceJa": "経験から得た教訓を複数形で表すビジネス特有の言い方。lessons learned とほぼ同じ。",
+      "exampleEn": "Let's share the key learnings from the pilot with the whole team.",
+      "exampleJa": "試行で得られた主な学びを、チーム全体で共有しましょう。",
+      "generalMeaningJa": "学問"
+    },
+    "leverage": {
+      "nuanceJa": "手持ちの資産や知見を生かすことを指す。use より大げさに聞こえるので、使いすぎに注意。",
+      "exampleEn": "We can leverage the existing data platform for this use case.",
+      "exampleJa": "この用途には、既存のデータ基盤を活用できます。",
+      "generalMeaningJa": "てこの作用"
+    },
+    "net-net": {
+      "nuanceJa": "いろいろ差し引いた最終的な結論を切り出すときの口語。文頭で使うことが多い。",
+      "exampleEn": "Net net, the change saves us money but adds some risk.",
+      "exampleJa": "結局のところ、この変更でお金は節約できますが、リスクも少し増えます。",
+      "generalMeaningJa": "正味"
+    },
+    "own": {
+      "nuanceJa": "タスクや成果に自分が責任を持つことを表す。Who owns this? は担当者を聞く定番の言い方。",
+      "exampleEn": "Who owns the data quality issues in the finance system?",
+      "exampleJa": "財務システムのデータ品質の問題は、誰が責任を持っていますか。",
+      "generalMeaningJa": "所有する"
+    },
+    "park": {
+      "nuanceJa": "会議で本題から外れた話題を、後で扱うためにいったん脇に置く。",
+      "exampleEn": "Good point, but let's park that and come back to it later.",
+      "exampleJa": "良い指摘ですが、いったん保留して後で戻りましょう。",
+      "generalMeaningJa": "駐車する"
+    },
+    "pencil-in": {
+      "nuanceJa": "消せる鉛筆で書くように、変更の可能性がある仮押さえ。",
+      "exampleEn": "I'll pencil you in for Thursday afternoon and confirm tomorrow.",
+      "exampleJa": "木曜の午後に仮で予定を入れておき、明日確定させます。",
+      "generalMeaningJa": "鉛筆で書き込む"
+    },
+    "ping": {
+      "nuanceJa": "チャットやメールで軽く声をかけるときに使う。",
+      "exampleEn": "I'll ping the vendor and ask for a quick update.",
+      "exampleJa": "ベンダーに軽く連絡して、最新状況を聞いてみます。",
+      "generalMeaningJa": "（通信の）応答確認の信号"
+    },
+    "pipeline": {
+      "nuanceJa": "成約に向けて進行中の商談や、今後控えている案件の全体。in the pipeline（準備中）の形もある。",
+      "exampleEn": "Our sales pipeline looks strong for the next quarter.",
+      "exampleJa": "次の四半期に向けて、営業の案件見込みは順調です。",
+      "generalMeaningJa": "導管"
+    },
+    "pressure-test": {
+      "nuanceJa": "計画や前提に弱点がないか、あえて厳しい質問や条件をぶつけて確かめる。",
+      "exampleEn": "Before we present, let's pressure-test the key assumptions.",
+      "exampleJa": "発表の前に、主要な前提を厳しく検証しましょう。",
+      "generalMeaningJa": "耐圧試験"
+    },
+    "punt": {
+      "nuanceJa": "アメフトで攻撃をあきらめて蹴る動作から。決定や作業を後回しにする、やや投げやりな響き。",
+      "exampleEn": "We punted the decision to next quarter because data was missing.",
+      "exampleJa": "データが足りなかったので、決定を次の四半期に先送りしました。",
+      "generalMeaningJa": "（ボールを）蹴る"
+    },
+    "reach-out": {
+      "nuanceJa": "contact より柔らかく丁寧な響き。メールの締めの Feel free to reach out. は定番。",
+      "exampleEn": "Please reach out if you have any questions about the proposal.",
+      "exampleJa": "提案についてご質問があれば、ご連絡ください。",
+      "generalMeaningJa": "手を伸ばす"
+    },
+    "runway": {
+      "nuanceJa": "スタートアップで、手元資金で事業を続けられる期間を指す。",
+      "exampleEn": "After the new funding, we have about eighteen months of runway.",
+      "exampleJa": "新たな資金調達で、資金が尽きるまで約18か月の余裕ができました。",
+      "generalMeaningJa": "滑走路"
+    },
+    "scope": {
+      "nuanceJa": "動詞として、何をやり何をやらないかを定める。scope out（見積もる・下調べする）の形もある。",
+      "exampleEn": "We need to scope the project before giving the client a price.",
+      "exampleJa": "クライアントに金額を提示する前に、プロジェクトの範囲を決める必要があります。",
+      "generalMeaningJa": "範囲・照準"
+    },
+    "shop": {
+      "nuanceJa": "shop around の形で、案や企画を複数の相手に見せて回る。",
+      "exampleEn": "She shopped the proposal around to several directors last week.",
+      "exampleJa": "彼女は先週、その提案を何人かの役員に持ち回って反応を見ました。",
+      "generalMeaningJa": "買い物をする"
+    },
+    "socialize": {
+      "nuanceJa": "根回しに近い。いきなり承認を求めず、事前に案をなじませるときに使う。",
+      "exampleEn": "Let's socialize the proposal with the department heads before the board meeting.",
+      "exampleJa": "取締役会の前に、部門長たちに提案を共有して意見をもらっておきましょう。",
+      "generalMeaningJa": "人付き合いをする"
+    },
+    "solve-for": {
+      "nuanceJa": "方程式で x を求めるイメージ。何を最優先の目的とするかを示すときに使う。",
+      "exampleEn": "Are we solving for speed or for cost in this design?",
+      "exampleJa": "この設計で優先すべきは、スピードとコストのどちらですか。",
+      "generalMeaningJa": "〜を解く"
+    },
+    "spin-up": {
+      "nuanceJa": "IT由来の表現で、サーバーだけでなくチームやプロジェクトにも使う。",
+      "exampleEn": "We can spin up a small team to handle the new client.",
+      "exampleJa": "新しいクライアントに対応するため、小さなチームを素早く立ち上げられます。",
+      "generalMeaningJa": "回転させる"
+    },
+    "streamline": {
+      "nuanceJa": "無駄な手順を省いて、仕事の流れを滑らかにする。",
+      "exampleEn": "The new tool will streamline how we approve expenses.",
+      "exampleJa": "新しいツールで、経費承認の流れが効率化されます。",
+      "generalMeaningJa": "流線型にする"
+    },
+    "stretch": {
+      "nuanceJa": "stretch goal や stretch target の形で使う。届かなくても挑戦する価値がある目標。",
+      "exampleEn": "Reaching 95 percent accuracy is a stretch, but it's worth trying.",
+      "exampleJa": "精度95%は高めの目標ですが、挑戦する価値はあります。",
+      "generalMeaningJa": "伸ばす"
+    },
+    "sunset": {
+      "nuanceJa": "動詞として使う。利用者に移行期間を与えながら、計画的に終了させるニュアンス。",
+      "exampleEn": "We plan to sunset the old app by the end of the year.",
+      "exampleJa": "年末までに古いアプリを段階的に廃止する予定です。",
+      "generalMeaningJa": "日没"
+    },
+    "surface": {
+      "nuanceJa": "動詞として、課題やリスクを見える形にするときに使う。",
+      "exampleEn": "The interviews surfaced several issues with the current process.",
+      "exampleJa": "インタビューで、現行プロセスのいくつかの問題が明らかになりました。",
+      "generalMeaningJa": "表面"
+    },
+    "syndicate": {
+      "nuanceJa": "コンサル業界でよく使う。決定前に関係部署へ案を回し、異論がないか確かめる。",
+      "exampleEn": "We need to syndicate the plan with regional heads before Friday.",
+      "exampleJa": "金曜までに、計画を地域責任者たちに共有して合意を得る必要があります。",
+      "generalMeaningJa": "シンジケート"
+    },
+    "tackle": {
+      "nuanceJa": "難しい問題に正面から立ち向かう、前向きで力強い響き。",
+      "exampleEn": "Our next step is to tackle the high turnover in the call center.",
+      "exampleJa": "次の段階は、コールセンターの高い離職率に取り組むことです。",
+      "generalMeaningJa": "タックルする"
+    },
+    "tee-up": {
+      "nuanceJa": "次の人がすぐ判断・行動できるように、話題や資料をお膳立てする。",
+      "exampleEn": "Can you tee up the budget discussion for Monday's meeting?",
+      "exampleJa": "月曜の会議で予算の議論ができるよう、準備しておいてもらえますか。",
+      "generalMeaningJa": "（ゴルフで）ティーに載せる"
+    },
+    "touchpoint": {
+      "nuanceJa": "顧客と企業の接点や、関係者と定期的に状況を確認する短い打ち合わせを指す。",
+      "exampleEn": "Let's set up a weekly touchpoint to review progress.",
+      "exampleJa": "進捗を確認するため、毎週の顔合わせの機会を設けましょう。",
+      "generalMeaningJa": "触れる点"
+    },
+    "traction": {
+      "nuanceJa": "製品や考えが受け入れられ始めている実績。gain traction の形でよく使う。",
+      "exampleEn": "The new service is gaining traction with small businesses.",
+      "exampleJa": "新サービスは、中小企業の間で手応えをつかみ始めています。",
+      "generalMeaningJa": "牽引力"
+    },
+    "unpack": {
+      "nuanceJa": "一言で済ませた内容を、要素ごとに分けて検討するときに使う。",
+      "exampleEn": "Let's unpack what the client meant by \"more agile.\"",
+      "exampleJa": "クライアントが言う「もっと機敏に」の意味を、分解して考えましょう。",
+      "generalMeaningJa": "荷物をほどく"
+    },
+    "acceptance-criteria": {
+      "nuanceJa": "その要件が完成したと認める具体的な条件。テストの基準にもなる。",
+      "exampleEn": "The ticket cannot be closed until all acceptance criteria are met.",
+      "exampleJa": "受け入れ条件をすべて満たすまで、そのチケットは完了にできません。"
+    },
+    "api": {
+      "nuanceJa": "application programming interface の略。システムどうしがデータや機能をやり取りするための決まった入口。",
+      "exampleEn": "Partners can get order data through our API instead of by email.",
+      "exampleJa": "取引先は、メールではなく機能呼び出しの窓口を通じて注文データを取得できます。"
+    },
+    "architecture": {
+      "nuanceJa": "システムを構成する部品とそのつながり方の全体像。一般的な「建築」の意味から転じた。",
+      "exampleEn": "The new architecture separates the payment service from the main app.",
+      "exampleJa": "新しい全体構成では、決済の機能を本体のアプリから切り離します。"
+    },
+    "backlog-refinement": {
+      "nuanceJa": "先のスプリントでやる作業を事前に細かくし、優先順位や見積もりを整える定例作業。grooming とも言った。",
+      "exampleEn": "Let's use Wednesday's backlog refinement to split the large stories.",
+      "exampleJa": "水曜の要件一覧の見直しで、大きな要件を分割しましょう。"
+    },
+    "backward-compatible": {
+      "nuanceJa": "新しい版にしても、古い版向けのデータや呼び出し方がそのまま使える状態。",
+      "exampleEn": "The new version is backward compatible, so existing clients keep working.",
+      "exampleJa": "新しい版は後方互換性があるので、既存の利用側はそのまま動きます。"
+    },
+    "blast-radius": {
+      "nuanceJa": "爆発の被害半径から。問題が起きたときにどこまで影響が広がるかを表し、小さく抑える設計が重視される。",
+      "exampleEn": "Releasing to one region first limits the blast radius of any bug.",
+      "exampleJa": "まず1つの地域にリリースすれば、不具合の影響範囲を限定できます。"
+    },
+    "blue-green-deployment": {
+      "nuanceJa": "新旧2つの環境を用意し、接続先を切り替えてリリースする。問題があればすぐに戻せる。",
+      "exampleEn": "Blue-green deployment lets us switch back within seconds if something fails.",
+      "exampleJa": "2つの環境を切り替える方式なら、問題が起きても数秒で元に戻せます。"
+    },
+    "boilerplate": {
+      "nuanceJa": "毎回ほぼ同じ形で書く必要がある部分。契約書の定型文にも使う。",
+      "exampleEn": "The template removes most of the boilerplate when starting a new service.",
+      "exampleJa": "そのテンプレートを使えば、新しいサービスを始めるときの定型コードの大半が不要になります。"
+    },
+    "bottleneck": {
+      "nuanceJa": "瓶の首のように細くなって流れを止めている部分。システム性能にも業務の流れにも使う。",
+      "exampleEn": "The database query is the bottleneck, not the network.",
+      "exampleJa": "全体を遅くしているのはネットワークではなく、データベースの問い合わせです。"
+    },
+    "branch": {
+      "nuanceJa": "本流のコードから枝分かれさせた作業場所。他の人の作業に影響を与えずに変更できる。",
+      "exampleEn": "Create a new branch for each feature so changes stay separate.",
+      "exampleJa": "変更が混ざらないよう、機能ごとに新しい作業用の分岐を作ってください。"
+    },
+    "break-the-build": {
+      "nuanceJa": "自分の変更のせいで、チーム全体のビルドやテストが通らなくなる。他の人の作業も止めてしまう。",
+      "exampleEn": "Run the tests locally so you don't break the build for everyone.",
+      "exampleJa": "全員のビルドを失敗させないよう、手元でテストを実行してください。"
+    },
+    "breaking-change": {
+      "nuanceJa": "利用側が対応しないと動かなくなる変更。リリースノートで目立つように告知する。",
+      "exampleEn": "Version three includes a breaking change to the date format.",
+      "exampleJa": "バージョン3には、日付形式について互換性を壊す変更が含まれます。"
+    },
+    "bus-factor": {
+      "nuanceJa": "「何人がバスにはねられたらプロジェクトが止まるか」。数が小さいほど属人化していて危うい。",
+      "exampleEn": "Our bus factor is one, because only Ken understands the billing code.",
+      "exampleJa": "請求のコードを理解しているのはケンだけなので、彼が抜けたら止まるほど属人化しています。"
+    },
+    "canary-release": {
+      "nuanceJa": "炭鉱で有毒ガスの検知にカナリアを使ったことから。少数に先に出して問題がないか確かめる。",
+      "exampleEn": "We start every canary release with five percent of users.",
+      "exampleJa": "段階的なリリースは、いつも利用者の5%から始めます。"
+    },
+    "ci-cd": {
+      "nuanceJa": "変更のたびに自動でビルド・テストし、そのままリリースまで自動化する仕組みや考え方。",
+      "exampleEn": "Our CI/CD pipeline runs all tests before every merge.",
+      "exampleJa": "当社の自動ビルド・リリースの仕組みでは、取り込みのたびに全テストを実行します。"
+    },
+    "code-freeze": {
+      "nuanceJa": "リリースを安定させるため、一定期間は緊急の修正以外の変更を受け付けない。",
+      "exampleEn": "Code freeze starts on Friday, so finish your changes by Thursday.",
+      "exampleJa": "金曜からコード変更が凍結されるので、木曜までに変更を終えてください。"
+    },
+    "code-review": {
+      "nuanceJa": "書いたコードを他の開発者が読み、不具合や改善点を指摘する。品質と知識共有の両方が目的。",
+      "exampleEn": "The code review found a security issue before the change was merged.",
+      "exampleJa": "コードの相互確認で、変更を取り込む前にセキュリティ上の問題が見つかりました。"
+    },
+    "codebase": {
+      "nuanceJa": "あるシステムやプロダクトを構成するソースコード全体。",
+      "exampleEn": "New members need about a month to understand the codebase.",
+      "exampleJa": "新しいメンバーがソースコード全体を理解するには、約1か月かかります。"
+    },
+    "commit": {
+      "nuanceJa": "コードの変更をひとまとまりとして履歴に保存する。名詞で「記録した変更」も指す。一般には「約束する」の意味。",
+      "exampleEn": "Please commit your changes with a clear message before you leave.",
+      "exampleJa": "帰る前に、分かりやすい説明を付けて変更を記録してください。"
+    },
+    "cutover": {
+      "nuanceJa": "旧システムから新システムへ、業務を切り替える作業やその時点。週末や夜間に行うことが多い。",
+      "exampleEn": "The cutover to the new billing system is planned for Sunday night.",
+      "exampleJa": "新しい請求システムへの切り替えは、日曜の夜に予定しています。"
+    },
+    "dead-code": {
+      "nuanceJa": "どこからも呼ばれず実行されないコード。読む人を混乱させるので削除が推奨される。",
+      "exampleEn": "This pull request removes dead code left over from the old checkout flow.",
+      "exampleJa": "このPRでは、古い購入手続きの名残の使われていないコードを削除します。"
+    },
+    "definition-of-done": {
+      "nuanceJa": "DoD と略す。テスト・レビュー・文書化など、「完了」と言うためにチーム全体で共通の条件。",
+      "exampleEn": "Updating the documentation is part of our definition of done.",
+      "exampleJa": "文書の更新も、当チームの完了の定義に含まれます。"
+    },
+    "dependency-hell": {
+      "nuanceJa": "使っている部品どうしが互いに別の版を要求し合い、更新も導入もできなくなる状態。",
+      "exampleEn": "Upgrading one package put us in dependency hell for two days.",
+      "exampleJa": "1つのパッケージを更新したせいで、2日間も依存関係の泥沼にはまりました。"
+    },
+    "deploy": {
+      "nuanceJa": "作ったプログラムをサーバーなどに反映し、動かせる状態にする。一般には「（部隊を）配置する」の意味。",
+      "exampleEn": "We deploy small changes to production several times a day.",
+      "exampleJa": "小さな変更を、1日に何度も本番環境に反映しています。"
+    },
+    "deprecate": {
+      "nuanceJa": "すぐには消さないが、今後削除する予定なので使わないよう告知する。リリースノートの定番表現。",
+      "exampleEn": "The old login method is deprecated and will be removed next year.",
+      "exampleJa": "旧ログイン方式は非推奨となり、来年削除される予定です。"
+    },
+    "design-doc": {
+      "nuanceJa": "実装前に、方針・構成・検討した代替案などをまとめてレビューを受ける文書。",
+      "exampleEn": "Please write a short design doc before you start the migration.",
+      "exampleJa": "移行作業を始める前に、短い設計書を書いてください。"
+    },
+    "disaster-recovery": {
+      "nuanceJa": "大規模な障害や災害に備え、別の拠点でシステムやデータを復旧する計画と仕組み。",
+      "exampleEn": "We test our disaster recovery plan twice a year.",
+      "exampleJa": "災害時の復旧計画を年に2回テストしています。"
+    },
+    "dogfooding": {
+      "nuanceJa": "eat your own dog food（自社のドッグフードを食べる）から。社員が先に使って問題を見つける。",
+      "exampleEn": "We have been dogfooding the new chat tool internally for a month.",
+      "exampleJa": "新しいチャットツールを、1か月前から社内で自ら使って試しています。"
+    },
+    "downtime": {
+      "nuanceJa": "障害やメンテナンスでシステムが使えない時間。計画的な停止は planned downtime と言う。",
+      "exampleEn": "The upgrade requires about thirty minutes of downtime on Saturday night.",
+      "exampleJa": "この更新には、土曜の夜に約30分のシステム停止が必要です。"
+    },
+    "end-to-end-testing": {
+      "nuanceJa": "E2E テストとも。利用者の操作を画面から最後まで再現し、全体が正しく動くかを確かめる。",
+      "exampleEn": "Our end-to-end testing covers sign-up, purchase, and cancellation.",
+      "exampleJa": "通しのテストでは、会員登録・購入・解約までを確認しています。"
+    },
+    "endpoint": {
+      "nuanceJa": "API の個々の機能に対応するURLなどの接続先。",
+      "exampleEn": "We added a new endpoint that returns the order history.",
+      "exampleJa": "注文履歴を返す新しい呼び出し先を追加しました。"
+    },
+    "epic": {
+      "nuanceJa": "アジャイル開発で、複数の user story を束ねた大きな単位。一般には「叙事詩」の意味。",
+      "exampleEn": "The checkout redesign is an epic with about twenty stories.",
+      "exampleJa": "購入手続きの刷新は、約20件の要件を含む大きなまとまりです。"
+    },
+    "failover": {
+      "nuanceJa": "主系が止まったときに、待機している予備系が処理を引き継ぐ仕組み。",
+      "exampleEn": "The failover worked, so users saw only a few seconds of errors.",
+      "exampleJa": "予備系への切り替えが機能したので、利用者が見たエラーは数秒だけでした。"
+    },
+    "feature-flag": {
+      "nuanceJa": "コードを入れたまま、設定で機能の表示を切り替える仕組み。未完成の機能を隠したり段階的に公開したりできる。",
+      "exampleEn": "The new search is behind a feature flag until testing is complete.",
+      "exampleJa": "テストが終わるまで、新しい検索は切り替えの仕組みで無効にしてあります。"
+    },
+    "firefighting": {
+      "nuanceJa": "消火活動のように、次々に起きる問題の対応に追われ、本来の仕事が進まない状態。",
+      "exampleEn": "The team spent the whole sprint firefighting instead of building features.",
+      "exampleJa": "チームは機能を作る代わりに、スプリント中ずっと目の前の問題対応に追われました。"
+    },
+    "five-nines": {
+      "nuanceJa": "9が5つ並ぶことから。停止が年間約5分以内という非常に高い可用性の目標。",
+      "exampleEn": "Five nines is expensive, so let's agree on what we really need.",
+      "exampleJa": "稼働率99.999%は費用がかかるので、本当に必要な水準を合意しましょう。"
+    },
+    "flaky-test": {
+      "nuanceJa": "コードを変えていないのに、成功したり失敗したりするテスト。信頼性を下げるため早めに直したい。",
+      "exampleEn": "The build failed again because of a flaky test, not a real bug.",
+      "exampleJa": "本当の不具合ではなく、結果が不安定なテストのせいでまたビルドが失敗しました。"
+    },
+    "functional-requirements": {
+      "nuanceJa": "システムが「何をするか」の要件。検索できる、帳票を出せる、など利用者から見える機能を定める。",
+      "exampleEn": "The functional requirements say users must be able to export reports.",
+      "exampleJa": "機能要件では、利用者が帳票を出力できることが求められています。"
+    },
+    "happy-path": {
+      "nuanceJa": "入力ミスやエラーが一切起きない理想的な処理の流れ。そこだけテストしても不十分という文脈でよく使う。",
+      "exampleEn": "We only tested the happy path, so error handling is still unknown.",
+      "exampleJa": "正常系の流れしかテストしていないので、エラー時の動きはまだ分かりません。"
+    },
+    "hardcode": {
+      "nuanceJa": "設定で変えられるべき値を、プログラムの中に固定で書き込む。後で変更しにくくなるため避けたい。",
+      "exampleEn": "Don't hardcode the tax rate; read it from the settings instead.",
+      "exampleJa": "税率をコードに直接書かず、設定から読み込むようにしてください。"
+    },
+    "horizontal-scaling": {
+      "nuanceJa": "scale out とも言う。1台の性能を上げる vertical scaling（scale up）と対になる。",
+      "exampleEn": "Horizontal scaling lets us add servers when traffic spikes during sales.",
+      "exampleJa": "台数を増やす方式なら、セール中にアクセスが急増してもサーバーを追加できます。"
+    },
+    "hotfix": {
+      "nuanceJa": "本番で起きた重大な不具合を、通常のリリースを待たずに直すための修正。",
+      "exampleEn": "We released a hotfix tonight for the login error.",
+      "exampleJa": "ログインエラーに対して、今夜緊急の修正をリリースしました。"
+    },
+    "incident": {
+      "nuanceJa": "サービスの品質を下げたり止めたりする出来事。対応の優先度を重大度（severity）で管理する。",
+      "exampleEn": "We opened a high-severity incident when payments started failing.",
+      "exampleJa": "決済が失敗し始めたので、重大度の高い障害として起票しました。"
+    },
+    "integration-testing": {
+      "nuanceJa": "複数の部品を組み合わせたときに、正しく連携して動くかを確かめるテスト。",
+      "exampleEn": "Integration testing showed that the two services use different date formats.",
+      "exampleJa": "結合テストで、2つのサービスが異なる日付形式を使っていることが分かりました。"
+    },
+    "it-works-on-my-machine": {
+      "nuanceJa": "他の環境で起きた不具合を認めない開発者の決まり文句。自虐や皮肉として使われることが多い。",
+      "exampleEn": "Saying it works on my machine doesn't help when production is down.",
+      "exampleJa": "本番が止まっているときに「自分の環境では動く」と言っても、何の助けにもなりません。"
+    },
+    "latency": {
+      "nuanceJa": "要求を送ってから応答が返るまでの時間。短いほど体感が速い。",
+      "exampleEn": "Moving the servers closer to users cut latency by half.",
+      "exampleJa": "サーバーを利用者の近くに移したことで、応答の遅れが半分になりました。"
+    },
+    "legacy-code": {
+      "nuanceJa": "昔に書かれ、仕様や作者が分からなくなったコード。テストがないため変更が怖い、という含みが強い。",
+      "exampleEn": "Nobody wants to touch the legacy code because it has no tests.",
+      "exampleJa": "テストがないので、誰もその古いコードに手を入れたがりません。"
+    },
+    "linting": {
+      "nuanceJa": "書式の乱れや誤りやすい書き方を、ツールで機械的に検出する。チェックするツールは linter と呼ぶ。",
+      "exampleEn": "The build failed at the linting step because of unused variables.",
+      "exampleJa": "未使用の変数があったため、コードの自動チェックの段階でビルドが失敗しました。"
+    },
+    "load-testing": {
+      "nuanceJa": "大量のアクセスを人工的に発生させ、性能や限界を確かめるテスト。",
+      "exampleEn": "Load testing showed the site slows down above five thousand users.",
+      "exampleJa": "負荷テストで、利用者が5000人を超えるとサイトが遅くなることが分かりました。"
+    },
+    "magic-number": {
+      "nuanceJa": "コード中に突然現れる、意味が分からない数値。名前の付いた定数に置き換えるのがよいとされる。",
+      "exampleEn": "Please replace the magic number with a named constant like MAX_RETRIES.",
+      "exampleJa": "意味の分からない数値を、MAX_RETRIES のような名前付きの定数に置き換えてください。"
+    },
+    "merge-conflict": {
+      "nuanceJa": "複数人が同じ箇所を別々に変更し、自動では統合できない状態。手で解消する必要がある。",
+      "exampleEn": "I need to resolve a merge conflict before my branch can be merged.",
+      "exampleJa": "自分の作業を取り込んでもらう前に、変更どうしの衝突を解消する必要があります。"
+    },
+    "microservices": {
+      "nuanceJa": "機能ごとに独立した小さなサービスを組み合わせる設計。個別に変更しやすい反面、運用は複雑になる。",
+      "exampleEn": "Moving to microservices let each team release on its own schedule.",
+      "exampleJa": "小さなサービスに分けた構成に移ったことで、各チームが独自の日程でリリースできるようになりました。"
+    },
+    "mock": {
+      "nuanceJa": "外部サービスなどの代わりに、決まった応答を返すよう作った代用品。動詞で「〜を偽物に置き換える」とも使う。",
+      "exampleEn": "We mock the payment service so tests don't charge real cards.",
+      "exampleJa": "テストで実際のカードに請求しないよう、決済サービスを偽物に置き換えています。"
+    },
+    "monolith": {
+      "nuanceJa": "全機能が1つのアプリにまとまった構成。必ずしも悪いものではなく、小規模なら管理しやすい。",
+      "exampleEn": "Our monolith is hard to change because every feature shares one database.",
+      "exampleJa": "すべての機能が1つのデータベースを共有しているため、当社の一体型システムは変更が難しいです。"
+    },
+    "non-functional-requirements": {
+      "nuanceJa": "システムが「どれだけうまく動くか」の要件。性能・可用性・セキュリティなど。後回しにされやすく、障害の原因になりがち。",
+      "exampleEn": "Response time under two seconds is one of our non-functional requirements.",
+      "exampleJa": "応答時間2秒以内は、非機能要件の1つです。"
+    },
+    "observability": {
+      "nuanceJa": "ログ・指標・処理の追跡などを使って、システムで何が起きているかを把握できること。監視より広い概念。",
+      "exampleEn": "Better observability would have helped us find the cause much faster.",
+      "exampleJa": "内部の状態をもっと把握できていれば、原因をずっと早く見つけられたでしょう。"
+    },
+    "on-call": {
+      "nuanceJa": "夜間や休日も、障害が起きたらすぐ対応できるよう待機する役割。",
+      "exampleEn": "I'm on-call this weekend, so I'll keep my laptop with me.",
+      "exampleJa": "今週末は障害対応の待機当番なので、ノートPCを持ち歩きます。"
+    },
+    "open-source": {
+      "nuanceJa": "誰でも利用・改変できるよう公開されたソフトウェア。無料でも利用条件（ライセンス）の確認は必要。",
+      "exampleEn": "Check the license before using any open source library in the product.",
+      "exampleJa": "製品で公開ソフトウェアのライブラリを使う前に、利用条件を確認してください。"
+    },
+    "outage": {
+      "nuanceJa": "予期せずサービスが使えなくなること。停電などインフラの停止にも使う。",
+      "exampleEn": "The two-hour outage affected all customers in Europe.",
+      "exampleJa": "2時間の障害による停止は、欧州のすべての顧客に影響しました。"
+    },
+    "pair-programming": {
+      "nuanceJa": "1人が書き、もう1人が隣で確認しながら一緒にコードを書く手法。教育や難しい作業で効果が大きい。",
+      "exampleEn": "We used pair programming to help the new engineer get up to speed.",
+      "exampleJa": "新しいエンジニアが早く慣れるよう、2人1組で開発しました。"
+    },
+    "patch": {
+      "nuanceJa": "不具合や脆弱性を直すための小さな更新。動詞で「修正を当てる」とも使う。一般には「つぎ当て」の意味。",
+      "exampleEn": "Please install the security patch on all servers this week.",
+      "exampleJa": "今週中に、すべてのサーバーにセキュリティの修正プログラムを適用してください。"
+    },
+    "post-mortem": {
+      "nuanceJa": "もとは「検死」。原因と再発防止策をまとめる。個人を責めない blameless な形で行うのが一般的。",
+      "exampleEn": "The post-mortem found that a missing alert delayed our response.",
+      "exampleJa": "障害後の振り返りで、警告が設定されていなかったために対応が遅れたと分かりました。"
+    },
+    "production": {
+      "nuanceJa": "実際の利用者が使っている環境。会話では prod と略すことも多い。一般には「生産」の意味。",
+      "exampleEn": "Please never test new scripts directly in production.",
+      "exampleJa": "新しいスクリプトを本番環境で直接試さないでください。"
+    },
+    "pull-request": {
+      "nuanceJa": "PR と略す。自分の変更を本流に取り込んでもらうよう依頼し、レビューを受ける仕組み。",
+      "exampleEn": "Please open a pull request and add two reviewers.",
+      "exampleJa": "変更の取り込み依頼を出して、レビュー担当を2人指定してください。"
+    },
+    "qa": {
+      "nuanceJa": "quality assurance の略。テストを担当するチームや工程そのものを指すことも多い。",
+      "exampleEn": "The release is waiting for sign-off from QA.",
+      "exampleJa": "リリースは、品質保証チームの承認待ちです。"
+    },
+    "quick-and-dirty": {
+      "nuanceJa": "品質より速さを優先した、とりあえずの作り方。後で作り直す前提であることが多い。",
+      "exampleEn": "This is a quick and dirty script, so don't use it in production.",
+      "exampleJa": "これは急ごしらえのスクリプトなので、本番では使わないでください。"
+    },
+    "refactor": {
+      "nuanceJa": "外から見た動作は変えずに、読みやすさや保守性を上げるためにコードを書き直す。",
+      "exampleEn": "Let's refactor this module before adding the new payment method.",
+      "exampleJa": "新しい決済方法を追加する前に、この機能のコードを整理しましょう。"
+    },
+    "regression": {
+      "nuanceJa": "修正や機能追加の影響で、以前は動いていた機能が壊れる現象。日本の現場では「デグレ」と呼ぶことが多い。",
+      "exampleEn": "The latest release caused a regression in the export feature.",
+      "exampleJa": "最新のリリースで、出力機能にデグレが発生しました。"
+    },
+    "release-candidate": {
+      "nuanceJa": "RC と略す。重大な問題が見つからなければそのまま正式版になる版。",
+      "exampleEn": "The second release candidate fixed all the critical bugs.",
+      "exampleJa": "2つ目のリリース候補版で、重大な不具合はすべて修正されました。"
+    },
+    "release-notes": {
+      "nuanceJa": "新しい版で何が追加・修正・変更されたかを利用者向けにまとめた文書。",
+      "exampleEn": "Please list the known issues in the release notes as well.",
+      "exampleJa": "既知の問題も、リリースの変更点の説明に記載してください。"
+    },
+    "repro": {
+      "nuanceJa": "reproduction / reproduce の略。名詞でも動詞でも使い、不具合チケットで頻出。",
+      "exampleEn": "I can't repro the issue on my side; can you share the exact steps?",
+      "exampleJa": "こちらでは不具合を再現できません。正確な手順を共有してもらえますか。"
+    },
+    "requirements-definition": {
+      "nuanceJa": "システムで何を実現するかを利用者と合意して文書にする工程。英語圏では requirements gathering や requirements analysis とも言う。",
+      "exampleEn": "We will spend two weeks on requirements definition with the business team.",
+      "exampleJa": "業務チームと一緒に、要件定義に2週間をかける予定です。"
+    },
+    "rollback": {
+      "nuanceJa": "リリース後に問題が出たとき、前の正常な版に戻すこと。動詞は roll back と2語で書く。",
+      "exampleEn": "If errors increase after release, we will do a rollback immediately.",
+      "exampleJa": "リリース後にエラーが増えたら、すぐに元の版に戻します。"
+    },
+    "rubber-duck-debugging": {
+      "nuanceJa": "ゴムのアヒルに向かってコードを1行ずつ説明するうちに、自分で誤りに気づく手法から。",
+      "exampleEn": "Rubber duck debugging helped me find the bug while explaining it to a colleague.",
+      "exampleJa": "同僚に説明しているうちに、自分で不具合の原因に気づくことができました。"
+    },
+    "runbook": {
+      "nuanceJa": "障害対応や定型作業の手順を、誰でも実行できるようにまとめた文書。",
+      "exampleEn": "Follow the runbook to restart the service if the alert fires.",
+      "exampleJa": "警告が出たら、運用手順書に従ってサービスを再起動してください。"
+    },
+    "sandbox": {
+      "nuanceJa": "砂場のように、何をしても本番に影響しない試験用の環境。外部サービスの試験用アカウントにも使う。",
+      "exampleEn": "You can try the new API safely in the sandbox first.",
+      "exampleJa": "新しいAPIは、まず隔離された試験環境で安全に試せます。"
+    },
+    "schema": {
+      "nuanceJa": "データベースの表や項目、型などの設計。変更すると既存データの移行が必要になることがある。",
+      "exampleEn": "Adding this field requires a schema change and a data migration.",
+      "exampleJa": "この項目を追加するには、データ構造の変更とデータ移行が必要です。"
+    },
+    "sequence-diagram": {
+      "nuanceJa": "部品どうしがどの順番でやり取りするかを時系列で表す図。",
+      "exampleEn": "A sequence diagram would make the login flow much easier to follow.",
+      "exampleJa": "シーケンス図があれば、ログインの流れがずっと分かりやすくなります。"
+    },
+    "shift-left": {
+      "nuanceJa": "工程表を左から右へ書いたときに「左＝前の工程」へ移すことから。問題を早く安く見つけるのが目的。",
+      "exampleEn": "We want to shift left on security by reviewing designs before coding.",
+      "exampleJa": "コードを書く前に設計を確認して、セキュリティ対策を工程の早い段階に移したいと考えています。"
+    },
+    "ship": {
+      "nuanceJa": "一般には「出荷する」。開発では利用者に届けることを指し、完璧より出すことを重視する文脈でよく使う。",
+      "exampleEn": "Let's ship the basic version now and improve it next month.",
+      "exampleJa": "今は基本版をリリースして、来月改善しましょう。"
+    },
+    "single-point-of-failure": {
+      "nuanceJa": "SPOF と略す。設備だけでなく、特定の担当者に頼りきった状態にも使う。",
+      "exampleEn": "The only database server is a single point of failure for the whole service.",
+      "exampleJa": "1台しかないデータベースサーバーは、そこが止まるとサービス全体が止まる箇所です。"
+    },
+    "sla": {
+      "nuanceJa": "service level agreement の略。稼働率や応答時間などを契約で約束し、守れなければ返金などが発生する。",
+      "exampleEn": "Our SLA promises a response within one hour for critical issues.",
+      "exampleJa": "当社のサービス品質の合意では、重大な問題に1時間以内に対応すると約束しています。"
+    },
+    "smoke-test": {
+      "nuanceJa": "電源を入れて煙が出ないかを見る、が語源。リリース直後などに主要機能だけ素早く確かめる。",
+      "exampleEn": "Run a quick smoke test after each deployment to production.",
+      "exampleJa": "本番に反映するたびに、最低限動くかを簡単に確認してください。"
+    },
+    "spaghetti-code": {
+      "nuanceJa": "処理の流れが複雑に絡み合い、どこを直せばよいか分からない状態を皮肉った言葉。",
+      "exampleEn": "Years of quick fixes turned the old module into spaghetti code.",
+      "exampleJa": "長年の場当たり的な修正で、古い機能は絡み合って読めないコードになってしまいました。"
+    },
+    "spec": {
+      "nuanceJa": "specification の略。会話では specs と複数形でもよく使う。",
+      "exampleEn": "The current behavior does not match the spec, so it is a bug.",
+      "exampleJa": "現在の動作は仕様と一致していないので、不具合です。"
+    },
+    "spike": {
+      "nuanceJa": "アジャイル開発で、見積もりや方針決定に必要な不明点を調べるために時間を区切って行う作業。",
+      "exampleEn": "Let's do a two-day spike to see if the new library fits our needs.",
+      "exampleJa": "新しいライブラリが要件に合うか、2日間の技術調査をしましょう。"
+    },
+    "staging-environment": {
+      "nuanceJa": "本番とほぼ同じ構成で、リリース前の最終確認に使う環境。単に staging とも言う。",
+      "exampleEn": "Please verify the fix in the staging environment before we release it.",
+      "exampleJa": "リリースする前に、本番前の検証環境で修正を確認してください。"
+    },
+    "story-points": {
+      "nuanceJa": "時間ではなく、他の作業と比べた大きさを点数で見積もる。チーム間での比較には向かない。",
+      "exampleEn": "We usually finish about thirty story points per sprint.",
+      "exampleJa": "私たちは通常、スプリントごとに約30ポイント分の作業を終えます。"
+    },
+    "test-case": {
+      "nuanceJa": "入力・手順・期待する結果をセットにした、1つひとつの確認項目。",
+      "exampleEn": "Please add a test case for an empty password.",
+      "exampleJa": "パスワードが空の場合のテスト項目を追加してください。"
+    },
+    "test-coverage": {
+      "nuanceJa": "コード全体のうち、テストで実行された部分の割合。高ければ安心というわけではない点に注意。",
+      "exampleEn": "Test coverage dropped to sixty percent after the big refactor.",
+      "exampleJa": "大規模なコード整理の後、テストで確認できている範囲が6割に下がりました。"
+    },
+    "throughput": {
+      "nuanceJa": "一定時間にどれだけの件数を処理できるか。チームの作業量にも使う。",
+      "exampleEn": "The new queue doubled our throughput to two thousand orders per minute.",
+      "exampleJa": "新しい待ち行列の仕組みで、処理量が倍の毎分2000件になりました。"
+    },
+    "tightly-coupled": {
+      "nuanceJa": "一方を変えるともう一方も直す必要がある状態。反対は loosely coupled（疎結合）。",
+      "exampleEn": "The billing and order modules are tightly coupled, so changes are risky.",
+      "exampleJa": "請求と注文の機能は密に依存し合っているので、変更にはリスクがあります。"
+    },
+    "toil": {
+      "nuanceJa": "一般には「苦役」。自動化できるのに手でやっている、価値の低い定型作業を指す。",
+      "exampleEn": "Automating the certificate renewal removed a lot of toil for the team.",
+      "exampleJa": "証明書の更新を自動化したことで、チームの手作業が大幅に減りました。"
+    },
+    "uat": {
+      "nuanceJa": "user acceptance testing の略。実際の利用者が、業務で使えるかを最終確認するテスト。",
+      "exampleEn": "The business team will start UAT next Monday.",
+      "exampleJa": "業務チームは来週月曜からユーザー受け入れテストを始めます。"
+    },
+    "unit-testing": {
+      "nuanceJa": "関数やクラスなど、最小単位の部品が正しく動くかを個別に確かめるテスト。",
+      "exampleEn": "Unit testing caught the rounding error before the code reached QA.",
+      "exampleJa": "品質保証チームに渡る前に、単体テストで端数処理の誤りが見つかりました。"
+    },
+    "uptime": {
+      "nuanceJa": "システムが正常に動いていた時間。割合で示すことが多く、downtime の反対。",
+      "exampleEn": "Our team achieved 99.9 percent uptime last quarter.",
+      "exampleJa": "私たちのチームは前四半期、稼働率99.9%を達成しました。"
+    },
+    "user-story": {
+      "nuanceJa": "アジャイル開発で、「〈利用者〉として〈目的〉のために〈機能〉がほしい」という形で書く短い要件。",
+      "exampleEn": "Please split this user story into smaller ones before the sprint.",
+      "exampleJa": "スプリントの前に、この利用者視点の要件を小さく分割してください。"
+    },
+    "wireframe": {
+      "nuanceJa": "色や装飾を省き、画面の要素の配置だけを示した簡単な図。デザインの前に合意を取るために使う。",
+      "exampleEn": "Let's agree on the wireframe before the designers add colors.",
+      "exampleJa": "デザイナーが色を付ける前に、画面の骨組みについて合意しましょう。"
+    },
+    "workaround": {
+      "nuanceJa": "根本的な解決ではなく、問題を一時的に避ける方法。恒久対策までのつなぎとして使う。",
+      "exampleEn": "As a workaround, users can download the file from the old page.",
+      "exampleJa": "回避策として、利用者は古いページからファイルをダウンロードできます。"
+    },
+    "yak-shaving": {
+      "nuanceJa": "ある作業のために別の作業が必要になり、それがさらに別の作業を呼ぶ…と本題からどんどん離れていく状態。",
+      "exampleEn": "I spent all morning yak shaving just to get the test environment running.",
+      "exampleJa": "テスト環境を動かすだけのために、午前中ずっと本題と関係ない準備作業に追われました。"
+    }
+  }
+}
