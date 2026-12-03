@@ -11,9 +11,9 @@ describe("src/data/terms.json", () => {
     expect(r.errors).toEqual([]);
   });
 
-  it("カテゴリ1〜8すべてに用語がある（カテゴリ9は Ph2.0 の公開時に追加）", () => {
+  it("カテゴリ1〜9すべてに用語がある", () => {
     const cats = new Set((termsFile.terms as Term[]).map((t) => t.category));
-    for (const c of CATEGORY_IDS.filter((c) => c !== "system-dev")) expect(cats.has(c)).toBe(true);
+    for (const c of CATEGORY_IDS) expect(cats.has(c)).toBe(true);
   });
 
   it("カテゴリ順 → id 順に並んでいる", () => {

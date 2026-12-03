@@ -253,3 +253,27 @@ PRD v2.0（F-17、決定事項18〜22）で追加・変更した部分のST。�
 | ST-L07 | 用語一覧の応答 | 500語で、検索の入力・絞り込みの切り替えが体感で即時（入力から表示の更新まで p95 100ms 以内を目安に計測） | `tests/st/` |
 | ST-CD02 | データ | 500語・全用語に難易度・カテゴリ9が100語前後・難易度の割合（V-9 の警告の有無）を、配信するデータで確認する | `tests/unit/content-data.test.ts` |
 
+
+### 11.3 実施結果（2026-12-03、本番 `edbdacb`）
+
+content PR #35 がプレビューでの差分STの前にマージされたため、差分STは**本番**（https://jargon-drill.vercel.app）に対して行った。11.2 のうち E2E で確認するケースは、`tests/st/ph2.spec.ts` にも本番向けの確認を加えた（ST-L01〜L05・L07）。
+
+| 項目 | 結果 |
+| --- | --- |
+| ST（`npm run test:st`、本番に対して） | 161件成功、24件スキップ（対象外のプロジェクト）、**失敗1件（ST-D02、下の指摘1）** |
+| ST-R02（R-1、`test:st:perf`） | p95：chromium-mobile 13ms・desktop 15ms・iPhone 15 8ms・iPhone SE 6ms。CPU 4倍低速化で 67ms・77ms（目標 100ms 以内）。WebKit は低速化の計測対象外 |
+| ST-L07（用語一覧 500語の応答、`test:st:perf`） | 検索の入力・難易度の絞り込みの切り替え（表示が変わる操作22回）の p95：chromium-mobile 24ms・desktop 26ms・iPhone 15 41ms・iPhone SE 45ms（目安 100ms 以内） |
+| ST-P02 転送量（圧縮後・HTML とフォントを含む） | / 192KB、/quiz 260KB、/review 258KB、/terms 283KB、/synonyms 259KB、/synonyms/talk-later 186KB、/stories 183KB、/stories/whose-strawman 188KB（目標：ホーム 230KB・ほか 320KB 以内）。うち JS は / 149KB、用語を使うページ 218〜224KB |
+| ST-P01 Lighthouse（モバイル既定・各3回の中央値） | / LCP 910ms・CLS 0・スコア100、**/quiz?src=all&n=10 LCP 2,111ms**・CLS 0・99、/review LCP 914ms・CLS 0.008・100、/terms LCP 1,221ms・CLS 0・100（目標 LCP 2.0s 以内。**/quiz が超過：下の指摘2**） |
+| ST-D01（データ） | 500語、カテゴリ1〜8は各50語・カテゴリ9は100語、★159語。V-1〜V-10 のエラーなし。警告は V-6 の1件（net-net と at-the-end-of-the-day の意味が同じ。別カテゴリなので同じ問題には並ばない） |
+| ST-CD02 | 500語・全用語に難易度・カテゴリ9が100語。V-9 の警告なし（初級 22.6%・中級 40.6%・上級 27.0%・超上級 9.8%） |
+| ST-D03（意味が近い候補） | 194組を抽出（`st-results/st-d03-similar-pairs.json`）。判断はオーナー |
+| ユニット（`npm run check`） | 118件成功 |
+
+#### 指摘（オーナー判断）
+
+1. **ST-D02：意味に英字を含む用語が12語ある。** ST の規約（「意味に英字を含まない」）に反する。コンテンツ規約（[content-guidelines.md](content-guidelines.md) 3章）は「用語の英語を含まない」なので、規約の間で食い違いがある。
+   - 該当：dial-in・hop-on-a-call（Web）、go-to-market（GTM）、digital-transformation（DX）、disaster-recovery（DR）、endpoint（API）、shadow-it（IT）、ai-readiness・ai-washing・explainability・generative-ai・responsible-ai（AI）
+   - 決めること：(a) 意味を書き換える（content/ PR）か、(b) 一般的な略語（AI・IT・API・Web など）は許すように ST の規約を直すか。generative-ai「生成AI」と ai-readiness・ai-washing・responsible-ai は、用語の英語（AI）そのものを含む。
+2. **ST-P01：/quiz の LCP が 2,111ms（3回とも 2.11〜2.12s）で、目標の 2.0s を約0.1s 超えた。** LCP の要素は出題の見出し（クライアントで描画）で、用語データを含む JS（約224KB）の読み込みを待つ。[ADR 0007](adr/0007-term-data-500.md) では、目標を超えた場合は案B（解説を分けて後から読み込む）を行い、その前に設計書を更新する PR を出すことになっている。
+   - 決めること：案B に進むか、目標値の扱いを見直すか（ほかのページと転送量・R-1 は目標内）。
