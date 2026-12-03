@@ -103,13 +103,14 @@ test.describe("ST 4.6 データ", () => {
     for (const t of TERMS) await expect(page.getByRole("button", { name: new RegExp(t.term.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")) }).first()).toBeAttached();
   });
 
-  test("ST-D02 コンテンツ規約の機械チェック（意味30字以内・英字なし、例文8〜20語、カテゴリ8の一般的な意味）", async ({ browserName }, info) => {
+  test("ST-D02 コンテンツ規約の機械チェック（意味30字以内・英字なし〔略語は可〕、例文8〜20語、カテゴリ8の一般的な意味）", async ({ browserName }, info) => {
     void browserName;
     test.skip(!isProject(info, "chromium-desktop"), "データ確認は1環境で実施");
     const bad: string[] = [];
     for (const t of TERMS) {
       if ([...t.meaningJa].length > 30) bad.push(`${t.id}: 意味が30字超`);
-      if (/[A-Za-z]/.test(t.meaningJa)) bad.push(`${t.id}: 意味に英字`);
+      // 一般的な略語（大文字2字以上・Web）は許す（2026-12-03 オーナー判断、st-plan.md ST-D02）
+      if (/[A-Za-z]/.test(t.meaningJa.replace(/\b[A-Z]{2,}\b|Web/g, ""))) bad.push(`${t.id}: 意味に英字`);
       const w = t.exampleEn.trim().split(/\s+/).length;
       if (w < 8 || w > 20) bad.push(`${t.id}: 例文 ${w}語`);
       if (t.category === "business-usage" && !t.generalMeaningJa) bad.push(`${t.id}: 一般的な意味なし`);
