@@ -105,9 +105,11 @@ function useTermDetails() {
     const d = state.details?.[t.id];
     return d ? joinTerm(t, d) : t;
   };
-  // 読み込めなかったときは、次に回答したときにやり直す
+  // 読み込めなかったときは、次に回答したとき・結果画面を開いたときにやり直す。その間は「読み込んでいます…」に戻す
   const retry = () => {
-    if (state.error) load();
+    if (!state.error) return;
+    setState((s) => ({ ...s, error: false }));
+    load();
   };
   return { withDetail, error: state.error, retry };
 }
@@ -156,6 +158,7 @@ function QuizSession({
   const next = () => {
     if (phase !== "answered") return;
     if (index + 1 >= total) {
+      details.retry(); // 振り返りに解説を出す
       setResultAt(performance.now());
       setPhase("result");
     } else {

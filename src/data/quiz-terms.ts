@@ -3,7 +3,7 @@
 import quizFile from "./term-quiz.json";
 import synonymExclusionsFile from "./synonym-exclusions.json";
 import type { ExclusionPair } from "./exclusions";
-import type { QuizTerm, TermDetail } from "./types";
+import type { QuizTerm, TermDetail, TermDetailsFile } from "./types";
 
 export const QUIZ_TERMS: readonly QuizTerm[] = quizFile.terms as QuizTerm[];
 
@@ -20,7 +20,7 @@ let pending: Promise<TermDetails> | null = null;
 /** 解説を読み込む（別の JS ファイル。読み込み済みならすぐ返る）。失敗したら次の呼び出しでやり直す */
 export function loadTermDetails(): Promise<TermDetails> {
   pending ??= import("./term-details.json").then(
-    (m) => (m.default as { details: TermDetails }).details,
+    (m) => (m.default as TermDetailsFile).details,
     (e: unknown) => {
       pending = null;
       throw e;

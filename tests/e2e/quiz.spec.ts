@@ -196,13 +196,13 @@ test("解説が届く前に回答しても正誤と意味がすぐ出て、届�
   const panel = page.getByRole("region", { name: "解説" });
   await expect(panel.getByText("× 不正解")).toBeVisible();
   await expect(panel.getByText("意味", { exact: true })).toBeVisible();
-  await expect(panel.getByRole("status")).toHaveText("解説を読み込んでいます…");
+  await expect(panel.getByText("解説を読み込んでいます…")).toBeVisible();
   await expect(panel.getByText("ニュアンス")).toHaveCount(0);
 
   release();
   await expect(panel.getByText("ニュアンス")).toBeVisible();
   await expect(panel.getByText("例文", { exact: true })).toBeVisible();
-  await expect(panel.getByRole("status")).toHaveCount(0);
+  await expect(panel.getByText("解説を読み込んでいます…")).toHaveCount(0);
 });
 
 test("解説を読み込めないときは案内が出てクイズを続けられ、次の回答で読み込み直す", async ({ page }) => {
@@ -224,4 +224,24 @@ test("解説を読み込めないときは案内が出てクイズを続けら�
   fail = false;
   await answer(page, true);
   await expect(panel.getByText("ニュアンス")).toBeVisible();
+});
+
+test("最後まで解説を読み込めなくても、結果画面を開くときに読み込み直して振り返りに解説が出る", async ({ page }) => {
+  let fail = true;
+  await page.route("**/_next/static/chunks/**", async (route) => {
+    const res = await route.fetch();
+    const body = await res.text();
+    if (fail && body.includes(NUANCE_MARKER)) return route.abort();
+    await route.fulfill({ response: res, body });
+  });
+  await page.goto("/quiz?src=all&n=5");
+  for (let i = 1; i <= 5; i++) {
+    await answer(page, i !== 1);
+    if (i < 5) await page.keyboard.press("Enter");
+  }
+  await expect(page.getByRole("region", { name: "解説" }).getByRole("status")).toBeVisible();
+  fail = false;
+  await page.keyboard.press("Enter");
+  const review = page.getByRole("region", { name: "振り返り" });
+  await expect(review.getByText("ニュアンス").first()).toBeVisible();
 });

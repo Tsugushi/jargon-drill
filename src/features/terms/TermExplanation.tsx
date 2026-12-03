@@ -108,8 +108,8 @@ export function TermExplanation({
           <SpeakButton text={detail.exampleEn} label="例文" size="sm" />
         </div>
       ) : (
-        // 解説が届く前に回答したとき（screens.md S-3「解説の読み込み」）
-        <p role="status" className="rounded-xl bg-bg p-3 text-sm text-muted">
+        // 解説が届く前に回答したとき（screens.md S-3「解説の読み込み」）。読み込み中は通知せず、失敗だけ知らせる
+        <p role={detailError ? "status" : undefined} className="rounded-xl bg-bg p-3 text-sm text-muted">
           {detailError ? "解説を読み込めませんでした（通信を確認してください）" : "解説を読み込んでいます…"}
         </p>
       )}
