@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { CATEGORIES, TERMS, type CategoryId, type Term } from "@/data";
+import { CATEGORIES, DIFFICULTIES, HAS_DIFFICULTY, TERMS, type CategoryId, type Difficulty, type Term } from "@/data";
 import { RateToggle } from "@/features/speech/SpeakButton";
 import { TermRow } from "./TermRow";
 import type { SynonymLink } from "./TermExplanation";
@@ -17,10 +17,14 @@ export function matchesQuery(term: Term, query: string): boolean {
   );
 }
 
+// 用語が0語のカテゴリ（Ph2.0 の公開前のカテゴリ9）はチップを出さない
+const VISIBLE_CATEGORIES = CATEGORIES.filter((c) => TERMS.some((t) => t.category === c.id));
+
 /** S-6 用語一覧 */
 export function TermList({ synonymsByTerm = {} }: { synonymsByTerm?: Record<string, SynonymLink[]> }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryId | "all">("all");
+  const [level, setLevel] = useState<Difficulty | "all">("all");
   const [starOnly, setStarOnly] = useState(false);
   const [hash, setHash] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -44,7 +48,11 @@ export function TermList({ synonymsByTerm = {} }: { synonymsByTerm?: Record<stri
   }, [hash]);
 
   const filtered = TERMS.filter(
-    (t) => (category === "all" || t.category === category) && (!starOnly || t.important) && matchesQuery(t, query),
+    (t) =>
+      (category === "all" || t.category === category) &&
+      (level === "all" || t.difficulty === level) &&
+      (!starOnly || t.important) &&
+      matchesQuery(t, query),
   );
 
   const chip = (active: boolean) =>
@@ -71,7 +79,7 @@ export function TermList({ synonymsByTerm = {} }: { synonymsByTerm?: Record<stri
         <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={chip(category === "all")}>
           すべて
         </button>
-        {CATEGORIES.map((c) => (
+        {VISIBLE_CATEGORIES.map((c) => (
           <button
             key={c.id}
             type="button"
@@ -87,6 +95,20 @@ export function TermList({ synonymsByTerm = {} }: { synonymsByTerm?: Record<stri
           <StarIcon filled className="mr-1 text-on-accent-soft" />のみ
         </button>
       </div>
+      {/* 難易度の絞り込み（Ph2.0。1つ選択）。全用語に難易度が付くまでは出さない */}
+      {HAS_DIFFICULTY ? (
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="難易度で絞り込む">
+          <span className="text-[13px] font-bold text-muted">難易度</span>
+          <button type="button" aria-pressed={level === "all"} onClick={() => setLevel("all")} className={chip(level === "all")}>
+            すべて
+          </button>
+          {DIFFICULTIES.map((d) => (
+            <button key={d.id} type="button" aria-pressed={level === d.id} onClick={() => setLevel(d.id)} className={chip(level === d.id)}>
+              {d.name}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {filtered.length === 0 ? (
         <p className="py-8 text-center text-muted">該当する用語がありません</p>
@@ -107,6 +129,7 @@ export function TermList({ synonymsByTerm = {} }: { synonymsByTerm?: Record<stri
                     anchor
                     synonymLinks={synonymsByTerm[t.id]}
                     defaultOpen={hash === t.id}
+                    showDifficulty
                     prefix={<span role={t.important ? "img" : undefined} className="w-4 shrink-0 text-on-accent-soft" aria-label={t.important ? "重要表現" : undefined}>{t.important ? <StarIcon filled /> : null}</span>}
                   />
                 ))}

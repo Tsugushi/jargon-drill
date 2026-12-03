@@ -1,43 +1,15 @@
 // 出題・誤答選択・採点（docs/basic-design.md 6.2）。React に依存しない純粋関数だけを置く。
-import type { CategoryId } from "@/data/categories";
 import { SYNONYM_EXCLUSION_PAIRS } from "@/data";
 import { buildExclusionMap, type ExclusionPair } from "@/data/exclusions";
 import type { Term } from "@/data/types";
 import { shuffle, type Rng } from "@/lib/random";
+import { selectPool, type PoolSource, type QuizSetup } from "./setup";
 
-export const QUESTION_COUNTS = [5, 10, 20] as const;
-export type QuestionCount = (typeof QUESTION_COUNTS)[number];
-export type QuizSource = "all" | "review" | "bookmarks";
-
-export type QuizSetup = {
-  src: QuizSource;
-  categories: CategoryId[]; // 空配列 = すべて（src=all のときだけ有効）
-  importantOnly: boolean; // src=all のときだけ有効
-  count: QuestionCount;
-};
-
-export const DEFAULT_SETUP: QuizSetup = { src: "all", categories: [], importantOnly: false, count: 10 };
+// 条件と絞り込みは setup.ts（ホームが用語データを読まないよう分けている）
+export * from "./setup";
 
 export type Choice = { termId: string; text: string };
 export type Question = { term: Term; choices: Choice[]; correctIndex: number };
-
-/** 学習履歴のうち出題に必要な部分 */
-export type PoolSource = { reviewIds: readonly string[]; bookmarkIds: readonly string[] };
-
-export function selectPool(terms: readonly Term[], setup: QuizSetup, source: PoolSource): Term[] {
-  if (setup.src === "review") {
-    const ids = new Set(source.reviewIds);
-    return terms.filter((t) => ids.has(t.id));
-  }
-  if (setup.src === "bookmarks") {
-    const ids = new Set(source.bookmarkIds);
-    return terms.filter((t) => ids.has(t.id));
-  }
-  const cats = new Set(setup.categories);
-  return terms.filter(
-    (t) => (cats.size === 0 || cats.has(t.category)) && (!setup.importantOnly || t.important),
-  );
-}
 
 /**
  * 4択の選択肢を作る。誤答は同カテゴリ優先、足りなければ他カテゴリから補う。

@@ -13,6 +13,7 @@ import { TermExplanation } from "@/features/terms/TermExplanation";
 import { TermRow } from "@/features/terms/TermRow";
 import { buildQuestions, buildQuizSet, type QuizSet, type QuizSetup } from "./engine";
 import { parseSetup } from "./query";
+import { DifficultyLabel } from "@/components/ui/DifficultyLabel";
 import { StarIcon } from "@/components/ui/StarIcon";
 
 const noopSubscribe = () => () => {};
@@ -212,6 +213,7 @@ function QuizSession({
               <StarIcon filled />
             </span>
           ) : null}
+          <DifficultyLabel level={q.term.difficulty} className="ml-2 align-middle" />
         </p>
         <div className="flex items-center justify-center gap-3">
           <h1 ref={questionHeadingRef} tabIndex={-1} className="text-[32px] leading-tight font-bold tracking-tight outline-none" lang="en">

@@ -76,6 +76,22 @@ describe("progress store", () => {
     expect(Object.keys(p.stats)).toEqual(["a"]);
     expect(p.settings).toEqual({ speechRate: "slow", lastSetup: { categories: ["meeting"], importantOnly: true, count: 10 } });
     expect(migrate({ version: 2 })).toBeNull();
+  });
+
+  it("migrate：lastSetup.levels（Ph2.0）は不正値を捨て、ない・すべてなら省略（＝すべて）", () => {
+    const withLevels = (levels: unknown) =>
+      migrate({
+        version: 1,
+        review: {},
+        bookmarks: {},
+        stats: {},
+        settings: { speechRate: "normal", lastSetup: { categories: [], importantOnly: false, count: 10, levels } },
+      })!.settings.lastSetup;
+    expect(withLevels(["expert", "nope", "beginner"])?.levels).toEqual(["beginner", "expert"]);
+    expect(withLevels(undefined)).not.toHaveProperty("levels");
+    expect(withLevels("expert")).not.toHaveProperty("levels");
+    expect(withLevels(["nope"])).not.toHaveProperty("levels");
+    expect(withLevels(["beginner", "intermediate", "advanced", "expert"])).not.toHaveProperty("levels");
     expect(migrate("nope")).toBeNull();
   });
 });

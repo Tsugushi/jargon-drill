@@ -1,5 +1,6 @@
 // Notion用語DBのページ → Term への変換（docs/data-model.md 3章）。副作用のない関数だけを置く。
 import { categoryIdFromName, CATEGORY_IDS } from "../src/data/categories";
+import { difficultyIdFromName } from "../src/data/difficulty";
 import type { ExclusionPair } from "../src/data/exclusions";
 import type { Term, TermsFile } from "../src/data/types";
 import { validateTerms } from "../src/data/validate";
@@ -29,6 +30,7 @@ export const PROP = {
   exampleJa: "例文の和訳",
   category: "カテゴリ",
   important: "重要",
+  difficulty: "難易度", // Ph2.0
   regional: "地域差",
   related: "類義語・関連表現",
   exclusions: "誤答除外",
@@ -123,6 +125,13 @@ export function mapPagesToTerms(pages: readonly NotionPage[]): MapResult {
       category,
       important: checkbox(props[PROP.important]),
     };
+    // 難易度（Ph2.0）：空欄は「なし」（移行期間。V-10）。不明な表示名は書き出さずに警告する
+    const difficultyLabel = selectName(props[PROP.difficulty]);
+    if (difficultyLabel) {
+      const difficulty = difficultyIdFromName(difficultyLabel);
+      if (difficulty) term.difficulty = difficulty;
+      else warnings.push(`[${id}] 不明な難易度「${difficultyLabel}」のため、難易度なしとして扱います`);
+    }
     const general = text(props[PROP.general]);
     if (general) term.generalMeaningJa = general;
     const regional = text(props[PROP.regional]);

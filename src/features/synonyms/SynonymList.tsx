@@ -59,7 +59,7 @@ export function SynonymList({ cards }: { cards: SynonymCard[] }) {
         <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={chip(category === "all")}>
           すべて
         </button>
-        {CATEGORIES.map((c) => (
+        {CATEGORIES.filter((c) => cards.some((g) => g.category === c.id)).map((c) => (
           <button
             key={c.id}
             type="button"

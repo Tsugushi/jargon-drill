@@ -1,4 +1,5 @@
 import type { CategoryId } from "./categories";
+import type { Difficulty } from "./difficulty";
 
 // 用語（docs/data-model.md 2.1）
 export type Term = {
@@ -11,10 +12,14 @@ export type Term = {
   exampleJa: string;
   category: CategoryId;
   important: boolean;
+  difficulty?: Difficulty; // Ph2.0。公開までの移行期間は省略可（data-model.md V-10）
   regionalNoteJa?: string;
   related?: string[];
   distractorExclusions?: string[];
 };
+
+/** 用語の索引（data-model.md 2.5）。ホームはこれだけを読み、全用語は読まない（ADR 0007） */
+export type TermFacet = Pick<Term, "id" | "category" | "important" | "difficulty">;
 
 export type TermsFile = {
   schemaVersion: 1;

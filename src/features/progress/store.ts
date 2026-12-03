@@ -1,7 +1,8 @@
 // 学習履歴の保存（docs/basic-design.md 6.4、data-model.md 4章）。
 // localStorage の1キーに保存。使えない・壊れている場合もアプリは動き続ける。
 import { CATEGORY_IDS } from "@/data/categories";
-import { QUESTION_COUNTS } from "@/features/quiz/engine";
+import { normalizeLevels } from "@/data/difficulty";
+import { QUESTION_COUNTS } from "@/features/quiz/setup";
 import { emptyProgress, type Progress } from "./review";
 
 export const STORAGE_KEY = "jargon-drill:progress";
@@ -51,6 +52,9 @@ export function migrate(raw: unknown): Progress | null {
       importantOnly: ls.importantOnly === true,
       count: count as 5 | 10 | 20,
     };
+    // Ph2.0：ない・不正な値はすべての難易度（version は 1 のまま）
+    const levels = Array.isArray(ls.levels) ? normalizeLevels(ls.levels) : [];
+    if (levels.length) settings.lastSetup.levels = levels;
   }
   return { version: 1, review, bookmarks, stats, settings };
 }

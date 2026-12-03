@@ -3,28 +3,43 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
-import { CATEGORIES, TERMS, type CategoryId } from "@/data";
+import { CATEGORIES, type CategoryId } from "@/data/categories";
+import { DIFFICULTIES, DIFFICULTY_IDS, normalizeLevels, type Difficulty } from "@/data/difficulty";
+import type { TermFacet } from "@/data/types";
 import { useProgress } from "@/features/progress/useProgress";
-import { DEFAULT_SETUP, QUESTION_COUNTS, selectPool, type QuizSetup } from "./engine";
 import { toQuery } from "./query";
+import { DEFAULT_SETUP, QUESTION_COUNTS, selectPool, type QuizSetup } from "./setup";
 import { StarIcon } from "@/components/ui/StarIcon";
 
-type Draft = Pick<QuizSetup, "categories" | "importantOnly" | "count">;
+type Draft = Pick<QuizSetup, "categories" | "levels" | "importantOnly" | "count">;
 
-/** S-1 ホーム（セット設定） */
-export function HomeSetup() {
+/**
+ * S-1 ホーム（セット設定）。
+ * 全用語ではなく索引（facets）だけを受け取って数える（ADR 0007）。
+ * hasDifficulty が false（Ph2.0 の公開前）の間は、難易度の選択を出さない（basic-design.md 12章）
+ */
+export function HomeSetup({ facets, hasDifficulty }: { facets: readonly TermFacet[]; hasDifficulty: boolean }) {
   const router = useRouter();
   const { progress, hydrated, reviewIds, saveSetup } = useProgress();
   // 未操作の間は前回の条件（なければ既定値）を表示する
   const [draft, setDraft] = useState<Draft | null>(null);
-  const current: Draft = draft ?? progress.settings.lastSetup ?? DEFAULT_SETUP;
-  const setup: QuizSetup = { src: "all", ...current };
-  const poolSize = selectPool(TERMS, setup, { reviewIds: [], bookmarkIds: [] }).length;
+  const [levelNotice, setLevelNotice] = useState("");
+  const last = progress.settings.lastSetup;
+  const current: Draft = draft ?? (last ? { ...last, levels: last.levels ?? [] } : DEFAULT_SETUP);
+  // 移行期間は難易度で絞らない（前回の条件に難易度が残っていても使わない）
+  const levels = hasDifficulty ? normalizeLevels(current.levels) : [];
+  const setup: QuizSetup = { src: "all", ...current, levels };
+  const poolSize = selectPool(facets, setup, { reviewIds: [], bookmarkIds: [] }).length;
   const update = (d: Partial<Draft>) => setDraft({ ...current, ...d });
 
   const start = () => {
     if (poolSize === 0) return;
-    saveSetup({ categories: current.categories, importantOnly: current.importantOnly, count: current.count });
+    saveSetup({
+      categories: current.categories,
+      importantOnly: current.importantOnly,
+      count: current.count,
+      ...(levels.length ? { levels } : {}),
+    });
     router.push(`/quiz${toQuery(setup)}`);
   };
 
@@ -48,7 +63,25 @@ export function HomeSetup() {
     update({ categories: CATEGORIES.map((c) => c.id).filter((c) => set.has(c)) });
   };
 
-  const countIn = (id: CategoryId) => TERMS.filter((t) => t.category === id).length;
+  // 難易度：空配列＝すべて選択。最後の1つはオフにできない（screens.md S-1）
+  const selectedLevels: readonly Difficulty[] = levels.length ? levels : DIFFICULTY_IDS;
+  const toggleLevel = (id: Difficulty) => {
+    const set = new Set(selectedLevels);
+    if (set.has(id)) {
+      if (set.size === 1) {
+        setLevelNotice("難易度は1つ以上選んでください");
+        return;
+      }
+      set.delete(id);
+    } else set.add(id);
+    setLevelNotice("");
+    update({ levels: normalizeLevels([...set]) });
+  };
+
+  const countIn = (id: CategoryId) => facets.filter((t) => t.category === id).length;
+  const levelCount = (id: Difficulty) => facets.filter((t) => t.difficulty === id).length;
+  // 用語が0語のカテゴリは出さない（Ph2.0 の公開前のカテゴリ9）
+  const categories = CATEGORIES.filter((c) => countIn(c.id) > 0);
   // 出題範囲のチップ（visual-design.md 7.3）
   const chip = (active: boolean) =>
     `min-h-10 rounded-xl border-2 px-3.5 text-sm transition-colors ${
@@ -63,7 +96,7 @@ export function HomeSetup() {
         aria-labelledby="home-title"
         className="space-y-3.5 rounded-[20px] bg-primary p-5 text-on-primary shadow-[0_6px_0_var(--primary-strong)]"
       >
-        <p className="text-xs font-bold tracking-wider text-on-primary-muted">TODAY&apos;S ROUND · {TERMS.length}表現から出題</p>
+        <p className="text-xs font-bold tracking-wider text-on-primary-muted">TODAY&apos;S ROUND · {facets.length}表現から出題</p>
         <h1 id="home-title" className="text-[22px] leading-snug font-bold min-[360px]:text-[25px]">
           {current.count}問で、
           <br />
@@ -119,7 +152,7 @@ export function HomeSetup() {
           >
             すべて
           </button>
-          {CATEGORIES.map((c) => {
+          {categories.map((c) => {
             const active = current.categories.includes(c.id);
             return (
               <button
@@ -147,6 +180,26 @@ export function HomeSetup() {
           </label>
         </div>
       </fieldset>
+
+      {hasDifficulty ? (
+        <fieldset className="space-y-2.5">
+          <legend className="mb-2.5 text-[13px] font-bold text-muted">難易度（複数選べる）</legend>
+          <div className="flex flex-wrap gap-2">
+            {DIFFICULTIES.map((d) => {
+              const active = selectedLevels.includes(d.id);
+              return (
+                <button key={d.id} type="button" aria-pressed={active} onClick={() => toggleLevel(d.id)} className={chip(active)}>
+                  {d.name}
+                  <span className={`ml-1 text-xs ${active ? "" : "text-muted"}`}>{levelCount(d.id)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p aria-live="polite" className="text-xs text-muted">
+            {levelNotice}
+          </p>
+        </fieldset>
+      ) : null}
 
       {hydrated && reviewIds.length > 0 ? (
         <Link

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Term } from "@/data";
+import { DifficultyLabel } from "@/components/ui/DifficultyLabel";
 import { SpeakButton } from "@/features/speech/SpeakButton";
 import { BookmarkToggle } from "./BookmarkToggle";
 
@@ -44,6 +45,7 @@ export function TermExplanation({
             {term.term}
           </span>
           <SpeakButton text={term.term} label={term.term} size="sm" />
+          <DifficultyLabel level={term.difficulty} />
           <span className="flex-1" />
           <BookmarkToggle termId={term.id} term={term.term} />
         </div>

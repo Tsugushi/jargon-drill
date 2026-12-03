@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { buildFacets, getTerm, HAS_DIFFICULTY, TERMS } from "@/data";
 import { STORIES } from "@/data/stories";
 import { SYNONYM_GROUPS } from "@/data/synonyms";
-import { AboutJargon } from "@/features/home/AboutJargon";
+import { AboutJargon, type AboutExample } from "@/features/home/AboutJargon";
 import { HomeSetup } from "@/features/quiz/HomeSetup";
 
 const iconPath = {
@@ -39,6 +40,15 @@ function EntryCard({ href, title, sub, icon, tone }: { href: string; title: stri
   );
 }
 
+// ホームは全用語ではなく、サーバー側で作った軽い索引だけをクライアントに渡す（ADR 0007・data-model.md 2.5）
+const FACETS = buildFacets();
+// 「Jargonとは？」で例に出す用語（意味は用語データから表示する）と、補足
+const ABOUT_EXAMPLES: { id: string; note?: string }[] = [{ id: "circle-back" }, { id: "deck", note: "本来は「甲板」" }];
+const ABOUT: AboutExample[] = ABOUT_EXAMPLES.flatMap(({ id, note }) => {
+  const t = getTerm(id);
+  return t ? [{ id, term: t.term, meaningJa: t.meaningJa, ...(note ? { note } : {}) }] : [];
+});
+
 export default function Home() {
   const latestStory = STORIES[STORIES.length - 1];
   const firstGroup = SYNONYM_GROUPS[0];
@@ -46,7 +56,7 @@ export default function Home() {
     <div className="space-y-5">
       {/* サブタイトルはホームだけに出す（visual-design.md 2章・7.1） */}
       <p className="text-xs leading-normal text-muted">外資系・コンサルでJargonに悩まされているすべての人へ</p>
-      <HomeSetup />
+      <HomeSetup facets={FACETS} hasDifficulty={HAS_DIFFICULTY} />
       <div className="grid grid-cols-2 gap-2.5">
         {latestStory ? (
           <EntryCard
@@ -67,7 +77,7 @@ export default function Home() {
           />
         ) : null}
       </div>
-      <AboutJargon />
+      <AboutJargon examples={ABOUT} termCount={TERMS.length} />
     </div>
   );
 }
