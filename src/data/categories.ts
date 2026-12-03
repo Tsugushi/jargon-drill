@@ -8,6 +8,7 @@ export const CATEGORY_IDS = [
   "tech-data",
   "idioms",
   "business-usage",
+  "system-dev", // Ph2.0
 ] as const;
 
 export type CategoryId = (typeof CATEGORY_IDS)[number];
@@ -27,6 +28,7 @@ export const CATEGORIES: readonly Category[] = [
   { id: "tech-data", name: "IT・AI・データコンサルティング", shortName: "IT・AI・データ" },
   { id: "idioms", name: "頻出の慣用表現", shortName: "慣用表現" },
   { id: "business-usage", name: "普通の単語のビジネス用法", shortName: "普通の単語" },
+  { id: "system-dev", name: "システム設計・開発", shortName: "開発" },
 ];
 
 const byId = new Map(CATEGORIES.map((c) => [c.id, c]));

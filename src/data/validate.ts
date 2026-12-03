@@ -1,7 +1,8 @@
-// 用語データの検証（docs/data-model.md 2.3 の V-1〜V-7）。
+// 用語データの検証（docs/data-model.md 2.3 の V-1〜V-10）。
 // 同期スクリプトとユニットテストからのみ使う（zod はアプリの実行時バンドルに含めない）。
 import { z } from "zod";
 import { CATEGORY_IDS } from "./categories";
+import { DIFFICULTIES, DIFFICULTY_IDS } from "./difficulty";
 import { buildExclusionMap, type ExclusionPair } from "./exclusions";
 import type { Term, TermsFile } from "./types";
 
@@ -17,6 +18,8 @@ const termSchema = z.object({
   exampleJa: nonEmpty,
   category: z.enum(CATEGORY_IDS),
   important: z.boolean(),
+  // V-8（Ph2.0）。移行期間は省略可（V-10）。公開後の後片付けPRで必須にする（V-1）
+  difficulty: z.enum(DIFFICULTY_IDS, { error: "V-8: 難易度が不正です" }).optional(),
   regionalNoteJa: nonEmpty.optional(),
   related: z.array(nonEmpty).optional(),
   distractorExclusions: z.array(z.string()).optional(),
@@ -31,7 +34,7 @@ const fileSchema = z.object({
 export type ValidationResult = { errors: string[]; warnings: string[] };
 
 /**
- * V-1〜V-7。synonymPairs を渡すと、類義語グループの組も誤答除外に含めて V-7 を確認する（SY-7）
+ * V-1〜V-10。synonymPairs を渡すと、類義語グループの組も誤答除外に含めて V-7 を確認する（SY-7）
  */
 export function validateTerms(terms: readonly Term[], synonymPairs: readonly ExclusionPair[] = []): ValidationResult {
   const errors: string[] = [];
@@ -99,8 +102,33 @@ export function validateTerms(terms: readonly Term[], synonymPairs: readonly Exc
     if (candidates < 3) errors.push(`V-7 [${t.id}] 誤答の候補が ${candidates} 件しかありません（3件以上必要）`);
   }
 
+  // V-10（移行期間）：難易度は全用語にあるか、全用語にないか
+  const withLevel = terms.filter((t) => t.difficulty !== undefined).length;
+  if (withLevel > 0 && withLevel < terms.length) {
+    const missing = terms.filter((t) => t.difficulty === undefined).map((t) => t.id);
+    errors.push(
+      `V-10 難易度が一部の用語にしかありません（${withLevel}/${terms.length}語）。未設定: ${missing.slice(0, 10).join(", ")}${missing.length > 10 ? " ほか" : ""}`,
+    );
+  }
+
+  // V-9（警告）：全用語に難易度があるときだけ確認する
+  if (terms.length > 0 && withLevel === terms.length) {
+    if (terms.length !== TARGET_TERM_COUNT) warnings.push(`V-9 用語が ${terms.length} 語です（目標 ${TARGET_TERM_COUNT} 語）`);
+    for (const d of DIFFICULTIES) {
+      const ratio = terms.filter((t) => t.difficulty === d.id).length / terms.length;
+      if (Math.abs(ratio - d.targetRatio) * 100 >= 10) {
+        warnings.push(
+          `V-9 難易度「${d.name}」の割合が ${(ratio * 100).toFixed(1)}% です（目安 ${d.targetRatio * 100}%。10ポイント以上のずれ）`,
+        );
+      }
+    }
+  }
+
   return { errors, warnings };
 }
+
+/** Ph2.0 の収録語数（V-9） */
+export const TARGET_TERM_COUNT = 500;
 
 export function validateTermsFile(
   data: unknown,

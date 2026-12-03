@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildTermsFile, mapPagesToTerms, RELATION_LIMIT, type NotionPage } from "./notion-mapper";
+import { termPage } from "./test-fixtures";
 
 const rt = (s: string) => ({ type: "rich_text", rich_text: s ? [{ plain_text: s }] : [] });
 
@@ -87,6 +88,34 @@ describe("mapPagesToTerms の警告", () => {
     const many = Array.from({ length: RELATION_LIMIT }, (_, i) => `x${i}`);
     const { warnings } = mapPagesToTerms([page("p1", { id: "a", exclusions: many })]);
     expect(warnings.some((w) => w.includes(`${RELATION_LIMIT}件以上`))).toBe(true);
+  });
+});
+
+describe("mapPagesToTerms の難易度（Ph2.0）", () => {
+  it("表示名を難易度IDにする。空欄は難易度なし", () => {
+    const { terms, warnings } = mapPagesToTerms([
+      termPage("t-a", "a", { difficulty: "初級" }),
+      termPage("t-b", "b", { difficulty: "超上級" }),
+      termPage("t-c", "c"),
+    ]);
+    expect(terms.map((t) => [t.id, t.difficulty])).toEqual([
+      ["a", "beginner"],
+      ["b", "expert"],
+      ["c", undefined],
+    ]);
+    expect("difficulty" in terms[2]).toBe(false);
+    expect(warnings).toEqual([]);
+  });
+
+  it("不明な表示名は難易度なしとして警告する", () => {
+    const { terms, warnings } = mapPagesToTerms([termPage("t-a", "a", { difficulty: "達人" })]);
+    expect(terms[0].difficulty).toBeUndefined();
+    expect(warnings[0]).toContain("不明な難易度「達人」");
+  });
+
+  it("カテゴリ「システム設計・開発」をカテゴリ9のIDにする", () => {
+    const { terms } = mapPagesToTerms([termPage("t-a", "a", { category: "システム設計・開発" })]);
+    expect(terms[0].category).toBe("system-dev");
   });
 });
 

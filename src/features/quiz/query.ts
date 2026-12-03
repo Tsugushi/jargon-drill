@@ -1,6 +1,7 @@
 // URLクエリ ⇔ QuizSetup（docs/basic-design.md 4章）。不正値は既定値に丸める。
 import { isCategoryId, type CategoryId } from "@/data/categories";
-import { DEFAULT_SETUP, QUESTION_COUNTS, type QuestionCount, type QuizSetup, type QuizSource } from "./engine";
+import { normalizeLevels } from "@/data/difficulty";
+import { DEFAULT_SETUP, QUESTION_COUNTS, type QuestionCount, type QuizSetup, type QuizSource } from "./setup";
 
 type ParamsLike = { get(name: string): string | null };
 
@@ -19,9 +20,11 @@ export function parseSetup(params: ParamsLike): QuizSetup {
           (c): c is CategoryId => isCategoryId(c),
         )
       : [];
+  // lv（Ph2.0）：不正なIDは捨て、残りが0件ならすべての難易度
+  const levels = src === "all" ? normalizeLevels((params.get("lv") ?? "").split(",").map((s) => s.trim())) : [];
   const importantOnly = src === "all" && params.get("star") === "1";
 
-  return { src, categories, importantOnly, count };
+  return { src, categories, levels, importantOnly, count };
 }
 
 export function toQuery(setup: QuizSetup): string {
@@ -29,6 +32,8 @@ export function toQuery(setup: QuizSetup): string {
   p.set("src", setup.src);
   if (setup.src === "all") {
     if (setup.categories.length) p.set("cat", setup.categories.join(","));
+    const levels = normalizeLevels(setup.levels); // すべてのときは付けない（D-13）
+    if (levels.length) p.set("lv", levels.join(","));
     if (setup.importantOnly) p.set("star", "1");
   }
   p.set("n", String(setup.count));

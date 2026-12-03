@@ -1,16 +1,15 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { getTerm, TERMS } from "@/data";
 
-// 例に出す用語（意味は用語データから表示する）と、補足
-const EXAMPLES: { id: string; note?: string }[] = [{ id: "circle-back" }, { id: "deck", note: "本来は「甲板」" }];
+/** 例に出す用語。ホーム（サーバー）で用語データから作って渡す。このコンポーネントは用語データを読み込まない（ADR 0007） */
+export type AboutExample = { id: string; term: string; meaningJa: string; note?: string };
 
 /**
  * 「Jargonとは？」の入口と説明シート（visual-design.md 7.6）。
  * ネイティブの <dialog>（showModal）を使い、背景の操作を止める・Esc で閉じる・入口にフォーカスを戻す。
  */
-export function AboutJargon() {
+export function AboutJargon({ examples, termCount }: { examples: AboutExample[]; termCount: number }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const entryRef = useRef<HTMLButtonElement>(null);
 
@@ -77,9 +76,8 @@ export function AboutJargon() {
             のことです。外資系企業やコンサルの会議・資料・メールには、辞書の意味だけでは分からない表現がたくさん出てきます。
           </p>
           <ul className="grid grid-cols-2 gap-2.5">
-            {EXAMPLES.map(({ id, note }) => {
-              const term = getTerm(id);
-              if (!term) return null;
+            {examples.map((term) => {
+              const { id, note } = term;
               return (
                 <li key={id} className="space-y-1 rounded-[14px] border-2 border-line bg-bg p-3">
                   <span className="block font-bold text-on-tint">{term.term}</span>
@@ -92,7 +90,7 @@ export function AboutJargon() {
             })}
           </ul>
           <p className="text-sm leading-[1.7] text-muted">
-            このサイトでは、コンサル・IT・AI・データ領域で頻出の{TERMS.length}表現を、<b className="text-ink">クイズ</b>・
+            このサイトでは、コンサル・IT・AI・データ領域で頻出の{termCount}表現を、<b className="text-ink">クイズ</b>・
             <b className="text-ink">ストーリー</b>・<b className="text-ink">類義語</b>の3つの方法で身につけます。
           </p>
           <button

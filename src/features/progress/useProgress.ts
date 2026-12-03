@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { getTerm } from "@/data";
 import {
   existingIds,
   recordAnswer,
@@ -11,9 +10,9 @@ import {
   type Progress,
   type SpeechRate,
 } from "./review";
+import { useIsKnownTerm } from "./KnownTerms";
 import { progressStore, SERVER_SNAPSHOT } from "./store";
 
-const isKnown = (id: string) => Boolean(getTerm(id));
 const nowIso = () => new Date().toISOString();
 
 export function useProgress() {
@@ -23,6 +22,7 @@ export function useProgress() {
     progressStore.getServerSnapshot,
   );
   const hydrated = progress !== SERVER_SNAPSHOT;
+  const isKnown = useIsKnownTerm();
 
   const answer = useCallback((termId: string, correct: boolean) => {
     let change: ReturnType<typeof recordAnswer>["change"] = "none";

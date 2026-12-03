@@ -1,6 +1,7 @@
 // 学習履歴の型と更新ロジック（docs/data-model.md 4章、basic-design.md 6.3）。純粋関数のみ。
 import type { CategoryId } from "@/data/categories";
-import type { QuestionCount } from "@/features/quiz/engine";
+import type { Difficulty } from "@/data/difficulty";
+import type { QuestionCount } from "@/features/quiz/setup";
 
 export type SpeechRate = "normal" | "slow";
 
@@ -11,7 +12,12 @@ export type ProgressV1 = {
   stats: Record<string, { correct: number; wrong: number; lastAnsweredAt: string }>;
   settings: {
     speechRate: SpeechRate;
-    lastSetup?: { categories: CategoryId[]; importantOnly: boolean; count: QuestionCount };
+    lastSetup?: {
+      categories: CategoryId[];
+      importantOnly: boolean;
+      count: QuestionCount;
+      levels?: Difficulty[]; // Ph2.0。省略・空配列＝すべて（data-model.md 4.2）
+    };
   };
 };
 export type Progress = ProgressV1;

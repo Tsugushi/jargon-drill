@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TERMS } from "@/data";
+import { buildFacets, TERMS } from "@/data";
 import type { Term } from "@/data/types";
 import { buildChoices, buildQuestions, buildQuizSet, selectPool, DEFAULT_SETUP } from "@/features/quiz/engine";
 import { seededRng } from "@/lib/random";
@@ -29,8 +29,39 @@ describe("selectPool", () => {
     expect(star).toHaveLength(48);
   });
 
-  it("src=review / bookmarks は履歴の用語だけ（カテゴリ条件は無視）", () => {
-    const setup = { ...DEFAULT_SETUP, src: "review" as const, categories: ["idioms" as const] };
+  it("難易度（Ph2.0）で絞り込む。空配列はすべて。難易度のない用語は絞らない", () => {
+    const terms = [
+      t("a", { difficulty: "beginner" }),
+      t("b", { difficulty: "expert", important: true }),
+      t("c", { difficulty: "advanced", category: "idioms" }),
+      t("d"),
+    ];
+    const ids = (setup: Partial<typeof DEFAULT_SETUP>) =>
+      selectPool(terms, { ...DEFAULT_SETUP, ...setup }, none).map((x) => x.id);
+    expect(ids({})).toEqual(["a", "b", "c", "d"]);
+    expect(ids({ levels: ["beginner", "expert"] })).toEqual(["a", "b", "d"]);
+    expect(ids({ levels: ["advanced"], categories: ["idioms"] })).toEqual(["c"]);
+    expect(ids({ levels: ["expert", "beginner"], importantOnly: true })).toEqual(["b"]);
+  });
+
+  it("索引（TermFacet）でも同じ数になる（ホームの「対象 ◯語」と出題数の一致）", () => {
+    const facets = buildFacets(TERMS);
+    for (const setup of [DEFAULT_SETUP, { ...DEFAULT_SETUP, categories: ["meeting" as const], importantOnly: true }]) {
+      expect(selectPool(facets, setup, none)).toHaveLength(selectPool(TERMS, setup, none).length);
+    }
+    expect(Object.keys(facets[0]).sort()).toEqual(
+      TERMS[0].difficulty ? ["category", "difficulty", "id", "important"] : ["category", "id", "important"],
+    );
+  });
+
+  it("src=review / bookmarks は履歴の用語だけ（カテゴリ・難易度・★の条件は無視）", () => {
+    const setup = {
+      ...DEFAULT_SETUP,
+      src: "review" as const,
+      categories: ["idioms" as const],
+      levels: ["expert" as const],
+      importantOnly: true,
+    };
     const pool = selectPool(TERMS, setup, { reviewIds: ["deck", "drive"], bookmarkIds: ["align"] });
     expect(pool.map((x) => x.id).sort()).toEqual(["deck", "drive"]);
     const bm = selectPool(TERMS, { ...DEFAULT_SETUP, src: "bookmarks" }, { reviewIds: [], bookmarkIds: ["align"] });

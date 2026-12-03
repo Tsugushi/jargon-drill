@@ -1,18 +1,19 @@
 import { describe, expect, it } from "vitest";
 import termsFile from "@/data/terms.json";
 import { CATEGORY_IDS } from "@/data/categories";
-import { validateTerms, validateTermsFile } from "@/data/validate";
+import { TARGET_TERM_COUNT, validateTerms, validateTermsFile } from "@/data/validate";
+import { DIFFICULTY_IDS, type Difficulty } from "@/data/difficulty";
 import type { Term } from "@/data/types";
 
 describe("src/data/terms.json", () => {
-  it("検証ルール V-1〜V-7 を満たす", () => {
+  it("検証ルール V-1〜V-10 を満たす", () => {
     const r = validateTermsFile(termsFile);
     expect(r.errors).toEqual([]);
   });
 
-  it("8カテゴリすべてに用語がある", () => {
+  it("カテゴリ1〜8すべてに用語がある（カテゴリ9は Ph2.0 の公開時に追加）", () => {
     const cats = new Set((termsFile.terms as Term[]).map((t) => t.category));
-    expect([...cats].sort()).toEqual([...CATEGORY_IDS].sort());
+    for (const c of CATEGORY_IDS.filter((c) => c !== "system-dev")) expect(cats.has(c)).toBe(true);
   });
 
   it("カテゴリ順 → id 順に並んでいる", () => {
@@ -85,5 +86,55 @@ describe("validateTerms", () => {
     const terms = four();
     terms[0].distractorExclusions = ["b"];
     expect(validateTerms(terms).errors.some((e) => e.startsWith("V-7 [a]"))).toBe(true);
+  });
+});
+
+describe("validateTerms（Ph2.0：難易度）", () => {
+  const withLevels = (levels: (Difficulty | undefined)[]) =>
+    levels.map((difficulty, i) =>
+      base({ id: `t${i}`, term: `t${i}`, meaningJa: `意味${i}`, ...(difficulty ? { difficulty } : {}) }),
+    );
+  // 目安の割合（25/35/25/15%）どおりに 500語へ難易度を付ける
+  const ideal = (): Difficulty[] => [
+    ...Array<Difficulty>(125).fill("beginner"),
+    ...Array<Difficulty>(175).fill("intermediate"),
+    ...Array<Difficulty>(125).fill("advanced"),
+    ...Array<Difficulty>(75).fill("expert"),
+  ];
+
+  it("V-8: 4つ以外の難易度はエラー", () => {
+    const terms = withLevels(["beginner", "beginner", "beginner", "beginner"]);
+    (terms[0] as { difficulty: string }).difficulty = "master";
+    expect(validateTerms(terms).errors.some((e) => e.includes("V-8"))).toBe(true);
+  });
+
+  it("V-10: 一部の用語にだけ難易度があるとエラー。全用語・0語ならエラーなし", () => {
+    expect(validateTerms(withLevels(["beginner", undefined, "expert", undefined])).errors).toEqual([
+      expect.stringContaining("V-10"),
+    ]);
+    expect(validateTerms(withLevels([undefined, undefined, undefined, undefined])).errors).toEqual([]);
+    expect(validateTerms(withLevels(["beginner", "intermediate", "advanced", "expert"])).errors).toEqual([]);
+  });
+
+  it(`V-9: 全用語に難易度があるとき、語数が${TARGET_TERM_COUNT}でない・割合が10ポイント以上ずれると警告`, () => {
+    const ok = validateTerms(withLevels(ideal()));
+    expect(ok.errors).toEqual([]);
+    expect(ok.warnings.filter((w) => w.startsWith("V-9"))).toEqual([]);
+
+    // 超上級を 75 → 0 にして初級に寄せる（初級 40% / 超上級 0%）
+    const skewed = ideal().map((d) => (d === "expert" ? "beginner" : d));
+    const w = validateTerms(withLevels(skewed)).warnings.filter((x) => x.startsWith("V-9"));
+    expect(w).toHaveLength(2);
+    expect(w.join()).toContain("初級");
+    expect(w.join()).toContain("超上級");
+
+    const small = validateTerms(withLevels(["beginner", "intermediate", "intermediate", "advanced"]));
+    expect(small.warnings.some((x) => x.includes(`目標 ${TARGET_TERM_COUNT} 語`))).toBe(true);
+    // 難易度がない（移行期間）ときは V-9 を出さない
+    expect(validateTerms(withLevels([undefined, undefined, undefined, undefined])).warnings.some((x) => x.startsWith("V-9"))).toBe(false);
+  });
+
+  it("DIFFICULTY_IDS は易しい順", () => {
+    expect(DIFFICULTY_IDS).toEqual(["beginner", "intermediate", "advanced", "expert"]);
   });
 });

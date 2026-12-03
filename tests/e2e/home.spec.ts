@@ -52,3 +52,26 @@ test("説明シートを開いたまま別の画面へ移って戻っても、�
   await expect(page.getByRole("button", { name: /Jargonとは？/ })).toBeVisible();
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+// Ph2.0（basic-design.md 12章）：全用語に難易度が付くまでは、難易度の選択・用語のないカテゴリ9を出さない
+test("難易度とカテゴリ9は、データがそろったときにだけ表示する", async ({ page }) => {
+  const { terms } = (await import("../../src/data/terms.json", { with: { type: "json" } })).default as {
+    terms: { category: string; difficulty?: string }[];
+  };
+  const hasDifficulty = terms.every((t) => t.difficulty);
+  const hasSystemDev = terms.some((t) => t.category === "system-dev");
+
+  await page.goto("/");
+  await expect(page.getByText(/対象 \d+語/)).toBeVisible();
+  await expect(page.getByRole("group", { name: "難易度（複数選べる）" })).toHaveCount(hasDifficulty ? 1 : 0);
+  await expect(page.getByRole("button", { name: /^開発/ })).toHaveCount(hasSystemDev ? 1 : 0);
+
+  await page.getByRole("link", { name: "用語一覧" }).first().click();
+  await expect(page).toHaveURL(/\/terms/);
+  await expect(page.getByRole("group", { name: "難易度で絞り込む" })).toHaveCount(hasDifficulty ? 1 : 0);
+});
+
+test("lv 付きの URL でもクイズを始められる（移行期間は難易度で絞らない）", async ({ page }) => {
+  await page.goto("/quiz?src=all&lv=expert,bogus&n=5");
+  await expect(page.getByText("1 / 5")).toBeVisible();
+});

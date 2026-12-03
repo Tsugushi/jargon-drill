@@ -6,27 +6,54 @@ const p = (q: string) => parseSetup(new URLSearchParams(q));
 
 describe("parseSetup / toQuery", () => {
   it("既定値は src=all・全カテゴリ・10問", () => {
-    expect(p("")).toEqual({ src: "all", categories: [], importantOnly: false, count: 10 });
+    expect(p("")).toEqual({ src: "all", categories: [], levels: [], importantOnly: false, count: 10 });
   });
 
   it("条件を読み取り、不正値は既定値に丸める", () => {
     expect(p("src=all&cat=meeting,strategy,bogus,meeting&star=1&n=20")).toEqual({
       src: "all",
       categories: ["meeting", "strategy"],
+      levels: [],
       importantOnly: true,
       count: 20,
     });
     expect(p("src=hack&n=7")).toMatchObject({ src: "all", count: 10 });
   });
 
-  it("src=review/bookmarks ではカテゴリと★を無視する", () => {
-    expect(p("src=review&cat=meeting&star=1&n=5")).toEqual({ src: "review", categories: [], importantOnly: false, count: 5 });
+  it("src=review/bookmarks ではカテゴリ・難易度・★を無視する", () => {
+    expect(p("src=review&cat=meeting&lv=expert&star=1&n=5")).toEqual({
+      src: "review",
+      categories: [],
+      levels: [],
+      importantOnly: false,
+      count: 5,
+    });
   });
 
   it("toQuery と parseSetup は往復できる", () => {
-    const s = { src: "all" as const, categories: ["meeting" as const, "idioms" as const], importantOnly: true, count: 5 as const };
-    expect(toQuery(s)).toBe("?src=all&cat=meeting,idioms&star=1&n=5");
+    const s = {
+      src: "all" as const,
+      categories: ["meeting" as const, "idioms" as const],
+      levels: ["advanced" as const, "expert" as const],
+      importantOnly: true,
+      count: 5 as const,
+    };
+    expect(toQuery(s)).toBe("?src=all&cat=meeting,idioms&lv=advanced,expert&star=1&n=5");
     expect(p(toQuery(s).slice(1))).toEqual(s);
+  });
+
+  it("lv（Ph2.0）：不正なIDは捨てて易しい順に並べ、0件・すべてなら「すべて」（空配列）", () => {
+    expect(p("lv=expert,bogus,beginner,expert").levels).toEqual(["beginner", "expert"]);
+    expect(p("lv=bogus").levels).toEqual([]);
+    expect(p("lv=").levels).toEqual([]);
+    expect(p("lv=beginner,intermediate,advanced,expert").levels).toEqual([]);
+  });
+
+  it("lv：すべての難易度のときは URL に付けない（D-13）", () => {
+    const all = { src: "all" as const, categories: [], importantOnly: false, count: 10 as const };
+    expect(toQuery({ ...all, levels: [] })).toBe("?src=all&n=10");
+    expect(toQuery({ ...all, levels: ["beginner", "intermediate", "advanced", "expert"] })).toBe("?src=all&n=10");
+    expect(toQuery({ ...all, src: "review", levels: ["expert"] })).toBe("?src=review&n=10");
   });
 });
 

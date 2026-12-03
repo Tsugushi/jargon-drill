@@ -9,7 +9,11 @@ const relation = (ids: string[]) => ({ type: "relation", relation: ids.map((id) 
 const num = (n: number | null) => ({ type: "number", number: n });
 
 /** 用語ページ。意味は用語ごとに異なる文字列にする（V-6 に引っかからないように） */
-export function termPage(pageId: string, id: string, o: { status?: string; category?: string } = {}): NotionPage {
+export function termPage(
+  pageId: string,
+  id: string,
+  o: { status?: string; category?: string; difficulty?: string } = {},
+): NotionPage {
   return {
     id: pageId,
     properties: {
@@ -22,6 +26,7 @@ export function termPage(pageId: string, id: string, o: { status?: string; categ
       例文の和訳: rt("例文の和訳。"),
       カテゴリ: select(o.category ?? "会議・ディスカッション"),
       重要: { type: "checkbox", checkbox: false },
+      難易度: select(o.difficulty ?? null),
       地域差: rt(""),
       "類義語・関連表現": rt(""),
       誤答除外: relation([]),
