@@ -1,4 +1,4 @@
-import type { SynonymGroup, Term } from "./types";
+import type { QuizTerm, SynonymGroup } from "./types";
 
 export type ExclusionPair = readonly [string, string];
 
@@ -7,7 +7,7 @@ export type ExclusionPair = readonly [string, string];
  * 用語の distractorExclusions（data-model.md 2.4）と、類義語グループの組（6.4）を合わせて使う。
  */
 export function buildExclusionMap(
-  terms: readonly Term[],
+  terms: readonly Pick<QuizTerm, "id" | "distractorExclusions">[],
   extraPairs: readonly ExclusionPair[] = [],
 ): Map<string, Set<string>> {
   const map = new Map<string, Set<string>>();

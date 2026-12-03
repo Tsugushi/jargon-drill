@@ -14,6 +14,8 @@ const OUT = {
   stories: resolve(DATA, "stories.json"),
   synonyms: resolve(DATA, "synonyms.json"),
   exclusions: resolve(DATA, "synonym-exclusions.json"),
+  quizTerms: resolve(DATA, "term-quiz.json"),
+  termDetails: resolve(DATA, "term-details.json"),
 } as const;
 
 function readJson<T>(path: string): T | null {
@@ -100,6 +102,8 @@ async function main() {
   write(OUT.stories, result.files.stories);
   write(OUT.synonyms, result.files.synonyms);
   write(OUT.exclusions, result.files.exclusions);
+  write(OUT.quizTerms, result.files.quizTerms);
+  write(OUT.termDetails, result.files.termDetails);
   console.log(
     `書き出しました: 用語 ${counts.terms} 語・ストーリー ${counts.stories} 話・類義語 ${counts.groups} グループ（誤答除外の組 ${counts.pairs}）`,
   );

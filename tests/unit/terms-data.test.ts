@@ -3,7 +3,10 @@ import termsFile from "@/data/terms.json";
 import { CATEGORY_IDS } from "@/data/categories";
 import { TARGET_TERM_COUNT, validateTerms, validateTermsFile } from "@/data/validate";
 import { DIFFICULTY_IDS, type Difficulty } from "@/data/difficulty";
-import type { Term } from "@/data/types";
+import type { QuizTerm, Term, TermDetail } from "@/data/types";
+import quizFile from "@/data/term-quiz.json";
+import detailsFile from "@/data/term-details.json";
+import { joinTerm, splitTerms } from "@/data/term-split";
 
 describe("src/data/terms.json", () => {
   it("検証ルール V-1〜V-10 を満たす", () => {
@@ -136,5 +139,20 @@ describe("validateTerms（Ph2.0：難易度）", () => {
 
   it("DIFFICULTY_IDS は易しい順", () => {
     expect(DIFFICULTY_IDS).toEqual(["beginner", "intermediate", "advanced", "expert"]);
+  });
+});
+
+// ST-L08（data-model.md 2.7）：出題用の索引と解説は terms.json から作ったものと一致する（同期し忘れ・手での編集を検出）
+describe("src/data/term-quiz.json・term-details.json", () => {
+  it("terms.json を分けた結果と一致し、合わせると terms.json に戻る", () => {
+    const terms = termsFile.terms as Term[];
+    const { quiz, details } = splitTerms(terms);
+    expect(quizFile).toEqual(quiz);
+    expect(detailsFile).toEqual(details);
+    expect((quizFile.terms as QuizTerm[]).map((q) => joinTerm(q, (detailsFile.details as Record<string, TermDetail>)[q.id]))).toEqual(terms);
+  });
+
+  it("出題用の索引に解説の項目が入っていない", () => {
+    for (const q of quizFile.terms) expect(Object.keys(q).every((k) => !["nuanceJa", "exampleEn", "exampleJa"].includes(k))).toBe(true);
   });
 });
