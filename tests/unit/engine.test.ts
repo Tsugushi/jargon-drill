@@ -23,10 +23,10 @@ describe("selectPool", () => {
     expect(selectPool(TERMS, DEFAULT_SETUP, none)).toHaveLength(TERMS.length);
     const two = selectPool(TERMS, { ...DEFAULT_SETUP, categories: ["meeting", "idioms"] }, none);
     expect(two.every((x) => x.category === "meeting" || x.category === "idioms")).toBe(true);
-    expect(two).toHaveLength(30);
+    expect(two).toHaveLength(TERMS.filter((x) => x.category === "meeting" || x.category === "idioms").length);
     const star = selectPool(TERMS, { ...DEFAULT_SETUP, importantOnly: true }, none);
     expect(star.every((x) => x.important)).toBe(true);
-    expect(star).toHaveLength(48);
+    expect(star).toHaveLength(TERMS.filter((x) => x.important).length);
   });
 
   it("難易度（Ph2.0）で絞り込む。空配列はすべて。難易度のない用語は絞らない", () => {

@@ -1,8 +1,11 @@
 import { expect, test } from "@playwright/test";
+import termsFile from "../../src/data/terms.json";
+
+const TERM_COUNT = termsFile.terms.length;
 
 test("用語一覧で検索し、解説を開いてブックマークできる", async ({ page }) => {
   await page.goto("/terms");
-  await expect(page.getByRole("heading", { name: "用語一覧（120語）" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `用語一覧（${TERM_COUNT}語）` })).toBeVisible();
   await page.getByRole("searchbox", { name: "用語を検索" }).fill("Strawman");
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(1);

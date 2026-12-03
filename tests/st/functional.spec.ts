@@ -229,10 +229,10 @@ test.describe("ST 4.1 機能", () => {
     expect((await currentTerm(page)).id).toBe(q1.id);
   });
 
-  test("ST-F13 用語一覧：120語、英語・日本語・例文の検索（大小文字・空白無視）、絞り込みの組み合わせ、#id @core", async ({ page }) => {
+  test("ST-F13 用語一覧：全語、英語・日本語・例文の検索（大小文字・空白無視）、絞り込みの組み合わせ、#id @core", async ({ page }) => {
     await page.goto("/terms");
-    await expect(page.getByRole("heading", { name: "用語一覧（120語）" })).toBeVisible();
-    await expect(page.locator("main li")).toHaveCount(120);
+    await expect(page.getByRole("heading", { name: `用語一覧（${TERMS.length}語）` })).toBeVisible();
+    await expect(page.locator("main li")).toHaveCount(TERMS.length);
     const search = page.getByRole("searchbox", { name: "用語を検索" });
     const rows = page.locator("main li");
     await search.fill("  LIFT AND  ");
