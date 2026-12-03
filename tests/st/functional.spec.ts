@@ -1,5 +1,6 @@
 // ST 4.1 機能（PRD F-01〜F-09）
 import { expect, test } from "@playwright/test";
+import { CATEGORIES } from "../../src/data/categories";
 import {
   TERMS,
   checkAndAnswer,
@@ -23,10 +24,10 @@ test.describe("ST 4.1 機能", () => {
     });
   }
 
-  test("ST-F02 全120語で4択が作れ、誤答除外の組が並ばない", async ({ page }, info) => {
+  test("ST-F02 全用語（500語）で4択が作れ、誤答除外の組が並ばない", async ({ page }, info) => {
     test.skip(!isProject(info, "chromium-desktop"), "データ全件の確認は1環境で実施");
-    test.setTimeout(240_000);
-    // 20語ずつブックマークして出題 → 全120語を1回ずつ出題する
+    test.setTimeout(1_200_000);
+    // 20語ずつブックマークして出題 → 全用語を1回ずつ出題する
     for (let i = 0; i < TERMS.length; i += 20) {
       const ids = TERMS.slice(i, i + 20).map((t) => t.id);
       const ctx = await page.context().browser()!.newContext();
@@ -98,12 +99,13 @@ test.describe("ST 4.1 機能", () => {
 
   test("ST-F06 カテゴリ（単独・複数・すべて）で出題範囲が絞られ、語数表示が正しい", async ({ page }) => {
     await page.goto("/");
-    for (const name of ["会議", "資料", "戦略", "PM", "合意形成", "IT・AI・データ", "慣用表現", "普通の単語"]) {
-      await expect(page.getByRole("button", { name: new RegExp(`^${name}\\s*15$`) })).toBeVisible();
+    for (const c of CATEGORIES) {
+      const n = TERMS.filter((t) => t.category === c.id).length;
+      await expect(page.getByRole("button", { name: new RegExp(`^${c.shortName}\\s*${n}$`) })).toBeVisible();
     }
-    await page.getByRole("button", { name: /^会議\s*15$/ }).click();
-    await page.getByRole("button", { name: /^慣用表現\s*15$/ }).click();
-    await expect(page.getByText("対象 30語")).toBeVisible();
+    await page.getByRole("button", { name: /^会議\s*\d+$/ }).click();
+    await page.getByRole("button", { name: /^慣用表現\s*\d+$/ }).click();
+    await expect(page.getByText(`対象 ${TERMS.filter((t) => t.category === "meeting" || t.category === "idioms").length}語`)).toBeVisible();
     await page.getByRole("radio", { name: "20問" }).check({ force: true });
     await page.getByRole("button", { name: /スタート/ }).click();
     await expect(page).toHaveURL(/cat=meeting,idioms/);
@@ -112,22 +114,23 @@ test.describe("ST 4.1 機能", () => {
 
     await page.goto("/");
     await page.getByRole("button", { name: "すべて" }).click();
-    await expect(page.getByText("対象 120語")).toBeVisible();
+    await expect(page.getByText(`対象 ${TERMS.length}語`)).toBeVisible();
   });
 
   test("ST-F07 ★のみで重要表現だけが出題され、カテゴリと組み合わせられる", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("checkbox", { name: /重要表現だけ/ }).check();
-    await expect(page.getByText("対象 48語")).toBeVisible();
+    await expect(page.getByText(`対象 ${TERMS.filter((t) => t.important).length}語`)).toBeVisible();
     await page.getByRole("radio", { name: "20問" }).check({ force: true });
     await page.getByRole("button", { name: /スタート/ }).click();
     const seen = await playSet(page, 20);
     expect(seen.every((t) => t.important)).toBe(true);
 
-    await page.goto("/quiz?src=all&cat=meeting&star=1&n=10");
-    await expect(page.getByText("対象が6語のため6問で出題します")).toBeVisible();
-    const six = await playSet(page, 6);
-    expect(six.every((t) => t.important && t.category === "meeting")).toBe(true);
+    const m = TERMS.filter((t) => t.important && t.category === "meeting").length; // 20 未満（Ph2.0 で15語）
+    await page.goto("/quiz?src=all&cat=meeting&star=1&n=20");
+    await expect(page.getByText(`対象が${m}語のため${m}問で出題します`)).toBeVisible();
+    const few = await playSet(page, m);
+    expect(few.every((t) => t.important && t.category === "meeting")).toBe(true);
   });
 
   test("ST-F08 結果のスコア・正答率・振り返り（全問、誤答は展開済み、音声・ブックマーク可） @core", async ({ page }) => {
@@ -243,9 +246,9 @@ test.describe("ST 4.1 機能", () => {
     await expect(rows.filter({ hasText: "deep dive" })).toHaveCount(1);
     await search.fill("");
     await page.getByRole("button", { name: "重要表現のみ" }).click();
-    await expect(rows).toHaveCount(48);
+    await expect(rows).toHaveCount(TERMS.filter((t) => t.important).length);
     await page.getByRole("group", { name: "絞り込み" }).getByRole("button", { name: "会議" }).click();
-    await expect(rows).toHaveCount(6);
+    await expect(rows).toHaveCount(TERMS.filter((t) => t.important && t.category === "meeting").length);
     await search.fill("zzzz");
     await expect(page.getByText("該当する用語がありません")).toBeVisible();
     await page.goto("/");
@@ -256,13 +259,13 @@ test.describe("ST 4.1 機能", () => {
   test("ST-F14 ホーム：前回の条件の復元、復習の導線は1語以上のときだけ", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: /復習を始める →/ })).toHaveCount(0);
-    await page.getByRole("button", { name: /^戦略\s*15$/ }).click();
+    await page.getByRole("button", { name: /^戦略\s*\d+$/ }).click();
     await page.getByRole("checkbox", { name: /重要表現だけ/ }).check();
     await page.getByRole("radio", { name: "5問" }).check({ force: true });
     await page.getByRole("button", { name: /スタート/ }).click();
     await checkAndAnswer(page, false);
     await page.goto("/");
-    await expect(page.getByRole("button", { name: /^戦略\s*15$/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: /^戦略\s*\d+$/ })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("checkbox", { name: /重要表現だけ/ })).toBeChecked();
     await expect(page.getByRole("radio", { name: "5問" })).toBeChecked();
     await expect(page.getByRole("link", { name: /復習を始める →/ })).toBeVisible();

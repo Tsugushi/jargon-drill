@@ -128,10 +128,11 @@ for (const width of [320, 375, 768, 1280]) {
   });
 }
 
-test("ST-P02/S01 初回JSの転送量、zod 非同梱、秘密情報なし、外部ドメインへの通信なし", async ({ browser }, info) => {
+test("ST-P02/S01 初回表示の転送量（ADR 0007：ホーム 230KB・ほか 320KB 以内）、zod 非同梱、秘密情報なし、外部ドメインへの通信なし", async ({ browser }, info) => {
   test.skip(!isProject(info, "chromium-desktop"), "配信物の確認は1環境で実施");
   const origin = new URL(info.project.use.baseURL!).origin;
   const perPage: Record<string, number> = {};
+  const jsPerPage: Record<string, number> = {};
   const external: string[] = [];
   const jsUrls = new Set<string>();
   for (const path of PAGES) {
@@ -144,17 +145,18 @@ test("ST-P02/S01 初回JSの転送量、zod 非同梱、秘密情報なし、外
     await p.goto(path, { waitUntil: "networkidle" });
     const js = await p.evaluate(() =>
       (performance.getEntriesByType("resource") as PerformanceResourceTiming[])
-        .filter((e) => e.initiatorType === "script" || e.name.endsWith(".js"))
-        .map((e) => ({ url: e.name, bytes: e.encodedBodySize })),
+        .map((e) => ({ url: e.name, js: e.initiatorType === "script" || e.name.endsWith(".js"), bytes: e.transferSize || e.encodedBodySize })),
     );
-    js.forEach((j) => jsUrls.add(j.url));
-    perPage[path] = Math.round(js.reduce((a, j) => a + j.bytes, 0) / 1024);
+    const nav = await p.evaluate(() => (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming).transferSize);
+    js.filter((j) => j.js).forEach((j) => jsUrls.add(j.url));
+    jsPerPage[path] = Math.round(js.filter((j) => j.js).reduce((a, j) => a + j.bytes, 0) / 1024);
+    perPage[path] = Math.round((nav + js.reduce((a, j) => a + j.bytes, 0)) / 1024);
     await ctx.close();
   }
-  info.annotations.push({ type: "measure", description: `初回JS転送量(KB, 圧縮後) ${JSON.stringify(perPage)}` });
+  info.annotations.push({ type: "measure", description: `初回表示の転送量(KB, 圧縮後・HTML含む) ${JSON.stringify(perPage)} / うちJS ${JSON.stringify(jsPerPage)}` });
   for (const [path, kb] of Object.entries(perPage)) {
-    expect(kb, `${path} の初回JS ${kb}KB`).toBeGreaterThan(0);
-    expect(kb, `${path} の初回JS ${kb}KB`).toBeLessThanOrEqual(200);
+    expect(jsPerPage[path], `${path} の初回JS`).toBeGreaterThan(0);
+    expect(kb, `${path} の転送量 ${kb}KB`).toBeLessThanOrEqual(path === "/" ? 230 : 320);
   }
   // 配信中の JS 本文を検査
   const ctx = await browser.newContext();

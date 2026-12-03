@@ -6,7 +6,7 @@ import exclusionsFile from "@/data/synonym-exclusions.json";
 import { deriveSynonymPairs } from "@/data/exclusions";
 import { readingMinutes, storyTextLength } from "@/data/story-text";
 import type { Story, SynonymGroup, Term } from "@/data/types";
-import { validateTermsFile } from "@/data/validate";
+import { TARGET_TERM_COUNT, validateTerms, validateTermsFile } from "@/data/validate";
 import {
   validateStories,
   validateStoriesFile,
@@ -53,6 +53,16 @@ const story = (over: Partial<Story> = {}): Story => ({
   punchline: [p("strawman", "socialize"), filler(300)],
   termIds: ["circle-back", "deck", "strawman", "socialize"],
   ...over,
+});
+
+// ST-CD02（st-plan.md 11.2）：配信する用語データが Ph2.0 の形になっている。V-9 の警告は出ない（割合が目安から10ポイント以内）
+describe("ST-CD02 用語データ（Ph2.0）", () => {
+  it("500語・全用語に難易度・カテゴリ9が100語で、V-9 の警告がない", () => {
+    expect(terms).toHaveLength(TARGET_TERM_COUNT);
+    expect(terms.every((t) => t.difficulty)).toBe(true);
+    expect(terms.filter((t) => t.category === "system-dev")).toHaveLength(100);
+    expect(validateTerms(terms).warnings.filter((w) => w.startsWith("V-9"))).toEqual([]);
+  });
 });
 
 describe("validateStories", () => {

@@ -1,6 +1,6 @@
 // ST 4.3 画面遷移と状態（#9 の再発防止）。page.goto ではなくリンク・ボタンで移動する
 import { expect, test } from "@playwright/test";
-import { checkAndAnswer, currentTerm, playSet, seedProgress, speechCalls, stubSpeech, STORAGE_KEY } from "./support";
+import { TERMS, checkAndAnswer, currentTerm, playSet, seedProgress, speechCalls, stubSpeech, STORAGE_KEY } from "./support";
 
 const home = (page: import("@playwright/test").Page) => page.getByRole("link", { name: "ホーム", exact: true });
 
@@ -71,7 +71,7 @@ test("ST-N03 4画面以上を移動した後（保持される3ルートを超�
   await expect(page.getByText(/^1 \/ \d+$/)).toBeVisible();
   await page.getByRole("link", { name: "× 中断" }).click();
   await page.getByRole("link", { name: "用語一覧" }).click();
-  await expect(page.getByRole("heading", { name: "用語一覧（120語）" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `用語一覧（${TERMS.length}語）` })).toBeVisible();
   await page.getByRole("link", { name: /見直し/ }).click();
   await expect(page.getByRole("tab", { name: /復習リスト/ })).toBeVisible();
   await home(page).click();
