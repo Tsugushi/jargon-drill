@@ -139,6 +139,24 @@ type TermFacet = {
 - ★（`important`）とは別の軸。★は「優先して覚えるべきか」、難易度は「分かりにくさ」。
 - 難易度の付け方は [コンテンツ規約](content-guidelines.md) 6章。
 
+### 2.7 出題用の索引と解説の分割（Ph2.0・ADR 0007 改訂）
+
+クイズ画面の初回表示を軽くするため（[ADR 0007](adr/0007-term-data-500.md) の改訂）、`terms.json` を2つのファイルに分けて、アプリはこちらを読む。どちらも**同期スクリプトが `terms.json` から作ってコミットする**（手で編集しない）。`terms.json` は同期の出力・検証（V-1〜V-10）の対象として残す。
+
+| ファイル | 型 | 内容 | 読み込むところ |
+| --- | --- | --- | --- |
+| `src/data/term-quiz.json` | `{ terms: QuizTerm[] }` | 出題に使う項目。並び順は `terms.json` と同じ | 全画面（クイズは初回に） |
+| `src/data/term-details.json` | `{ details: Record<string, TermDetail> }` | 解説の項目。キーは用語ID | 用語一覧・見直しは初回に、クイズは最初の問題を表示した直後に |
+
+```ts
+type QuizTerm = Pick<Term, "id" | "term" | "meaningJa" | "category" | "important" | "difficulty" | "distractorExclusions">;
+type TermDetail = Pick<Term, "nuanceJa" | "exampleEn" | "exampleJa" | "generalMeaningJa" | "regionalNoteJa" | "related">;
+// Term = QuizTerm & TermDetail
+```
+
+- 2つを合わせると `terms.json` と同じになる。ユニットテストで、`terms.json` から作り直した結果と一致することを確認する（同期し忘れ・手での編集を検出する）。
+- 省略できる項目（`difficulty` 以外の `?` のもの）は、値がないときはキーごと出さない（`terms.json` と同じ）。
+
 ## 3. Notion 用語DB
 
 Phase 3 の最初に、プロジェクトページ「Business Jargon English」の下に作成する。
