@@ -2,8 +2,8 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 版 | v0.2（v1.1 のストーリー・類義語を追加。オーナー確認済み） |
-| 関連 | [基本設計書](basic-design.md) / [コンテンツ規約](content-guidelines.md) / [ADR 0003 用語データの同期](adr/0003-term-data-sync.md) / [ADR 0006 ストーリー・類義語の同期](adr/0006-story-synonym-sync.md) / [F-15 ストーリー](features/stories.md) / [F-16 類義語](features/synonyms.md) |
+| 版 | v0.3（Ph2.0：難易度・カテゴリ9・用語の索引を追加。レビュー待ち） |
+| 関連 | [基本設計書](basic-design.md) / [コンテンツ規約](content-guidelines.md) / [ADR 0003 用語データの同期](adr/0003-term-data-sync.md) / [ADR 0006 ストーリー・類義語の同期](adr/0006-story-synonym-sync.md) / [F-15 ストーリー](features/stories.md) / [F-16 類義語](features/synonyms.md) / [ADR 0007 用語500語のデータ](adr/0007-term-data-500.md) |
 
 データは次のとおりです。
 
@@ -14,11 +14,11 @@
 | 類義語グループ（v1.1） | Notion類義語グループDB・類義語の表現DB → `src/data/synonyms.json`、`src/data/synonym-exclusions.json` | 同上 | 同上（6章） |
 | 学習履歴 | 利用者のブラウザの localStorage | アプリ | 回答・ブックマーク・設定変更のたびに自動保存 |
 
-v1.1 でも学習履歴の形式は変えない（ストーリー・類義語の既読などは保存しない。PRD 11章）。
+v1.1 でも学習履歴の形式は変えない（ストーリー・類義語の既読などは保存しない。PRD 11章）。Ph2.0 では、ホームの設定に選んだ難易度を足す（4.1。`version` は上げない）。
 
 ## 1. カテゴリ（`src/data/categories.ts`）
 
-PRD 7章の8カテゴリ。IDは学習履歴やURLに使うため、変更しない。
+PRD 7章のカテゴリ（Ph2.0 で9番目を追加）。IDは学習履歴やURLに使うため、変更しない。
 
 | 順 | ID | 表示名 | 短い表示名（チップ用） |
 | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ PRD 7章の8カテゴリ。IDは学習履歴やURLに使うため、変更しな
 | 6 | `tech-data` | IT・AI・データコンサルティング | IT・AI・データ |
 | 7 | `idioms` | 頻出の慣用表現 | 慣用表現 |
 | 8 | `business-usage` | 普通の単語のビジネス用法 | 普通の単語 |
+| 9 | `system-dev` | システム設計・開発（Ph2.0） | 開発 |
 
 ## 2. 用語（Term）
 
@@ -38,7 +39,10 @@ PRD 7章の8カテゴリ。IDは学習履歴やURLに使うため、変更しな
 ```ts
 type CategoryId =
   | "meeting" | "deliverables" | "strategy" | "project-management"
-  | "communication" | "tech-data" | "idioms" | "business-usage";
+  | "communication" | "tech-data" | "idioms" | "business-usage"
+  | "system-dev";                                     // Ph2.0
+
+type Difficulty = "beginner" | "intermediate" | "advanced" | "expert"; // Ph2.0（2.6）
 
 type Term = {
   id: string;                 // スラッグ。例 "circle-back"。一度決めたら変えない
@@ -50,6 +54,7 @@ type Term = {
   exampleJa: string;          // 例文の和訳
   category: CategoryId;
   important: boolean;         // ★
+  difficulty: Difficulty;     // 難易度（Ph2.0。公開までの移行期間は省略可。V-10）
   regionalNoteJa?: string;    // 地域差
   related?: string[];         // 類義語・関連表現（英語の表記）
   distractorExclusions?: string[]; // 誤答に使わない用語のID
@@ -72,6 +77,7 @@ type Term = {
       "exampleJa": "この件はクライアントとの電話の後で改めて話しましょう。",
       "category": "meeting",
       "important": true,
+      "difficulty": "intermediate",
       "related": ["follow up", "revisit"]
     }
   ]
@@ -86,13 +92,16 @@ type Term = {
 
 | # | ルール |
 | --- | --- |
-| V-1 | 必須項目（`id` `term` `meaningJa` `nuanceJa` `exampleEn` `exampleJa` `category` `important`）がすべてあり、空文字でない |
+| V-1 | 必須項目（`id` `term` `meaningJa` `nuanceJa` `exampleEn` `exampleJa` `category` `important` `difficulty`）がすべてあり、空文字でない（`difficulty` は Ph2.0 の公開までは V-10 で扱う） |
 | V-2 | `id` は小文字英数字とハイフンのみ（`^[a-z0-9]+(-[a-z0-9]+)*$`）で、全体で重複しない |
 | V-3 | `category` が `business-usage` の用語は `generalMeaningJa` がある |
 | V-4 | `distractorExclusions` のIDがすべて出力対象に実在し、自分自身を含まない。※同期スクリプトは、出力対象外（下書き・確認待ち）の用語を指す除外IDを**取り除いて警告を表示**してから検証する。相手の用語が確認済みになった次回の同期で自動的に含まれる |
 | V-5 | 全体で4語以上ある（4択をつくるため。満たさない場合はエラー）。各カテゴリに4語以上ある（同カテゴリで誤答3件をそろえるため。満たさない場合は警告にとどめ、出題時に他カテゴリから補う） |
 | V-6 | `meaningJa` が同じカテゴリ内で重複しない（エラー。選択肢が同じ文字列になるのを防ぐ）。カテゴリをまたいだ重複は警告（他カテゴリから誤答を補うときに備え、早めに気づけるように） |
 | V-7 | どの用語も、誤答の候補（自分以外で、誤答除外の組でなく、意味の文字列が異なる用語。全カテゴリ対象）が3件以上ある（エラー。除外を登録しすぎて4択がつくれない用語を防ぐ） |
+| V-8 | `difficulty` が 2.6 の4つのどれか（エラー。Ph2.0） |
+| V-9 | 難易度ごとの割合が目安（2.6）から10ポイント以上ずれている、または語数が 500 でない（警告。Ph2.0。公開判断の材料にする） |
+| V-10 | **移行期間（Ph2.0 の公開まで）**：`difficulty` は、全用語にあるか、全用語にないかのどちらか（エラー。一部だけにあると、難易度の画面が中途半端に出るのを防ぐ）。公開後は V-1 の必須に切り替え、この規則は削除する（[基本設計書](basic-design.md) 12章） |
 
 ### 2.4 誤答除外リスト
 
@@ -100,6 +109,35 @@ type Term = {
 
 - **双方向として扱う。** AのリストにBがあれば、Bが正解のときもAを誤答に使わない（片方に登録すれば足りる）。
 - 登録はNotion用語DBの「誤答除外」リレーションで行う。
+
+### 2.5 用語の索引（`TermFacet`・Ph2.0）
+
+ホームで対象語数を数えるための、軽い索引（[ADR 0007](adr/0007-term-data-500.md)）。用語データ（`terms.json`）から**ビルド時に作る**（別ファイルとしてコミットしない）。
+
+```ts
+type TermFacet = {
+  id: string;
+  category: CategoryId;
+  important: boolean;
+  difficulty: Difficulty;
+};
+```
+
+- ホーム（S-1）はこれだけを読み込み、全用語（意味・例文など）は読み込まない。
+- 出題元の絞り込み（基本設計書 6.2）と同じ関数で数え、ホームの表示とクイズの出題数が食い違わないようにする。
+
+### 2.6 難易度（Ph2.0）
+
+| ID | 表示名 | 基準（PRD 8章） | 目安の割合 |
+| --- | --- | --- | --- |
+| `beginner` | 初級 | ビジネス英語として一般的で、単語の意味から推測しやすい | 25% |
+| `intermediate` | 中級 | コンサル・IT の現場で頻出。文脈がないと意味を取り違えやすい | 35% |
+| `advanced` | 上級 | 特定の場面・業界で使う。ニュアンスや使いどころが難しい | 25% |
+| `expert` | 超上級 | 比喩・婉曲・皮肉が強い、またはネイティブ同士の会話でないと出にくい | 15% |
+
+- 並び順は上の表の順（易しい順）。画面のチップや一覧の表示もこの順。
+- ★（`important`）とは別の軸。★は「優先して覚えるべきか」、難易度は「分かりにくさ」。
+- 難易度の付け方は [コンテンツ規約](content-guidelines.md) 6章。
 
 ## 3. Notion 用語DB
 
@@ -114,8 +152,9 @@ Phase 3 の最初に、プロジェクトページ「Business Jargon English」�
 | ニュアンス・注意点 | テキスト | ○ | `nuanceJa` |
 | 例文 | テキスト | ○ | `exampleEn` |
 | 例文の和訳 | テキスト | ○ | `exampleJa` |
-| カテゴリ | セレクト（8択、表示名は1章） | ○ | `category`（表示名からIDに変換） |
+| カテゴリ | セレクト（9択、表示名は1章。Ph2.0 で「システム設計・開発」を追加） | ○ | `category`（表示名からIDに変換） |
 | 重要 | チェックボックス | ○ | `important` |
+| 難易度 | セレクト：初級／中級／上級／超上級（Ph2.0） | ○ | `difficulty`（表示名からIDに変換） |
 | 地域差 | テキスト | | `regionalNoteJa` |
 | 類義語・関連表現 | テキスト（カンマ区切り） | | `related` |
 | 誤答除外 | リレーション（同じDB） | | `distractorExclusions` |
@@ -147,6 +186,7 @@ type ProgressV1 = {
       categories: CategoryId[]; // 空配列＝すべて
       importantOnly: boolean;
       count: 5 | 10 | 20;
+      levels?: Difficulty[];    // Ph2.0。選んだ難易度。省略・空配列＝すべて
     };
   };
 };
@@ -168,7 +208,8 @@ type ProgressV1 = {
 
 ### 4.2 運用ルール
 
-- **容量**：120語すべてに履歴があっても 20KB 程度で、localStorage の上限（約5MB）に対して十分小さい。
+- **容量**：120語すべてに履歴があっても 20KB 程度で、localStorage の上限（約5MB）に対して十分小さい。500語（Ph2.0）でも 80KB 程度。
+- **Ph2.0 の追加項目**：`settings.lastSetup.levels` は省略できる項目として足すため、`version` は 1 のまま。読み込み時に、ない場合・不正な値はすべての難易度として扱う（古いデータもそのまま読める）。
 - **バージョン**：形式を変えるときは `version` を上げ、`migrate(vN → vN+1)` 関数を追加する。古い形式を読めないまま消すことはしない。
 - **壊れたデータ**：`jargon-drill:progress:corrupt` に退避してから初期化する（基本設計書 6.4）。
 - **用語の削除・ID変更**：存在しないIDのデータは表示・出題に使わないが、消さずに残す（IDを戻したときに復活できるように）。ID変更は原則禁止（[コンテンツ規約](content-guidelines.md)）。
@@ -241,7 +282,7 @@ type Story = {
 | タイトル | タイトル | ○ | `title` |
 | ID | テキスト | ○ | `id` |
 | 番号 | 数値 | ○ | `number` |
-| カテゴリ | セレクト（8択） | ○ | `category` |
+| カテゴリ | セレクト（9択） | ○ | `category` |
 | 場面設定 | テキスト | ○ | `setupJa` |
 | ステータス | セレクト：下書き／確認待ち／確認済み | ○ | 出力対象の判定のみ |
 | 出典メモ | テキスト | | 出力しない |
@@ -303,7 +344,7 @@ type SynonymGroup = {
 | ID | テキスト | ○ | `id` |
 | 共通の意味 | テキスト | ○ | `commonMeaningJa` |
 | 使い分けのポイント | テキスト | | `tipJa` |
-| カテゴリ | セレクト（8択） | ○ | `category` |
+| カテゴリ | セレクト（9択） | ○ | `category` |
 | ステータス | セレクト：下書き／確認待ち／確認済み | ○ | 出力対象の判定のみ |
 | 表現 | リレーション（類義語の表現DB、双方向） | ○ | `members` |
 
