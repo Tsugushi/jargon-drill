@@ -86,7 +86,7 @@ test("ST-R03 キー操作：1〜4で回答、Enterで次へ、押しっぱなし
   await expect(page.getByText("1 / 5", { exact: true })).toBeVisible();
 });
 
-test("ST-R04 全120語に例文と和訳があり、用語一覧で用語・例文の両方に再生ボタンがある", async ({ page }, info) => {
+test("ST-R04 全用語に例文と和訳があり、用語一覧で用語・例文の両方に再生ボタンがある", async ({ page }, info) => {
   test.skip(!isProject(info, "chromium-desktop"), "全件の確認は1環境で実施");
   test.setTimeout(180_000);
   for (const t of TERMS) {
@@ -95,8 +95,8 @@ test("ST-R04 全120語に例文と和訳があり、用語一覧で用語・例�
   }
   await page.goto("/terms");
   const rows = page.locator("main li");
-  await expect(rows).toHaveCount(120);
-  for (let i = 0; i < 120; i++) {
+  await expect(rows).toHaveCount(TERMS.length);
+  for (let i = 0; i < TERMS.length; i++) {
     const row = rows.nth(i);
     await row.getByRole("button", { expanded: false }).first().click();
     await expect(row.getByRole("button", { name: /を再生$/ })).toHaveCount(2); // 用語＋例文

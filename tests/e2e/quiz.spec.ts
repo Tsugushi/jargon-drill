@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test";
 import { answer } from "./helpers";
+import termsFile from "../../src/data/terms.json";
+
+const TERM_COUNT = termsFile.terms.length;
 
 test("トップページからクイズを始められる", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Jargon Drill");
-  await expect(page.getByText("対象 120語")).toBeVisible();
+  await expect(page.getByText(`対象 ${TERM_COUNT}語`)).toBeVisible();
   await page.getByRole("button", { name: "会議", exact: false }).first().click();
   await page.getByRole("radio", { name: "5問" }).check({ force: true });
   await page.getByRole("button", { name: /スタート/ }).click();

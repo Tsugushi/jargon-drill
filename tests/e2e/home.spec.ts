@@ -1,5 +1,8 @@
 // ホームの新デザイン（visual-design.md 7章）。タブバーと「Jargonとは？」
 import { expect, test } from "@playwright/test";
+import termsFile from "../../src/data/terms.json";
+
+const TERM_COUNT = termsFile.terms.length;
 
 test("タイトル・サブタイトルを表示し、タブバーで今いる画面が分かる", async ({ page }) => {
   await page.goto("/");
@@ -26,7 +29,7 @@ test("「Jargonとは？」を開いて閉じると入口にフォーカスが�
   const sheet = page.getByRole("dialog", { name: "Jargonとは？" });
   await expect(sheet).toBeVisible();
   await expect(sheet.getByText("circle back")).toBeVisible();
-  await expect(sheet.getByText(/頻出の120表現/)).toBeVisible();
+  await expect(sheet.getByText(`頻出の${TERM_COUNT}表現`, { exact: false })).toBeVisible();
 
   // シートの本文にフォーカスがある状態で Enter を押しても、クイズは始まらない
   await sheet.getByRole("heading", { name: "Jargonとは？" }).click();
