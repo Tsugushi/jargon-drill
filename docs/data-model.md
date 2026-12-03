@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 版 | v0.3（Ph2.0：難易度・カテゴリ9・用語の索引を追加。レビュー待ち） |
+| 版 | v0.4（Ph2.0：クイズ用に出題用データと解説を分ける 2.7 を追加。ADR 0007 の改訂） |
 | 関連 | [基本設計書](basic-design.md) / [コンテンツ規約](content-guidelines.md) / [ADR 0003 用語データの同期](adr/0003-term-data-sync.md) / [ADR 0006 ストーリー・類義語の同期](adr/0006-story-synonym-sync.md) / [F-15 ストーリー](features/stories.md) / [F-16 類義語](features/synonyms.md) / [ADR 0007 用語500語のデータ](adr/0007-term-data-500.md) |
 
 データは次のとおりです。
@@ -138,6 +138,26 @@ type TermFacet = {
 - 並び順は上の表の順（易しい順）。画面のチップや一覧の表示もこの順。
 - ★（`important`）とは別の軸。★は「優先して覚えるべきか」、難易度は「分かりにくさ」。
 - 難易度の付け方は [コンテンツ規約](content-guidelines.md) 6章。
+
+### 2.7 出題用データと解説の分割（Ph2.0・ADR 0007 改訂）
+
+2.5 の `TermFacet`（ホームが語数を数えるだけの索引。ビルド時に作り、コミットしない）とは別物。こちらはクイズが出題に使う項目で、ファイルとしてコミットする。
+
+クイズ画面の初回表示を軽くするため（[ADR 0007](adr/0007-term-data-500.md) の改訂）、`terms.json` を2つのファイルに分けて、アプリはこちらを読む。どちらも**同期スクリプトが `terms.json` から作ってコミットする**（手で編集しない）。`terms.json` は同期の出力・検証（V-1〜V-10）の対象として残す。
+
+| ファイル | 型 | 内容 | 読み込むところ |
+| --- | --- | --- | --- |
+| `src/data/term-quiz.json` | `{ terms: QuizTerm[] }` | 出題に使う項目。並び順は `terms.json` と同じ | 全画面（クイズは初回に） |
+| `src/data/term-details.json` | `{ details: Record<string, TermDetail> }` | 解説の項目。キーは用語ID | 用語一覧・見直しは初回に、クイズは最初の問題を表示した直後に |
+
+```ts
+type QuizTerm = Pick<Term, "id" | "term" | "meaningJa" | "category" | "important" | "difficulty" | "distractorExclusions">;
+type TermDetail = Pick<Term, "nuanceJa" | "exampleEn" | "exampleJa" | "generalMeaningJa" | "regionalNoteJa" | "related">;
+// Term = QuizTerm & TermDetail
+```
+
+- 2つを合わせると `terms.json` と同じになる。ユニットテストで、`terms.json` から作り直した結果と一致することを確認する（同期し忘れ・手での編集を検出する）。
+- 省略できる項目（`difficulty` 以外の `?` のもの）は、値がないときはキーごと出さない（`terms.json` と同じ）。
 
 ## 3. Notion 用語DB
 
